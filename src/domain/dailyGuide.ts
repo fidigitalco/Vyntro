@@ -11,6 +11,8 @@ export interface DayIntake {
   carbsG: number;
   fatG: number;
   entries: number;
+  /** Macros unknown in some entry: their totals are a minimum. */
+  incomplete?: readonly string[];
 }
 
 export interface DayTargets {
@@ -59,7 +61,9 @@ export function dailyGuide(d: GuideInputs): GuideTip[] {
 
   if (t.proteinG) {
     const left = Math.round(t.proteinG - i.proteinG);
-    if (left > 0) tips.push({ key: 'proteinLeft', tone: i.entries ? 'attention' : 'neutral', params: { grams: left } });
+    // With unknown protein in some entry, the real total is higher: don't push for more.
+    const proteinKnown = !i.incomplete?.includes('protein');
+    if (left > 0) tips.push({ key: 'proteinLeft', tone: i.entries && proteinKnown ? 'attention' : 'neutral', params: { grams: left } });
     else tips.push({ key: 'proteinDone', tone: 'positive' });
   }
 

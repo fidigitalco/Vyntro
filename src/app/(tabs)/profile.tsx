@@ -12,7 +12,7 @@ import { ML_PER_FL_OZ } from '../../components/WaterCard';
 import { AppText, Button, Card, Chip, Divider, Row, Screen, SectionHeader, SegmentedControl, tapHaptic } from '../../components/ui';
 import { equipmentLabel, experienceLabel, focusSummary, goalLabel } from '../../domain/labels';
 import type { UnitSystem } from '../../domain/models';
-import { ageFromBirthYear } from '../../domain/nutritionTargets';
+import { goalUsesPace, ageFromBirthYear } from '../../domain/nutritionTargets';
 import { cmToIn, toDisplayWeight, weightUnit } from '../../domain/units';
 import { errorText, useT } from '../../i18n';
 import type { WeekStart } from '../../lib/dates';
@@ -183,9 +183,18 @@ export default function ProfileTab() {
       <SectionHeader title={t('profile.goalTraining')} />
       <Card>
         <InfoRow label={t('profile.goal')} value={goalLabel(profile.goal)} />
+        {goalUsesPace(profile.goal) ? <InfoRow label={t('profile.pace')} value={t(`onboarding.pace.${profile.goalPace}`)} /> : null}
         <InfoRow label={t('profile.experience')} value={experienceLabel(profile.experience)} />
         <InfoRow label={t('profile.trainingDays')} value={t('profile.perWeek', { count: profile.daysPerWeek })} />
         <InfoRow label={t('profile.equipment')} value={equipmentLabel(profile.equipment)} />
+        <InfoRow
+          label={t('profile.sessionLength')}
+          value={profile.sessionMinutes ? t('onboarding.setup.minutes', { count: profile.sessionMinutes }) : t('onboarding.setup.noLimit')}
+        />
+        <InfoRow
+          label={t('profile.limitations')}
+          value={profile.limitations.length ? profile.limitations.map((l) => t(`onboarding.limitations.${l}`)).join(', ') : t('onboarding.limitations.none')}
+        />
         <InfoRow label={t('profile.focusAreas')} value={focusSummary(profile.focusAreas)} />
         <Button label={t('profile.editGoal')} variant="secondary" onPress={() => editAt('goal')} style={{ marginTop: spacing.md }} />
       </Card>

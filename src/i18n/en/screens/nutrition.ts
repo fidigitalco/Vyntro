@@ -1,4 +1,5 @@
 export const nutrition = {
+  incomplete: '“+” means some entries have no {{macros}} value, so the real total is higher.',
   dailyGoal: "Today’s goal",
   kcalLeft: "left · {{eaten}} of {{target}} kcal",
   kcalOver: "over · {{eaten}} of {{target}} kcal",

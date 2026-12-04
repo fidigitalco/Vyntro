@@ -6,6 +6,8 @@ export const errors: Translation['errors'] = {
   ageRange: 'Yaş 13–100 arasında olmalıdır.',
   heightRange: 'Boy değeri geçerli aralığın dışında görünüyor.',
   targetWeightRange: 'Hedef kilo geçerli aralığın dışında görünüyor.',
+  barcodeFailed: 'Bu barkod aranamadı. Daha sonra tekrar deneyin.',
+  sessionMinutes: 'Antrenman süresi geçerli aralığın dışında görünüyor.',
   targetRange: '{{label}} geçerli aralığın dışında görünüyor.',
   targetLabels: {
     calories: 'Kalori hedefi',

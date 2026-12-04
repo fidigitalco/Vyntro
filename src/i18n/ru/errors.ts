@@ -6,6 +6,8 @@ export const errors: Translation['errors'] = {
   ageRange: 'Возраст должен быть от 13 до 100 лет.',
   heightRange: 'Рост выходит за допустимые пределы.',
   targetWeightRange: 'Целевой вес выходит за допустимые пределы.',
+  barcodeFailed: 'Не удалось найти этот штрихкод. Попробуйте позже.',
+  sessionMinutes: 'Длительность тренировки выходит за допустимые пределы.',
   targetRange: '{{label}}: значение выходит за допустимые пределы.',
   targetLabels: {
     calories: 'Цель по калориям',

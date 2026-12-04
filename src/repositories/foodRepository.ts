@@ -37,9 +37,9 @@ interface EntryRow {
   name: string;
   servings: number;
   calories: number;
-  protein_g: number;
-  carbs_g: number;
-  fat_g: number;
+  protein_g: number | null;
+  carbs_g: number | null;
+  fat_g: number | null;
 }
 const entryFromRow = (r: EntryRow): FoodEntry => ({
   id: r.id,
@@ -64,14 +64,26 @@ export interface Nutrients {
   fatG: number;
 }
 
-export function validateNutrients(n: Nutrients): AppError | null {
+/** Diary nutrition: calories are always known; a macro may be unknown (null). */
+export interface EntryNutrients {
+  calories: number;
+  proteinG: number | null;
+  carbsG: number | null;
+  fatG: number | null;
+}
+
+export const MACROS = ['protein', 'carbs', 'fat'] as const;
+export type Macro = (typeof MACROS)[number];
+const MACRO_FIELD = { protein: 'proteinG', carbs: 'carbsG', fat: 'fatG' } as const;
+
+export function validateNutrients(n: EntryNutrients): AppError | null {
   if (!(n.calories >= 0 && n.calories <= 5000)) return new AppError('errors.caloriesPerServing');
   for (const [label, v] of [
     ['protein', n.proteinG],
     ['carbs', n.carbsG],
     ['fat', n.fatG],
   ] as const) {
-    if (!(v >= 0 && v <= 500)) return new AppError('errors.macroPerServing', { label: translate(`errors.macroLabels.${label}`) });
+    if (v !== null && !(v >= 0 && v <= 500)) return new AppError('errors.macroPerServing', { label: translate(`errors.macroLabels.${label}`) });
   }
   return null;
 }
@@ -85,7 +97,10 @@ export function validateFood(f: FoodInput): AppError | null {
 }
 
 const r1 = (n: number) => Math.round(n * 10) / 10;
+/** Scales a value that may be unknown. */
+const scale = (v: number | null, k: number) => (v === null ? null : r1(v * k));
 
+/** Sums of the known values; unknown macros count as nothing (see `incomplete`). */
 export interface DayTotals {
   day: string;
   calories: number;
@@ -95,11 +110,23 @@ export interface DayTotals {
   entries: number;
 }
 
-export function sumEntries(entries: Pick<FoodEntry, 'calories' | 'proteinG' | 'carbsG' | 'fatG'>[]): Nutrients {
-  return entries.reduce(
-    (t, e) => ({ calories: t.calories + e.calories, proteinG: t.proteinG + e.proteinG, carbsG: t.carbsG + e.carbsG, fatG: t.fatG + e.fatG }),
-    { calories: 0, proteinG: 0, carbsG: 0, fatG: 0 },
-  );
+export interface EntryTotals extends Nutrients {
+  /** Macros that are unknown in at least one entry: the total is then a minimum. */
+  incomplete: Macro[];
+}
+
+export function sumEntries(entries: Pick<FoodEntry, 'calories' | 'proteinG' | 'carbsG' | 'fatG'>[]): EntryTotals {
+  const t: EntryTotals = { calories: 0, proteinG: 0, carbsG: 0, fatG: 0, incomplete: [] };
+  for (const e of entries) {
+    t.calories += e.calories;
+    for (const m of MACROS) {
+      const v = e[MACRO_FIELD[m]];
+      if (v === null) {
+        if (!t.incomplete.includes(m)) t.incomplete.push(m);
+      } else t[MACRO_FIELD[m]] += v;
+    }
+  }
+  return t;
 }
 
 export const foodRepository = {
@@ -141,6 +168,27 @@ export const foodRepository = {
     return (await this.getFood(db, id))!;
   },
 
+  /** A food saved earlier from a scanned barcode. */
+  async findByBarcode(db: Db, barcode: string): Promise<Food | null> {
+    const r = await db.getFirstAsync<FoodRow>('SELECT * FROM foods WHERE barcode = ? LIMIT 1', [barcode]);
+    return r ? foodFromRow(r) : null;
+  },
+
+  /** Saves (or refreshes) a scanned product per 100 g, keyed by its barcode. */
+  async saveBarcodeFood(db: Db, barcode: string, name: string, per100g: Nutrients): Promise<Food> {
+    const f: FoodInput = { name: name.trim().slice(0, 80), servingSize: 100, servingUnit: 'g', ...per100g };
+    const err = validateFood(f);
+    if (err) throw err;
+    const existing = await this.findByBarcode(db, barcode);
+    if (existing) {
+      await this.updateFood(db, existing.id, { ...f, isFavorite: existing.isFavorite });
+      return (await this.getFood(db, existing.id))!;
+    }
+    const food = await this.createFood(db, f);
+    await db.runAsync('UPDATE foods SET barcode = ? WHERE id = ?', [barcode, food.id]);
+    return food;
+  },
+
   async getFood(db: Db, id: string): Promise<Food | null> {
     const r = await db.getFirstAsync<FoodRow>('SELECT * FROM foods WHERE id = ?', [id]);
     return r ? foodFromRow(r) : null;
@@ -177,7 +225,7 @@ export const foodRepository = {
   /** Adds an entry with totals = per-serving nutrients × servings (snapshotted). */
   async addEntry(
     db: Db,
-    e: { day: string; meal: Meal; foodId: string | null; name: string; servings: number; perServing: Nutrients },
+    e: { day: string; meal: Meal; foodId: string | null; name: string; servings: number; perServing: EntryNutrients },
   ): Promise<void> {
     if (!(e.servings > 0 && e.servings <= 100)) throw new AppError('errors.servings');
     const err = validateNutrients(e.perServing);
@@ -195,9 +243,9 @@ export const foodRepository = {
           e.name.trim().slice(0, 80),
           e.servings,
           r1(e.perServing.calories * e.servings),
-          r1(e.perServing.proteinG * e.servings),
-          r1(e.perServing.carbsG * e.servings),
-          r1(e.perServing.fatG * e.servings),
+          scale(e.perServing.proteinG, e.servings),
+          scale(e.perServing.carbsG, e.servings),
+          scale(e.perServing.fatG, e.servings),
           nowIso(),
         ],
       );
@@ -214,9 +262,9 @@ export const foodRepository = {
     await db.runAsync('UPDATE food_entries SET servings = ?, calories = ?, protein_g = ?, carbs_g = ?, fat_g = ? WHERE id = ?', [
       servings,
       r1(e.calories * k),
-      r1(e.protein_g * k),
-      r1(e.carbs_g * k),
-      r1(e.fat_g * k),
+      scale(e.protein_g, k),
+      scale(e.carbs_g, k),
+      scale(e.fat_g, k),
       id,
     ]);
   },
@@ -252,8 +300,8 @@ export const foodRepository = {
   /** Per-day totals for days with entries, between two YYYY-MM-DD dates inclusive. */
   async dailyTotals(db: Db, fromDay: string, toDay: string): Promise<DayTotals[]> {
     return db.getAllAsync<DayTotals>(
-      `SELECT eaten_on AS day, SUM(calories) AS calories, SUM(protein_g) AS proteinG, SUM(carbs_g) AS carbsG,
-         SUM(fat_g) AS fatG, COUNT(*) AS entries
+      `SELECT eaten_on AS day, SUM(calories) AS calories, COALESCE(SUM(protein_g), 0) AS proteinG, COALESCE(SUM(carbs_g), 0) AS carbsG,
+         COALESCE(SUM(fat_g), 0) AS fatG, COUNT(*) AS entries
        FROM food_entries WHERE eaten_on BETWEEN ? AND ? GROUP BY eaten_on ORDER BY eaten_on`,
       [fromDay, toDay],
     );

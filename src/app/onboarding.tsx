@@ -27,8 +27,21 @@ import {
   muscleLabel,
   PROFILE_EQUIPMENT,
 } from '../domain/labels';
-import { FOCUS_AREAS, type Equipment, type Experience, type FocusArea, type Goal, type Sex, type UnitSystem } from '../domain/models';
-import { ageFromBirthYear, estimateTargets } from '../domain/nutritionTargets';
+import {
+  FOCUS_AREAS,
+  GOAL_PACES,
+  LIMITATIONS,
+  SESSION_MINUTES,
+  type Equipment,
+  type Experience,
+  type FocusArea,
+  type Goal,
+  type GoalPace,
+  type Limitation,
+  type Sex,
+  type UnitSystem,
+} from '../domain/models';
+import { ageFromBirthYear, estimateTargets, goalUsesPace, weeksToTarget } from '../domain/nutritionTargets';
 import {
   cmToIn,
   fromDisplayWeight,
@@ -83,6 +96,10 @@ export default function Onboarding() {
   );
   const [sex, setSex] = useState<Sex | 'skip'>(p ? (p.sex ?? 'skip') : 'skip');
   const [focus, setFocus] = useState<FocusArea[]>(p?.focusAreas ?? []);
+  const [limitations, setLimitations] = useState<Limitation[]>(p?.limitations ?? []);
+  const toggleLimitation = (l: Limitation) => setLimitations((cur) => (cur.includes(l) ? cur.filter((x) => x !== l) : [...cur, l]));
+  const [sessionMinutes, setSessionMinutes] = useState<number | null>(p?.sessionMinutes ?? null);
+  const [pace, setPace] = useState<GoalPace>(p?.goalPace ?? 'moderate');
   // Explicit choice required: 'all' (no priority) or 'custom' (≥1 group). Empty list is stored for 'all'.
   const [focusMode, setFocusMode] = useState<'unset' | 'all' | 'custom'>(
     p ? (p.focusAreas.length ? 'custom' : 'all') : 'unset',
@@ -138,25 +155,41 @@ export default function Onboarding() {
     return { errors, age: age !== null ? Math.round(age) : null, heightCm, weightKg, targetWeightKg };
   }, [ageText, heightCmText, heightFtText, heightInText, weightText, targetWeightText, units, t]);
 
-  const estimate = useMemo(
-    () =>
-      estimateTargets({
-        goal: goal ?? 'maintain',
-        daysPerWeek: days,
-        weightKg: body.weightKg,
-        heightCm: body.heightCm,
-        age: body.age,
-        sex: sex === 'skip' ? null : sex,
-      }),
-    [goal, days, body.weightKg, body.heightCm, body.age, sex],
-  );
+  const estimateFor = (forPace: GoalPace) =>
+    estimateTargets({
+      goal: goal ?? 'maintain',
+      daysPerWeek: days,
+      weightKg: body.weightKg,
+      heightCm: body.heightCm,
+      age: body.age,
+      sex: sex === 'skip' ? null : sex,
+      pace: forPace,
+    });
+  const estimate = estimateFor(pace);
 
-  const applyEstimate = () => {
-    setCalText(numText(estimate.calories));
-    setProteinText(numText(estimate.proteinG));
-    setCarbsText(numText(estimate.carbsG));
-    setFatText(numText(estimate.fatG));
+  const applyEstimate = (e = estimate) => {
+    setCalText(numText(e.calories));
+    setProteinText(numText(e.proteinG));
+    setCarbsText(numText(e.carbsG));
+    setFatText(numText(e.fatG));
   };
+
+  // A new pace changes the calorie target right away.
+  const choosePace = (next: GoalPace) => {
+    setPace(next);
+    const e = estimateFor(next);
+    if (e.calories !== null) {
+      setCalText(numText(e.calories));
+      setCarbsText(numText(e.carbsG));
+      setFatText(numText(e.fatG));
+    }
+  };
+  const currentWeightKg = body.weightKg ?? latestWeight?.weightKg ?? null;
+  const weeks = weeksToTarget(currentWeightKg, body.targetWeightKg, estimate.breakdown.weeklyKg);
+  const weeklyText =
+    estimate.breakdown.weeklyKg !== null
+      ? `${toDisplayWeight(Math.abs(estimate.breakdown.weeklyKg), units)} ${weightUnit(units)}`
+      : null;
 
   const targets = useMemo(() => {
     const errors: Record<string, string> = {};
@@ -238,6 +271,9 @@ export default function Onboarding() {
           sex: sex === 'skip' ? null : sex,
           targetWeightKg: body.targetWeightKg ? round(body.targetWeightKg, 2) : null,
           focusAreas: focus,
+          limitations,
+          sessionMinutes,
+          goalPace: pace,
           calorieTarget: targets.calories,
           proteinTargetG: targets.protein,
           carbsTargetG: targets.carbs,
@@ -311,6 +347,18 @@ export default function Onboarding() {
                   onPress={() => setExperience(x)}
                 />
               ))}
+              <AppText variant="label" color={colors.textSecondary} style={{ marginTop: spacing.md }}>
+                {t('onboarding.limitations.title')}
+              </AppText>
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+                <Chip label={t('onboarding.limitations.none')} selected={limitations.length === 0} onPress={() => setLimitations([])} />
+                {LIMITATIONS.map((l) => (
+                  <Chip key={l} label={t(`onboarding.limitations.${l}`)} selected={limitations.includes(l)} onPress={() => toggleLimitation(l)} />
+                ))}
+              </View>
+              <AppText variant="caption" color={colors.muted}>
+                {limitations.length ? t('onboarding.limitations.chosen') : t('onboarding.limitations.hint')}
+              </AppText>
             </>
           )}
 
@@ -330,6 +378,18 @@ export default function Onboarding() {
                   {t('onboarding.setup.highFrequencyWarning')}
                 </AppText>
               ) : null}
+              <AppText variant="label" color={colors.textSecondary} style={{ marginTop: spacing.md }}>
+                {t('onboarding.setup.sessionLength')}
+              </AppText>
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }} accessibilityRole="radiogroup">
+                {SESSION_MINUTES.map((m) => (
+                  <Chip key={m} label={t('onboarding.setup.minutes', { count: m })} selected={sessionMinutes === m} onPress={() => setSessionMinutes(m)} />
+                ))}
+                <Chip label={t('onboarding.setup.noLimit')} selected={sessionMinutes === null} onPress={() => setSessionMinutes(null)} />
+              </View>
+              <AppText variant="caption" color={colors.muted}>
+                {t('onboarding.setup.sessionHint')}
+              </AppText>
               <AppText variant="label" color={colors.textSecondary} style={{ marginTop: spacing.md }}>
                 {t('onboarding.setup.equipment')}
               </AppText>
@@ -498,6 +558,36 @@ export default function Onboarding() {
           {step === 'targets' && (
             <>
               <StepTitle title={t('onboarding.targets.title')} subtitle={t('onboarding.targets.subtitle')} />
+              {goal && goalUsesPace(goal) ? (
+                <Card style={{ gap: spacing.sm }}>
+                  <AppText variant="label">{t(goal === 'lose_fat' ? 'onboarding.pace.titleLose' : 'onboarding.pace.titleGain')}</AppText>
+                  <SegmentedControl<GoalPace>
+                    accessibilityLabel={t(goal === 'lose_fat' ? 'onboarding.pace.titleLose' : 'onboarding.pace.titleGain')}
+                    value={pace}
+                    onChange={choosePace}
+                    options={GOAL_PACES.map((v) => ({ value: v, label: t(`onboarding.pace.${v}`) }))}
+                  />
+                  {weeklyText ? (
+                    <AppText variant="caption" color={colors.textSecondary}>
+                      {t(goal === 'lose_fat' ? 'onboarding.pace.perWeekLose' : 'onboarding.pace.perWeekGain', { amount: weeklyText })}
+                      {weeks ? ` ${t('onboarding.pace.eta', { count: weeks })}` : ''}
+                    </AppText>
+                  ) : (
+                    <AppText variant="caption" color={colors.muted}>
+                      {t('onboarding.pace.needBody')}
+                    </AppText>
+                  )}
+                  {estimate.breakdown.limitedByFloor ? (
+                    <AppText variant="caption" color={colors.warning}>
+                      {t('onboarding.pace.floor')}
+                    </AppText>
+                  ) : pace === 'fast' ? (
+                    <AppText variant="caption" color={colors.muted}>
+                      {t(goal === 'lose_fat' ? 'onboarding.pace.fastLose' : 'onboarding.pace.fastGain')}
+                    </AppText>
+                  ) : null}
+                </Card>
+              ) : null}
               {estimate.calories === null ? (
                 <Card>
                   <AppText variant="caption" color={colors.textSecondary}>
@@ -545,10 +635,10 @@ export default function Onboarding() {
                           bmr: estimate.breakdown.bmr,
                           activity: estimate.breakdown.activityFactor ?? '',
                           days,
-                          goal:
-                            estimate.breakdown.goalFactor === 1
-                              ? '±0%'
-                              : `${estimate.breakdown.goalFactor! > 1 ? '+' : '−'}${Math.round(Math.abs(estimate.breakdown.goalFactor! - 1) * 100)}%`,
+                          tdee: estimate.breakdown.tdee ?? '',
+                          goal: estimate.breakdown.goalDelta
+                            ? `${estimate.breakdown.goalDelta > 0 ? '+' : '−'}${Math.abs(estimate.breakdown.goalDelta)}`
+                            : '±0',
                           calories: estimate.calories,
                         })}
                       </AppText>
@@ -557,7 +647,7 @@ export default function Onboarding() {
                       </AppText>
                     </>
                   ) : null}
-                  <Button label={t('onboarding.targets.useEstimate')} variant="ghost" onPress={applyEstimate} />
+                  <Button label={t('onboarding.targets.useEstimate')} variant="ghost" onPress={() => applyEstimate()} />
                 </Card>
               ) : null}
               <AppText variant="caption" color={colors.muted}>

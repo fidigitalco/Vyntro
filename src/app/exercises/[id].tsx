@@ -10,6 +10,7 @@ import type { Exercise } from '../../domain/models';
 import { ALL_CHART_RANGES, RANGE_DAYS, type ChartRange } from '../../domain/pro';
 import type { SessionPerformance } from '../../domain/progression';
 import { formatWeight, toDisplayWeight, weightUnit } from '../../domain/units';
+import { riskyFor } from '../../domain/planAdaptation';
 import { estimateOneRepMax } from '../../domain/workoutStats';
 import { exerciseRepository } from '../../repositories/exerciseRepository';
 import { workoutRepository } from '../../repositories/workoutRepository';
@@ -24,6 +25,7 @@ export default function ExerciseDetail() {
   const t = useT();
   const { id } = useLocalSearchParams<{ id: string }>();
   const units = useProfileStore((s) => s.profile?.unitSystem ?? 'metric');
+  const limitations = useProfileStore((s) => s.profile?.limitations);
   const isPro = useProStore((s) => s.isPro);
   const [exercise, setExercise] = useState<Exercise | null>(null);
   const [sessions, setSessions] = useState<SessionPerformance[]>([]);
@@ -89,6 +91,14 @@ export default function ExerciseDetail() {
             <AppText color={colors.textSecondary}>{text.instructions}</AppText>
           </>
         ) : null}
+        {(() => {
+          const risky = riskyFor(exercise.id, limitations ?? []);
+          return risky.length ? (
+            <AppText color={colors.warning} style={{ marginTop: spacing.sm }}>
+              {t('exercises.detail.limitationWarning', { areas: risky.map((l) => t(`onboarding.limitations.${l}`)).join(', ') })}
+            </AppText>
+          ) : null;
+        })()}
         {text.safetyNotes ? (
           <>
             <AppText variant="label" style={{ marginTop: spacing.sm }}>

@@ -233,7 +233,10 @@ export default function Today() {
           {profile.proteinTargetG ? (
             <>
               <Row style={{ alignItems: 'baseline', gap: spacing.xs, marginVertical: spacing.sm }}>
-                <AppText variant="metric">{Math.round(data?.nutrition.proteinG ?? 0)}</AppText>
+                <AppText variant="metric">
+                  {Math.round(data?.nutrition.proteinG ?? 0)}
+                  {data?.nutrition.incomplete.includes('protein') ? '+' : ''}
+                </AppText>
                 <AppText color={colors.textSecondary}>{tr('today.ofTargetGrams', { target: profile.proteinTargetG })}</AppText>
               </Row>
               <ProgressBar value={data?.nutrition.proteinG ?? 0} max={profile.proteinTargetG} label={tr('today.proteinProgress')} />
@@ -269,8 +272,8 @@ export default function Today() {
             onPress={() => router.push('/nutrition')}
             style={({ pressed }) => ({ flexDirection: 'row', marginTop: spacing.lg, gap: spacing.sm, opacity: pressed ? 0.7 : 1 })}
           >
-            <MacroPill label={tr('today.carbs')} value={data?.nutrition.carbsG ?? 0} target={profile.carbsTargetG} unit={tr('common.units.g')} />
-            <MacroPill label={tr('today.fat')} value={data?.nutrition.fatG ?? 0} target={profile.fatTargetG} unit={tr('common.units.g')} />
+            <MacroPill label={tr('today.carbs')} value={data?.nutrition.carbsG ?? 0} incomplete={!!data?.nutrition.incomplete.includes('carbs')} target={profile.carbsTargetG} unit={tr('common.units.g')} />
+            <MacroPill label={tr('today.fat')} value={data?.nutrition.fatG ?? 0} incomplete={!!data?.nutrition.incomplete.includes('fat')} target={profile.fatTargetG} unit={tr('common.units.g')} />
           </Pressable>
         </Card>
       </View>
@@ -307,7 +310,7 @@ export default function Today() {
   );
 }
 
-function MacroPill({ label, value, target, unit }: { label: string; value: number; target: number | null; unit: string }) {
+function MacroPill({ label, value, target, unit, incomplete }: { label: string; value: number; target: number | null; unit: string; incomplete?: boolean }) {
   return (
     <View style={{ flex: 1, padding: spacing.sm, borderRadius: radius.md, backgroundColor: colors.elevated, gap: 2 }}>
       <AppText variant="caption" color={colors.textSecondary}>
@@ -315,6 +318,7 @@ function MacroPill({ label, value, target, unit }: { label: string; value: numbe
       </AppText>
       <AppText variant="bodyStrong">
         {Math.round(value)}
+        {incomplete ? '+' : ''}
         {target ? ` / ${target}` : ''} {unit}
       </AppText>
     </View>

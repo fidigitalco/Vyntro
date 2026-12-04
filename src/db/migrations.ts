@@ -230,6 +230,40 @@ export const MIGRATIONS: string[] = [
   ALTER TABLE day_programs ADD COLUMN plan_day_id TEXT REFERENCES plan_days(id) ON DELETE SET NULL;
   ALTER TABLE workouts ADD COLUMN day_program_id TEXT REFERENCES day_programs(id) ON DELETE SET NULL;
   `,
+
+  // v7 — limitations, session length and goal pace on the profile; barcodes on saved foods
+  `
+  ALTER TABLE profile ADD COLUMN limitations TEXT NOT NULL DEFAULT '[]';
+  ALTER TABLE profile ADD COLUMN session_minutes INTEGER;
+  ALTER TABLE profile ADD COLUMN goal_pace TEXT NOT NULL DEFAULT 'moderate';
+  ALTER TABLE foods ADD COLUMN barcode TEXT;
+  CREATE INDEX idx_foods_barcode ON foods(barcode);
+  `,
+
+  // v8 — protein, carbs and fat of a diary entry may be unknown (NULL) instead of a misleading 0.
+  // SQLite can't drop NOT NULL in place, so the table is rebuilt.
+  `
+  CREATE TABLE food_entries_v8 (
+    id TEXT PRIMARY KEY,
+    eaten_on TEXT NOT NULL,
+    meal TEXT NOT NULL,
+    food_id TEXT REFERENCES foods(id) ON DELETE SET NULL,
+    name TEXT NOT NULL,
+    servings REAL NOT NULL,
+    calories REAL NOT NULL,
+    protein_g REAL,
+    carbs_g REAL,
+    fat_g REAL,
+    created_at TEXT NOT NULL
+  );
+  INSERT INTO food_entries_v8 SELECT id, eaten_on, meal, food_id, name, servings, calories, protein_g, carbs_g, fat_g, created_at FROM food_entries;
+  DROP TABLE food_entries;
+  ALTER TABLE food_entries_v8 RENAME TO food_entries;
+  CREATE INDEX idx_food_entries_day ON food_entries(eaten_on);
+  -- Quick adds (calories only, no food) stored unknown macros as 0: mark them unknown.
+  UPDATE food_entries SET carbs_g = NULL, fat_g = NULL, protein_g = CASE WHEN protein_g = 0 THEN NULL ELSE protein_g END
+    WHERE food_id IS NULL AND calories > 0 AND carbs_g = 0 AND fat_g = 0;
+  `,
 ];
 
 export const SCHEMA_VERSION = MIGRATIONS.length;

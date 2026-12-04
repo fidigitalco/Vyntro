@@ -15,6 +15,13 @@ export const plans: Translation['plans'] = {
     other: 'Başqa plan seç',
     badge: 'Tövsiyə',
   },
+  adapted: {
+    title: 'Plan sizə uyğunlaşdırıldı',
+    swapped: { one: 'Qeyd etdiyiniz nahiyələr üçün {{count}} hərəkət daha yüngülü ilə əvəz olundu.', other: 'Qeyd etdiyiniz nahiyələr üçün {{count}} hərəkət daha yüngülləri ilə əvəz olundu.' },
+    removed: { one: '{{count}} hərəkət çıxarıldı: avadanlığınızla yüngül alternativ yoxdur.', other: '{{count}} hərəkət çıxarıldı: avadanlığınızla yüngül alternativ yoxdur.' },
+    shortened: 'Bəzi günlər təxminən {{minutes}} dəqiqəyə sığması üçün qısaldıldı.',
+    footer: 'Planı istənilən vaxt dəyişə bilərsiniz.',
+  },
   templates: {
     title: 'Başlanğıc planları',
     subtitle: 'Birini əlavə edin, sonra özünüzə uyğun redaktə edin',

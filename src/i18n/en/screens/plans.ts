@@ -13,6 +13,13 @@ export const plans = {
     other: 'Choose another plan',
     badge: 'Recommended',
   },
+  adapted: {
+    title: 'Plan adjusted for you',
+    swapped: { one: '{{count}} exercise was swapped for a gentler one for the areas you noted.', other: '{{count}} exercises were swapped for gentler ones for the areas you noted.' },
+    removed: { one: '{{count}} exercise was left out: no gentle alternative with your equipment.', other: '{{count}} exercises were left out: no gentle alternative with your equipment.' },
+    shortened: 'Some days were shortened to fit about {{minutes}} minutes.',
+    footer: 'You can edit the plan any time.',
+  },
   templates: {
     title: 'Starter plans',
     subtitle: 'Add one, then edit it to suit you',

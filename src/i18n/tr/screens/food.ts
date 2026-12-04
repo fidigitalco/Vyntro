@@ -1,6 +1,21 @@
 import type { Translation } from '../../en';
 
 export const food: Translation['food'] = {
+  barcode: {
+    scan: 'Barkod tara',
+    hint: 'Kamerayı ambalajdaki barkoda tutun.',
+    looking: 'Aranıyor…',
+    source: 'Besin değerleri ücretsiz topluluk veritabanı Open Food Facts’ten alınır. Ambalajla karşılaştırın.',
+    notFoundTitle: 'Ürün bulunamadı',
+    notFound: '{{code}} barkodu henüz veritabanında yok. Yiyeceği kendiniz girebilirsiniz.',
+    noNutrition: '“{{name}}” için veritabanında henüz besin değeri yok. Değerleri ambalajdan girebilirsiniz.',
+    scanAgain: 'Tekrar tara',
+    enterManually: 'Elle gir',
+    permissionTitle: 'Kamera erişimi',
+    permissionBody: 'Vyntro barkodu okumak için kameraya ihtiyaç duyar. Yalnızca barkod numarası kullanılır.',
+    allow: 'Kameraya izin ver',
+    openSettings: 'Ayarları aç',
+  },
   quick: {
     open: "Hızlı ekle — sadece kalori",
     close: "Hızlı eklemeyi kapat",
@@ -70,13 +85,14 @@ export const food: Translation['food'] = {
     favoriteName: '★ {{name}}',
   },
   simple: {
-    noNutritionTitle: 'Kalori girilmedi',
-    noNutritionBody: 'Bu yiyecek 0 kcal sayılacak. Kaloriyi girin veya yukarıdaki “Yapay zekâ ile hesapla”yı kullanın.',
-    saveAnyway: 'Yine de kaydet',
     kcalFromMacros: '≈ {{kcal}} kcal, protein, karbonhidrat ve yağdan hesaplandı.',
     grams: "Gram",
     portionChip: "1 {{portion}} · {{grams}} g",
-    optionalHint: "İsteğe bağlı — bilmiyorsanız boş bırakın. Kayıt besin değerleri olmadan saklanır.",
+    unknownNutrition: 'besin değeri bilinmiyor',
+    unknownHint: 'Bu yiyeceğin besin değeri bilinmiyor. Kaloriyi (veya protein, karbonhidrat ve yağı) ambalajdan ya da tahmini girin. Hiçbir şey 0 olarak kaydedilmez.',
+    portionCount: '= {{count}} × {{portion}}',
+    unknownPicked: 'Bu yiyeceğin besin değeri bilinmiyor, bu yüzden henüz hesaplanamaz.',
+    enterValues: 'Besin değerini gir',
     noNutrition: "besin değeri girilmedi",
     approx: "Standart besin tablolarından yaklaşık değerler.",
     sectionMine: "Yiyeceklerim",

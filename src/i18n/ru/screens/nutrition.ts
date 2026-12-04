@@ -1,6 +1,7 @@
 import type { Translation } from '../../en';
 
 export const nutrition: Translation['nutrition'] = {
+  incomplete: '«+» — в некоторых записях не указаны {{macros}}, поэтому реальная сумма больше.',
   dailyGoal: "Цель на сегодня",
   kcalLeft: "осталось · {{eaten}} из {{target}} ккал",
   kcalOver: "сверх нормы · {{eaten}} из {{target}} ккал",

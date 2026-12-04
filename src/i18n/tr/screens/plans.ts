@@ -15,6 +15,13 @@ export const plans: Translation['plans'] = {
     other: 'Başka plan seç',
     badge: 'Önerilen',
   },
+  adapted: {
+    title: 'Plan size göre ayarlandı',
+    swapped: { one: 'Belirttiğiniz bölgeler için {{count}} hareket daha hafif biriyle değiştirildi.', other: 'Belirttiğiniz bölgeler için {{count}} hareket daha hafifleriyle değiştirildi.' },
+    removed: { one: '{{count}} hareket çıkarıldı: ekipmanınızla hafif bir alternatif yok.', other: '{{count}} hareket çıkarıldı: ekipmanınızla hafif bir alternatif yok.' },
+    shortened: 'Bazı günler yaklaşık {{minutes}} dakikaya sığacak şekilde kısaltıldı.',
+    footer: 'Planı istediğiniz zaman düzenleyebilirsiniz.',
+  },
   templates: {
     title: 'Başlangıç planları',
     subtitle: 'Birini ekleyin, sonra size uyacak şekilde düzenleyin',

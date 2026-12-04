@@ -9,6 +9,16 @@ export type Experience = 'beginner' | 'intermediate' | 'advanced';
 export type Equipment = 'full_gym' | 'dumbbells' | 'bodyweight' | 'mixed';
 export type UnitSystem = 'metric' | 'imperial';
 export type Sex = 'male' | 'female';
+/** How fast to move toward the goal weight (only used for lose_fat and build_muscle). */
+export type GoalPace = 'slow' | 'moderate' | 'fast';
+export const GOAL_PACES: readonly GoalPace[] = ['slow', 'moderate', 'fast'];
+
+/** Body areas to protect. Plans swap exercises that load them for gentler ones. */
+export const LIMITATIONS = ['shoulder', 'lower_back', 'knee', 'wrist_elbow'] as const;
+export type Limitation = (typeof LIMITATIONS)[number];
+
+/** Session length choices in minutes; null = no limit. */
+export const SESSION_MINUTES = [30, 45, 60, 90] as const;
 
 export const MUSCLE_GROUPS = [
   'chest',
@@ -41,6 +51,11 @@ export interface Profile {
   sex: Sex | null;
   targetWeightKg: number | null;
   focusAreas: FocusArea[];
+  /** Injuries or sore areas to protect (empty = none). */
+  limitations: Limitation[];
+  /** Preferred length of one workout in minutes; null = no limit. */
+  sessionMinutes: number | null;
+  goalPace: GoalPace;
   /** User-editable daily targets. null = no target set. */
   calorieTarget: number | null;
   proteinTargetG: number | null;
@@ -189,7 +204,8 @@ export interface FoodEntry {
   name: string;
   servings: number;
   calories: number;
-  proteinG: number;
-  carbsG: number;
-  fatG: number;
+  /** null = unknown (e.g. a calories-only quick add), never shown as 0. */
+  proteinG: number | null;
+  carbsG: number | null;
+  fatG: number | null;
 }

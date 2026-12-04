@@ -2,10 +2,11 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Alert, Pressable, View } from 'react-native';
 import { ScreenHeader, Stepper } from '../../components/common';
 import { AppText, Button, Card, Chip, Divider, Field, Row, Screen, SegmentedControl } from '../../components/ui';
+import { gramsFor, hasQuantity, parseFoodQuantity } from '../../data/foodQuantity';
 import { GENERIC_PREFIX, genericFoodById, normalize, searchGenericFoods } from '../../data/foodSearch';
 import type { GenericFood } from '../../data/foods';
 import { mealLabel } from '../../domain/labels';
@@ -23,6 +24,8 @@ const MEALS: Meal[] = ['breakfast', 'lunch', 'dinner', 'snacks'];
 const r1 = (n: number) => Math.round(n * 10) / 10;
 /** Foods measured per 100 g (database foods) are logged in grams. */
 const isPer100g = (f: Food) => f.servingUnit === 'g' && f.servingSize === 100;
+/** A saved food with no nutrition at all: unknown, not "0 kcal". */
+const isUnknown = (f: Pick<Food, 'calories' | 'proteinG' | 'carbsG' | 'fatG'>) => !f.calories && !f.proteinG && !f.carbsG && !f.fatG;
 
 /** A built-in database food as an unsaved per-100 g Food (saved on first use). */
 const genericAsFood = (g: GenericFood, lang: Lang): Food => ({
@@ -46,7 +49,7 @@ export default function AddFood() {
   const db = useSQLiteContext();
   const t = useT();
   const lang = useLang();
-  const params = useLocalSearchParams<{ meal?: Meal; day?: string; q?: string; pick?: string; grams?: string }>();
+  const params = useLocalSearchParams<{ meal?: Meal; day?: string; q?: string; pick?: string; food?: string; grams?: string }>();
   const day = params.day ?? localDay();
   const [meal, setMeal] = useState<Meal>(params.meal ?? mealForNow());
   const [query, setQuery] = useState(typeof params.q === 'string' ? params.q : '');
@@ -63,6 +66,21 @@ export default function AddFood() {
     return picked && grams > 0 ? Math.min(grams, 5000) : 1;
   });
   const [macro, setMacro] = useState({ kcal: '', p: '', c: '', f: '' });
+  // Opened from the barcode scanner: a saved food and the package's serving size.
+  const savedFoodId = typeof params.food === 'string' ? params.food : null;
+  useEffect(() => {
+    if (!savedFoodId) return;
+    let alive = true;
+    foodRepository.getFood(db, savedFoodId).then((f) => {
+      if (!alive || !f) return;
+      const grams = Number(params.grams);
+      setPicked(f);
+      setAmount(isPer100g(f) ? (grams > 0 ? Math.min(grams, 5000) : 100) : 1);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [db, savedFoodId, params.grams]);
   const [busy, setBusy] = useState(false);
   // AI results from a photo or a typed food; the user reviews them before saving.
   const [ai, setAi] = useState<AiFoodDraft[] | null>(null);
@@ -83,7 +101,8 @@ export default function AddFood() {
         foodId: null,
         name: t('food.quick.entryName'),
         servings: 1,
-        perServing: { calories: Math.round(quickKcal), proteinG: quickP, carbsG: 0, fatG: 0 },
+        // Only calories (and maybe protein) are known: the rest stays unknown, not 0.
+        perServing: { calories: Math.round(quickKcal), proteinG: quick!.p.trim() ? quickP : null, carbsG: null, fatG: null },
       });
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
       router.back();
@@ -148,13 +167,16 @@ export default function AddFood() {
     }
   };
 
+  // "3 yumurta" → search "yumurta", amount 3 pieces (worked out offline).
+  const typed = useMemo(() => parseFoodQuantity(query), [query]);
+  const searchName = typed.name;
   const load = useCallback(async () => {
-    if (query.trim()) setMine(await foodRepository.searchFoods(db, query));
+    if (searchName.trim()) setMine(await foodRepository.searchFoods(db, searchName));
     else {
       const [fav, recent] = await Promise.all([foodRepository.favoriteFoods(db), foodRepository.recentFoods(db)]);
       setMine([...fav, ...recent.filter((r) => !fav.some((f) => f.id === r.id))]);
     }
-  }, [db, query]);
+  }, [db, searchName]);
 
   useFocusEffect(
     useCallback(() => {
@@ -162,17 +184,18 @@ export default function AddFood() {
     }, [load]),
   );
 
-  const generic = query.trim() ? searchGenericFoods(query, lang) : [];
+  const generic = searchName.trim() ? searchGenericFoods(searchName, lang) : [];
   // Database foods already saved in "my foods" are shown once, in the database section.
   const mineShown = query.trim() ? mine.filter((f) => !(f.id.startsWith(GENERIC_PREFIX) && generic.some((g) => GENERIC_PREFIX + g.id === f.id))) : mine;
-  const q = normalize(query);
+  const q = normalize(searchName);
   const exact = q !== '' && (mine.some((f) => normalize(f.name) === q) || generic.some((g) => normalize(g.names[lang]) === q));
 
   const pickFood = (f: Food) => {
     setPicked(f);
     setCreating(false);
     const g = genericFoodById(f.id);
-    setAmount(isPer100g(f) ? (g?.portions[0]?.grams ?? 100) : 1);
+    if (isPer100g(f)) setAmount((g ? gramsFor(g, typed) : typed.grams) ?? g?.portions[0]?.grams ?? 100);
+    else setAmount(typed.count ? Math.min(Math.max(typed.count, 0.5), 20) : 1);
   };
 
   const pickGeneric = async (g: GenericFood) => {
@@ -192,7 +215,7 @@ export default function AddFood() {
   const startCreate = () => {
     setPicked(null);
     setCreating(true);
-    setAmount(1);
+    setAmount(typed.count ? Math.min(Math.max(typed.count, 0.5), 20) : 1);
   };
 
   const m = {
@@ -201,8 +224,9 @@ export default function AddFood() {
     c: macro.c ? parseDecimal(macro.c, { min: 0, max: 500 }) : 0,
     f: macro.f ? parseDecimal(macro.f, { min: 0, max: 500 }) : 0,
   };
-  // Only the name is required; nutrition values are optional.
-  const createValid = creating && query.trim().length > 0 && Object.values(m).every((v) => v !== null);
+  // Calories, or at least one macro, must be known: an unknown food is never saved as 0 kcal.
+  const nutritionKnown = macro.kcal.trim() !== '' || [macro.p, macro.c, macro.f].some((v) => v.trim() !== '');
+  const createValid = creating && searchName.trim().length > 0 && nutritionKnown && Object.values(m).every((v) => v !== null);
   const servings = picked && isPer100g(picked) ? amount / 100 : amount;
   // Calories left empty but macros entered: 4 kcal per g of protein and carbs, 9 per g of fat.
   const kcalFromMacros = !macro.kcal.trim() && ((m.p ?? 0) > 0 || (m.c ?? 0) > 0 || (m.f ?? 0) > 0) ? Math.round(4 * (m.p ?? 0) + 4 * (m.c ?? 0) + 9 * (m.f ?? 0)) : null;
@@ -210,21 +234,17 @@ export default function AddFood() {
   const per = picked ?? (creating ? { calories: newKcal, proteinG: m.p ?? 0 } : null);
   const pickedGeneric = picked ? genericFoodById(picked.id) : undefined;
 
-  const add = async (confirmedEmpty = false) => {
-    if (creating && createValid && !confirmedEmpty && newKcal === 0) {
-      Alert.alert(t('food.simple.noNutritionTitle'), t('food.simple.noNutritionBody'), [
-        { text: t('common.actions.cancel'), style: 'cancel' },
-        { text: t('food.simple.saveAnyway'), onPress: () => add(true) },
-      ]);
-      return;
-    }
+  const pickedUnknown = picked !== null && !pickedGeneric && isUnknown(picked);
+
+  const add = async () => {
+    if (pickedUnknown) return;
     setBusy(true);
     try {
       let food = picked;
       if (creating) {
         if (!createValid) return;
         food = await foodRepository.createFood(db, {
-          name: query.trim(),
+          name: searchName.trim(),
           servingSize: 1,
           servingUnit: 'serving',
           calories: newKcal,
@@ -280,6 +300,13 @@ export default function AddFood() {
           />
         </Row>
       ) : null}
+
+      <Button
+        label={t('food.barcode.scan')}
+        variant="secondary"
+        style={{ marginTop: spacing.sm }}
+        onPress={() => router.push({ pathname: '/food/scan', params: { meal, day } })}
+      />
 
       <Button
         label={quick ? t('food.quick.close') : t('food.quick.open')}
@@ -408,7 +435,7 @@ export default function AddFood() {
           >
             <Ionicons name="create-outline" size={22} color={colors.primary} />
             <AppText variant="bodyStrong" color={colors.primary} style={{ flex: 1 }}>
-              {t('food.simple.createNew', { name: query.trim() })}
+              {t('food.simple.createNew', { name: searchName.trim() })}
             </AppText>
           </Pressable>
         ) : null}
@@ -423,7 +450,7 @@ export default function AddFood() {
           <SectionLabel text={t('food.simple.sectionMine')} />
         ) : null}
         {mineShown.map((f) => (
-          <FoodRow key={f.id} title={f.name} subtitle={summaryOf(f.calories, f.proteinG)} favorite={f.isFavorite} selected={picked?.id === f.id} onPress={() => pickFood(f)} onLongPress={() => editFood(f)} />
+          <FoodRow key={f.id} title={f.name} subtitle={isUnknown(f) ? t('food.simple.unknownNutrition') : summaryOf(f.calories, f.proteinG)} favorite={f.isFavorite} selected={picked?.id === f.id} onPress={() => pickFood(f)} onLongPress={() => editFood(f)} />
         ))}
 
         {generic.length > 0 ? <SectionLabel text={t('food.simple.sectionDb')} /> : null}
@@ -431,7 +458,12 @@ export default function AddFood() {
           <FoodRow
             key={g.id}
             title={g.names[lang]}
-            subtitle={`${summaryOf(g.per100g.kcal, g.per100g.protein)} · 100 ${t('common.units.g')}`}
+            subtitle={(() => {
+              const grams = hasQuantity(typed) ? gramsFor(g, typed) : null;
+              return grams
+                ? `${grams} ${t('common.units.g')} · ${summaryOf((g.per100g.kcal * grams) / 100, (g.per100g.protein * grams) / 100)}`
+                : `${summaryOf(g.per100g.kcal, g.per100g.protein)} · 100 ${t('common.units.g')}`;
+            })()}
             selected={picked?.id === GENERIC_PREFIX + g.id}
             onPress={() => pickGeneric(g)}
           />
@@ -446,9 +478,9 @@ export default function AddFood() {
 
       {creating ? (
         <Card style={{ marginTop: spacing.md, gap: spacing.md, borderColor: colors.primary }}>
-          <AppText variant="bodyStrong">{t('food.simple.newFoodTitle', { name: query.trim() })}</AppText>
-          <AppText variant="caption" color={colors.textSecondary}>
-            {t('food.simple.optionalHint')}
+          <AppText variant="bodyStrong">{t('food.simple.newFoodTitle', { name: searchName.trim() })}</AppText>
+          <AppText variant="caption" color={nutritionKnown ? colors.textSecondary : colors.warning}>
+            {t('food.simple.unknownHint')}
           </AppText>
           {kcalFromMacros !== null ? (
             <AppText variant="caption" color={colors.primary}>
@@ -483,6 +515,15 @@ export default function AddFood() {
                 </View>
               ) : null}
               <Stepper label={t('food.simple.grams')} value={amount} min={5} max={2000} step={10} format={(v) => `${v} ${t('common.units.g')}`} onChange={setAmount} />
+              {(() => {
+                // "150 g = 3 piece": show the count when the grams are whole portions.
+                const p = pickedGeneric?.portions.find((x) => amount % x.grams === 0 && amount / x.grams > 1);
+                return p ? (
+                  <AppText variant="caption" color={colors.textSecondary} style={{ textAlign: 'center' }}>
+                    {t('food.simple.portionCount', { count: amount / p.grams, portion: t(`common.portions.${p.key}`) })}
+                  </AppText>
+                ) : null;
+              })()}
             </>
           ) : (
             <Stepper
@@ -495,7 +536,15 @@ export default function AddFood() {
               onChange={setAmount}
             />
           )}
-          {per ? (
+          {pickedUnknown ? (
+            <>
+              <Divider />
+              <AppText color={colors.warning} style={{ textAlign: 'center' }}>
+                {t('food.simple.unknownPicked')}
+              </AppText>
+              <Button label={t('food.simple.enterValues')} variant="secondary" onPress={() => editFood(picked!)} />
+            </>
+          ) : per ? (
             <>
               <Divider />
               <AppText variant="bodyStrong" style={{ textAlign: 'center' }}>
@@ -508,7 +557,7 @@ export default function AddFood() {
               ) : null}
             </>
           ) : null}
-          <Button label={t('food.simple.addToDiary')} onPress={() => add()} loading={busy} disabled={creating ? !createValid : !picked} />
+          <Button label={t('food.simple.addToDiary')} onPress={() => add()} loading={busy} disabled={creating ? !createValid : !picked || pickedUnknown} />
         </Card>
       ) : null}
     </Screen>

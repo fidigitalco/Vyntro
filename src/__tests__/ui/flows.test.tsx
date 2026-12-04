@@ -50,15 +50,15 @@ describe('onboarding', () => {
     await fireEvent.press(screen.getByLabelText(/^Full gym/));
     await fireEvent.press(screen.getByLabelText('Continue'));
 
-    // Targets prefilled from the estimate: 80 kg × 1.8 g = 145 g protein; 3 days → 1780 × 1.375 × 1.1 ≈ 2700 kcal.
+    // Targets prefilled from the estimate: 80 kg × 1.8 g = 145 g protein; 3 days → 1780 × 1.375 + 300 (steady gain) ≈ 2750 kcal.
     expect(screen.getByLabelText('Protein').props.value).toBe('145');
-    expect(screen.getByLabelText('Calories to eat per day (optional)').props.value).toBe('2700');
+    expect(screen.getByLabelText('Calories to eat per day (optional)').props.value).toBe('2750');
 
     await fireEvent.press(screen.getByLabelText('Finish'));
 
     await waitFor(() => expect(router.replace).toHaveBeenCalledWith('/today'));
     const p = await profileRepository.get(db);
-    expect(p).toMatchObject({ goal: 'build_muscle', experience: 'beginner', proteinTargetG: 145, calorieTarget: 2700, focusAreas: [] });
+    expect(p).toMatchObject({ goal: 'build_muscle', experience: 'beginner', proteinTargetG: 145, calorieTarget: 2750, focusAreas: [], limitations: [], sessionMinutes: null, goalPace: 'moderate' });
     expect(useProfileStore.getState().latestWeight?.weightKg).toBe(80);
     db.close();
   });
@@ -153,6 +153,69 @@ describe('nutrition', () => {
     expect(entry.meal).toBe('dinner');
     expect(entry.calories).toBeGreaterThan(0);
     expect(entry.proteinG).toBeGreaterThan(0);
+    db.close();
+  });
+});
+
+describe('nutrition: amounts and unknown values', () => {
+  const pickRow = async (pattern: RegExp) => {
+    const rows = await screen.findAllByRole('button');
+    const row = rows.find((r) => pattern.test(String(r.props.accessibilityLabel)) && !/as a new food/.test(String(r.props.accessibilityLabel)));
+    expect(row).toBeTruthy();
+    await fireEvent.press(row!);
+  };
+
+  it('"3 eggs" logs 150 g with calories and protein from the offline database', async () => {
+    const db = await freshDb();
+    setParams({ meal: 'breakfast', day: '2026-11-27' });
+    await render(<AddFood />);
+
+    await fireEvent.changeText(screen.getByLabelText('Search my foods'), '3 eggs');
+    // The row already shows the amount: 150 g · 215 kcal.
+    await pickRow(/^Egg, whole.*150 g/);
+    expect(await screen.findByText('= 3 × piece')).toBeTruthy();
+    await fireEvent.press(await screen.findByLabelText('Add to diary'));
+
+    await waitFor(() => expect(router.back).toHaveBeenCalled());
+    const [entry] = await foodRepository.entriesForDay(db, '2026-11-27');
+    expect(entry).toMatchObject({ name: 'Egg, whole (boiled or raw)', servings: 1.5 });
+    expect(Math.round(entry.calories)).toBe(215);
+    expect(entry.proteinG).toBeCloseTo(18.9, 1);
+    expect(entry.carbsG).toBeCloseTo(1.05, 0); // 0.7 g per 100 g × 1.5
+    expect(entry.fatG).toBeCloseTo(14.3, 1);
+    db.close();
+  });
+
+  it('never saves an unknown food as 0 kcal', async () => {
+    const db = await freshDb();
+    setParams({ meal: 'lunch', day: '2026-11-27' });
+    await render(<AddFood />);
+
+    await fireEvent.changeText(screen.getByLabelText('Search my foods'), 'Grandma soup');
+    await fireEvent.press(await screen.findByText('Add “Grandma soup” as a new food'));
+    expect(screen.getByLabelText('Add to diary').props.accessibilityState?.disabled).toBe(true);
+    await fireEvent.press(screen.getByLabelText('Add to diary'));
+    expect(await foodRepository.entriesForDay(db, '2026-11-27')).toHaveLength(0);
+
+    // Typing a value (even protein only) makes it known.
+    await fireEvent.changeText(screen.getByLabelText('Protein'), '10');
+    await fireEvent.press(screen.getByLabelText('Add to diary'));
+    await waitFor(() => expect(router.back).toHaveBeenCalled());
+    const [entry] = await foodRepository.entriesForDay(db, '2026-11-27');
+    expect(entry).toMatchObject({ name: 'Grandma soup', calories: 40, proteinG: 10 });
+    db.close();
+  });
+
+  it('asks for values when a saved food has no nutrition', async () => {
+    const db = await freshDb();
+    await foodRepository.createFood(db, { name: 'Mystery bar', servingSize: 1, servingUnit: 'serving', calories: 0, proteinG: 0, carbsG: 0, fatG: 0 });
+    setParams({ meal: 'snacks', day: '2026-11-27' });
+    await render(<AddFood />);
+
+    await fireEvent.changeText(screen.getByLabelText('Search my foods'), 'Mystery');
+    await pickRow(/^Mystery bar\. nutrition unknown/);
+    expect(await screen.findByText('Enter nutrition values')).toBeTruthy();
+    expect(screen.getByLabelText('Add to diary').props.accessibilityState?.disabled).toBe(true);
     db.close();
   });
 });

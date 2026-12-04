@@ -16,6 +16,8 @@ import { colors, spacing } from '../../theme';
 
 const MEALS: Meal[] = ['breakfast', 'lunch', 'dinner', 'snacks'];
 const fmt = (n: number) => (Math.round(n * 10) / 10).toString();
+/** An entry's macro: '?' when unknown, never 0. */
+const fmtMacro = (n: number | null) => (n === null ? '?' : fmt(n));
 
 export default function Nutrition() {
   const t = useT();
@@ -42,7 +44,7 @@ export default function Nutrition() {
   const today = localDay();
 
   const editEntry = (e: FoodEntry) =>
-    Alert.alert(e.name, t('nutrition.entrySummary', { servings: fmt(e.servings), kcal: Math.round(e.calories), protein: fmt(e.proteinG) }), [
+    Alert.alert(e.name, t('nutrition.entrySummary', { servings: fmt(e.servings), kcal: Math.round(e.calories), protein: fmtMacro(e.proteinG) }), [
       { text: t('nutrition.half'), onPress: () => foodRepository.updateEntryServings(db, e.id, e.servings / 2).then(load) },
       { text: t('nutrition.double'), onPress: () => foodRepository.updateEntryServings(db, e.id, e.servings * 2).then(load) },
       { text: t('common.actions.delete'), style: 'destructive', onPress: () => foodRepository.deleteEntry(db, e.id).then(load) },
@@ -55,7 +57,9 @@ export default function Nutrition() {
     load();
   };
 
-  const macros: { key: string; name: string; value: number; target: number | null; unit: string }[] = [
+  // A total with an unknown part is a minimum: "45+ g".
+  const plus = (m: 'protein' | 'carbs' | 'fat') => (totals.incomplete.includes(m) ? '+' : '');
+  const macros: { key: 'carbs' | 'fat'; name: string; value: number; target: number | null; unit: string }[] = [
     { key: 'carbs', name: t('food.macros.carbs'), value: totals.carbsG, target: profile.carbsTargetG, unit: t('common.units.g') },
     { key: 'fat', name: t('food.macros.fat'), value: totals.fatG, target: profile.fatTargetG, unit: t('common.units.g') },
   ];
@@ -106,7 +110,8 @@ export default function Nutrition() {
                 {t('food.macros.protein')}
               </AppText>
               <AppText variant="bodyStrong">
-                {Math.round(totals.proteinG)} / {profile.proteinTargetG} {t('common.units.g')}
+                {Math.round(totals.proteinG)}
+                {plus('protein')} / {profile.proteinTargetG} {t('common.units.g')}
               </AppText>
             </Row>
             <ProgressBar value={totals.proteinG} max={profile.proteinTargetG} color={colors.secondary} label={t('nutrition.proteinProgress')} />
@@ -152,14 +157,14 @@ export default function Nutrition() {
                     key={e.id}
                     title={e.name}
                     subtitle={
-                      e.calories === 0 && e.proteinG === 0 && e.carbsG === 0 && e.fatG === 0
+                      e.calories === 0 && !e.proteinG && !e.carbsG && !e.fatG
                         ? t('food.simple.noNutrition')
                         : t('nutrition.entrySubtitle', {
                             servings: fmt(e.servings),
                             kcal: Math.round(e.calories),
-                            p: fmt(e.proteinG),
-                            c: fmt(e.carbsG),
-                            f: fmt(e.fatG),
+                            p: fmtMacro(e.proteinG),
+                            c: fmtMacro(e.carbsG),
+                            f: fmtMacro(e.fatG),
                           })
                     }
                     onPress={() => editEntry(e)}
@@ -182,12 +187,18 @@ export default function Nutrition() {
               </AppText>
               <AppText variant="bodyStrong">
                 {Math.round(m.value)}
+                {plus(m.key)}
                 {m.target ? ` / ${m.target}` : ''} {m.unit}
               </AppText>
             </Row>
             {m.target ? <ProgressBar value={m.value} max={m.target} color={colors.secondary} label={t('nutrition.macroProgress', { label: m.name })} /> : null}
           </View>
         ))}
+        {totals.incomplete.length ? (
+          <AppText variant="caption" color={colors.muted}>
+            {t('nutrition.incomplete', { macros: totals.incomplete.map((m) => t(`food.macros.${m}`).toLowerCase()).join(', ') })}
+          </AppText>
+        ) : null}
       </Card>
 
       <View style={{ marginTop: spacing.md }}>

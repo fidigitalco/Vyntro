@@ -1,4 +1,5 @@
 import type { Db } from '../db/types';
+import type { Macro } from './foodRepository';
 
 export interface DayNutritionTotals {
   calories: number;
@@ -6,6 +7,8 @@ export interface DayNutritionTotals {
   carbsG: number;
   fatG: number;
   entries: number;
+  /** Macros unknown in some entry today: those totals are a minimum. */
+  incomplete: Macro[];
 }
 
 export interface WorkoutSummaryRow {
@@ -18,8 +21,18 @@ export interface WorkoutSummaryRow {
 
 export const dashboardRepository = {
   async nutritionTotals(db: Db, day: string): Promise<DayNutritionTotals> {
-    const r = await db.getFirstAsync<{ calories: number | null; protein: number | null; carbs: number | null; fat: number | null; n: number }>(
-      `SELECT SUM(calories) AS calories, SUM(protein_g) AS protein, SUM(carbs_g) AS carbs, SUM(fat_g) AS fat, COUNT(*) AS n
+    const r = await db.getFirstAsync<{
+      calories: number | null;
+      protein: number | null;
+      carbs: number | null;
+      fat: number | null;
+      n: number;
+      np: number | null;
+      nc: number | null;
+      nf: number | null;
+    }>(
+      `SELECT SUM(calories) AS calories, SUM(protein_g) AS protein, SUM(carbs_g) AS carbs, SUM(fat_g) AS fat, COUNT(*) AS n,
+         SUM(protein_g IS NULL) AS np, SUM(carbs_g IS NULL) AS nc, SUM(fat_g IS NULL) AS nf
        FROM food_entries WHERE eaten_on = ?`,
       [day],
     );
@@ -29,6 +42,7 @@ export const dashboardRepository = {
       carbsG: r?.carbs ?? 0,
       fatG: r?.fat ?? 0,
       entries: r?.n ?? 0,
+      incomplete: [r?.np ? 'protein' : null, r?.nc ? 'carbs' : null, r?.nf ? 'fat' : null].filter((m): m is Macro => m !== null),
     };
   },
 

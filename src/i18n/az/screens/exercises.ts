@@ -24,6 +24,7 @@ export const exercises: Translation['exercises'] = {
     alsoWorks: ' · Həmçinin işləyir: {{muscles}}',
     howTo: 'Necə yerinə yetirmək',
     safety: 'Təhlükəsizlik',
+    limitationWarning: 'Bu hərəkət profilinizdə qeyd etdiyiniz nahiyəni yükləyə bilər: {{areas}}. Yüngül çəki götürün, ağrısız hərəkət aralığında edin və ya başqası ilə əvəz edin.',
     guidance:
       'Yalnız ümumi tövsiyədir. Tətbiq texnikanızı qiymətləndirə bilməz — əmin deyilsinizsə, ixtisaslı məşqçiyə müraciət edin.',
     yourHistory: 'Sizin tarixçəniz',

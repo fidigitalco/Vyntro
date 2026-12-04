@@ -1,6 +1,21 @@
 import type { Translation } from '../../en';
 
 export const food: Translation['food'] = {
+  barcode: {
+    scan: 'Barkodu skan et',
+    hint: 'Kameranı qablaşdırmadakı barkoda tutun.',
+    looking: 'Axtarılır…',
+    source: 'Qida dəyəri pulsuz icma bazası Open Food Facts-dən götürülür. Qablaşdırma ilə tutuşdurun.',
+    notFoundTitle: 'Məhsul tapılmadı',
+    notFound: '{{code}} barkodu hələ bazada yoxdur. Qidanı özünüz daxil edə bilərsiniz.',
+    noNutrition: '“{{name}}” üçün bazada hələ qida dəyəri yoxdur. Dəyərləri qablaşdırmadan daxil edə bilərsiniz.',
+    scanAgain: 'Yenidən skan et',
+    enterManually: 'Əl ilə daxil et',
+    permissionTitle: 'Kameraya icazə',
+    permissionBody: 'Barkodu oxumaq üçün Vyntro-ya kamera lazımdır. Yalnız barkod nömrəsi istifadə olunur.',
+    allow: 'Kameraya icazə ver',
+    openSettings: 'Ayarları aç',
+  },
   quick: {
     open: "Sürətli əlavə — yalnız kalori",
     close: "Sürətli əlavəni bağla",
@@ -70,13 +85,14 @@ export const food: Translation['food'] = {
     favoriteName: '★ {{name}}',
   },
   simple: {
-    noNutritionTitle: 'Kalori yazılmayıb',
-    noNutritionBody: 'Bu yemək 0 kkal sayılacaq. Kalorini yazın və ya yuxarıdakı “AI ilə hesabla” düyməsindən istifadə edin.',
-    saveAnyway: 'Yenə də saxla',
     kcalFromMacros: '≈ {{kcal}} kkal, protein, karbohidrat və yağdan hesablandı.',
     grams: "Qram",
     portionChip: "1 {{portion}} · {{grams}} q",
-    optionalHint: "Məcburi deyil — bilmirsinizsə boş saxlayın. Onda qeyd qida dəyərləri olmadan saxlanılacaq.",
+    unknownNutrition: 'qida dəyəri məlum deyil',
+    unknownHint: 'Bu qidanın qida dəyəri məlum deyil. Kalorini (və ya zülal, karbohidrat və yağı) qablaşdırmadan və ya təxmini daxil edin. Heç nə 0 kimi yazılmır.',
+    portionCount: '= {{count}} × {{portion}}',
+    unknownPicked: 'Bu qidanın qida dəyəri məlum deyil, ona görə hələ hesablana bilməz.',
+    enterValues: 'Qida dəyərini daxil et',
     noNutrition: "qida dəyəri daxil edilməyib",
     approx: "Standart qida cədvəllərindən təxmini dəyərlər.",
     sectionMine: "Mənim qidalarım",

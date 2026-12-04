@@ -62,8 +62,8 @@
       [
         "expo-image-picker",
         {
-          "cameraPermission": "Vyntro uses the camera only when you take a progress photo. Photos stay on this device.",
-          "photosPermission": "Vyntro opens your photo library only when you choose a progress photo. Photos stay on this device.",
+          "cameraPermission": "Vyntro uses the camera when you take a progress photo, photograph a meal for nutrition estimates, or scan a food barcode. Progress photos stay on this device.",
+          "photosPermission": "Vyntro opens your photo library when you choose a progress photo or a meal photo. Progress photos stay on this device.",
           "microphonePermission": false
         }
       ],
@@ -85,7 +85,16 @@
         }
       ],
       "@react-native-community/datetimepicker",
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Vyntro uses the camera when you take a progress photo, photograph a meal for nutrition estimates, or scan a food barcode. Progress photos stay on this device.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "barcodeScannerEnabled": true
+        }
+      ]
     ],
     "scheme": "vyntro",
     "backgroundColor": "#050807",

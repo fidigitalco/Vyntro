@@ -77,7 +77,10 @@
     {
       "heading": "6. Camera and photo library",
       "paragraphs": [
-        "Vyntro asks for camera or photo-library access only when you choose to add a progress photo. Only the photos you select are copied into the app. They are never uploaded."
+        "Vyntro asks for camera or photo-library access only when you use a feature that needs it.",
+        "Progress photos: only the photos you select are copied into the app. They are never uploaded.",
+        "Meal photos (AI food scanner): the photo you take or choose is sent to our server for a nutrition estimate, as described in section 9. It is not stored.",
+        "Barcode scanner: the camera reads the barcode on the device; no image leaves your phone. Only the barcode number is sent to Open Food Facts (world.openfoodfacts.org), a free, open food database, to look up the product's nutrition. No account or personal data is sent with it. Open Food Facts' privacy policy: https://world.openfoodfacts.org/privacy. A product you add is saved in your foods on this device, so scanning it again works offline."
       ]
     },
     {

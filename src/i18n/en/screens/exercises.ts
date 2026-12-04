@@ -22,6 +22,7 @@ export const exercises = {
     alsoWorks: ' · Also works: {{muscles}}',
     howTo: 'How to',
     safety: 'Safety',
+    limitationWarning: 'This exercise can load an area you noted in your profile ({{areas}}). Go lighter, use a pain-free range, or swap it.',
     guidance: 'General guidance only. The app can’t assess your technique — consider a qualified coach if unsure.',
     yourHistory: 'Your history',
     sessionsLogged: { one: '{{count}} session logged', other: '{{count}} sessions logged' },

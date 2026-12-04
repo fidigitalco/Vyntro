@@ -77,7 +77,10 @@
     {
       "heading": "6. Kamera və foto qalereyası",
       "paragraphs": [
-        "Vyntro kameraya və ya foto qalereyasına giriş icazəsini yalnız siz irəliləyiş fotosu əlavə etməyi seçdikdə istəyir. Tətbiqə yalnız seçdiyiniz fotolar kopyalanır. Onlar heç vaxt serverə yüklənmir."
+        "Vyntro kameraya və ya foto qalereyasına giriş icazəsini yalnız buna ehtiyacı olan funksiyadan istifadə etdiyiniz zaman istəyir.",
+        "İrəliləyiş fotoları: tətbiqə yalnız seçdiyiniz fotolar kopyalanır. Onlar heç vaxt serverə yüklənmir.",
+        "Yemək fotoları (AI qida skaneri): çəkdiyiniz və ya seçdiyiniz foto qida dəyərini təxmin etmək üçün 9-cu bölmədə təsvir olunduğu kimi serverimizə göndərilir. O, saxlanılmır.",
+        "Barkod skaneri: kamera barkodu cihazın özündə oxuyur, heç bir şəkil telefonunuzdan çıxmır. Məhsulun qida dəyərini tapmaq üçün yalnız barkod nömrəsi pulsuz və açıq qida bazası olan Open Food Facts-ə (world.openfoodfacts.org) göndərilir. Onunla birlikdə hesab və ya şəxsi məlumat göndərilmir. Open Food Facts-in məxfilik siyasəti: https://world.openfoodfacts.org/privacy. Əlavə etdiyiniz məhsul bu cihazda qidalarınız arasında saxlanılır, ona görə onu yenidən skan etmək internetsiz işləyir."
       ]
     },
     {

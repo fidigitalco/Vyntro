@@ -31,6 +31,9 @@ export const profile: Translation['profile'] = {
   title: 'Профиль',
   trainingProfile: 'Тренировочный профиль',
   goal: 'Цель',
+  pace: 'Темп',
+  sessionLength: 'Длительность тренировки',
+  limitations: 'Травмы / болезненные зоны',
   experience: 'Опыт',
   trainingDays: 'Дни тренировок',
   perWeek: {

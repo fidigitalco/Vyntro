@@ -611,7 +611,7 @@ export const GENERIC_FOODS: GenericFood[] = [
     [220, 25, 0, 13], [['serving', 150]]),
   food('tomato_eggs',
     ['Tomato & eggs', 'Яичница с помидорами', 'Pomidor-yumurta', 'Domatesli yumurta'],
-    ['pomidor yumurta', 'yumurta', 'menemen', 'яичница'],
+    ['pomidor yumurta', 'pomidorlu yumurta', 'яичница с помидорами'],
     [120, 6, 4, 9], [['serving', 200]]),
   food('khash',
     ['Khash (hoof soup)', 'Хаш', 'Xaş', 'Paça çorbası'],

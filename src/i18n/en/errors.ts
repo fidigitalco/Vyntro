@@ -4,6 +4,8 @@ export const errors = {
   ageRange: 'Age must be 13–100.',
   heightRange: 'Height looks out of range.',
   targetWeightRange: 'Target weight looks out of range.',
+  barcodeFailed: 'Could not look up this barcode. Try again later.',
+  sessionMinutes: 'Session length looks out of range.',
   targetRange: '{{label}} looks out of range.',
   targetLabels: {
     calories: 'Calorie target',

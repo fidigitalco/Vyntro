@@ -28,7 +28,9 @@ export function searchGenericFoods(query: string, lang: Lang, limit = 25): Gener
     const all = [own, ...Object.values(g.names).map(normalize), ...g.aliases.map(normalize)];
     let score = 0;
     // An exact name or alias ("şor") beats a longer word that merely starts the same ("şorbası").
-    if (all.includes(q) || all.some((n) => n.split(/[\s(),/-]+/).includes(q))) score = 4;
+    // The whole name or an alias exactly ("yumurta" → egg) beats a dish that merely contains the word.
+    if (all.includes(q)) score = 5;
+    else if (all.some((n) => n.split(/[\s(),/-]+/).includes(q))) score = 4;
     else if (own.startsWith(q)) score = 3;
     else if (all.some((n) => n.startsWith(q) || n.split(/[\s(),/-]+/).some((w) => w.startsWith(q)))) score = 2;
     else if (all.some((n) => n.includes(q))) score = 1;

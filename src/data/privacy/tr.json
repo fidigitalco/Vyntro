@@ -77,7 +77,10 @@
     {
       "heading": "6. Kamera ve fotoğraf arşivi",
       "paragraphs": [
-        "Vyntro, kamera veya fotoğraf arşivi erişimini yalnızca bir ilerleme fotoğrafı eklemeyi seçtiğinizde ister. Yalnızca seçtiğiniz fotoğraflar uygulamaya kopyalanır. Bunlar hiçbir zaman yüklenmez."
+        "Vyntro kamera veya fotoğraf arşivi erişimini yalnızca buna ihtiyaç duyan bir özelliği kullandığınızda ister.",
+        "İlerleme fotoğrafları: uygulamaya yalnızca seçtiğiniz fotoğraflar kopyalanır. Hiçbir zaman sunucuya yüklenmez.",
+        "Yemek fotoğrafları (yapay zekâ yiyecek tarayıcısı): çektiğiniz veya seçtiğiniz fotoğraf, 9. bölümde açıklandığı gibi besin değeri tahmini için sunucumuza gönderilir. Saklanmaz.",
+        "Barkod tarayıcı: kamera barkodu cihazda okur, hiçbir görüntü telefonunuzdan çıkmaz. Ürünün besin değerini bulmak için yalnızca barkod numarası ücretsiz ve açık bir gıda veritabanı olan Open Food Facts’e (world.openfoodfacts.org) gönderilir. Bununla birlikte hesap veya kişisel veri gönderilmez. Open Food Facts gizlilik politikası: https://world.openfoodfacts.org/privacy. Eklediğiniz ürün bu cihazda yiyecekleriniz arasında saklanır, bu yüzden tekrar taramak internetsiz çalışır."
       ]
     },
     {

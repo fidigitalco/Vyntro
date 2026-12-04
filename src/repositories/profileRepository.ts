@@ -1,6 +1,6 @@
 import { AppError, translate } from '../i18n';
 import type { Db } from '../db/types';
-import { FOCUS_AREAS, type FocusArea, type Profile } from '../domain/models';
+import { FOCUS_AREAS, GOAL_PACES, LIMITATIONS, type FocusArea, type Limitation, type Profile } from '../domain/models';
 import { nowIso } from '../lib/dates';
 
 interface ProfileRow {
@@ -15,6 +15,9 @@ interface ProfileRow {
   sex: Profile['sex'];
   target_weight_kg: number | null;
   focus_areas: string;
+  limitations: string;
+  session_minutes: number | null;
+  goal_pace: string;
   calorie_target: number | null;
   protein_target_g: number | null;
   carbs_target_g: number | null;
@@ -34,6 +37,15 @@ function parseFocus(json: string): FocusArea[] {
   }
 }
 
+function parseLimitations(json: string): Limitation[] {
+  try {
+    const v = JSON.parse(json);
+    return Array.isArray(v) ? v.filter((x): x is Limitation => (LIMITATIONS as readonly string[]).includes(x)) : [];
+  } catch {
+    return [];
+  }
+}
+
 function fromRow(r: ProfileRow): Profile {
   return {
     name: r.display_name,
@@ -47,6 +59,9 @@ function fromRow(r: ProfileRow): Profile {
     sex: r.sex,
     targetWeightKg: r.target_weight_kg,
     focusAreas: parseFocus(r.focus_areas),
+    limitations: parseLimitations(r.limitations),
+    sessionMinutes: r.session_minutes,
+    goalPace: (GOAL_PACES as readonly string[]).includes(r.goal_pace) ? (r.goal_pace as Profile['goalPace']) : 'moderate',
     calorieTarget: r.calorie_target,
     proteinTargetG: r.protein_target_g,
     carbsTargetG: r.carbs_target_g,
@@ -58,8 +73,9 @@ function fromRow(r: ProfileRow): Profile {
   };
 }
 
-/** `name` may be omitted to keep the stored one. */
-export type ProfileInput = Omit<Profile, 'createdAt' | 'updatedAt' | 'name'> & { name?: string | null };
+type Kept = 'name' | 'limitations' | 'sessionMinutes' | 'goalPace';
+/** `name`, `limitations`, `sessionMinutes` and `goalPace` may be omitted to keep the stored values. */
+export type ProfileInput = Omit<Profile, 'createdAt' | 'updatedAt' | Kept> & Partial<Pick<Profile, Kept>>;
 
 export const MAX_NAME_LENGTH = 40;
 const cleanName = (n: string | null) => {
@@ -73,6 +89,7 @@ export function validateProfile(p: ProfileInput): AppError[] {
   const year = new Date().getFullYear();
   if (p.birthYear !== null && (p.birthYear < year - 100 || p.birthYear > year - 13)) errors.push(new AppError('errors.ageRange'));
   if (p.heightCm !== null && (p.heightCm < 100 || p.heightCm > 250)) errors.push(new AppError('errors.heightRange'));
+  if (p.sessionMinutes != null && (p.sessionMinutes < 15 || p.sessionMinutes > 240)) errors.push(new AppError('errors.sessionMinutes'));
   if (p.targetWeightKg !== null && (p.targetWeightKg < 30 || p.targetWeightKg > 300)) errors.push(new AppError('errors.targetWeightRange'));
   for (const [label, v, max] of [
     ['calories', p.calorieTarget, 10000],
@@ -96,13 +113,17 @@ export const profileRepository = {
     const errors = validateProfile(p);
     if (errors.length) throw errors[0];
     const now = nowIso();
-    const name = p.name === undefined ? ((await this.get(db))?.name ?? null) : cleanName(p.name);
+    const current = await this.get(db);
+    const name = p.name === undefined ? (current?.name ?? null) : cleanName(p.name);
+    const limitations = p.limitations ?? current?.limitations ?? [];
+    const sessionMinutes = p.sessionMinutes === undefined ? (current?.sessionMinutes ?? null) : p.sessionMinutes;
+    const goalPace = p.goalPace ?? current?.goalPace ?? 'moderate';
     await db.runAsync(
       `INSERT INTO profile (
         id, display_name, goal, experience, days_per_week, equipment, unit_system, birth_year, height_cm, sex,
         target_weight_kg, focus_areas, calorie_target, protein_target_g, carbs_target_g, fat_target_g,
-        progression_enabled, onboarding_completed_at, created_at, updated_at
-      ) VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        progression_enabled, onboarding_completed_at, limitations, session_minutes, goal_pace, created_at, updated_at
+      ) VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       ON CONFLICT(id) DO UPDATE SET
         display_name = excluded.display_name, goal = excluded.goal, experience = excluded.experience, days_per_week = excluded.days_per_week,
         equipment = excluded.equipment, unit_system = excluded.unit_system, birth_year = excluded.birth_year,
@@ -110,7 +131,8 @@ export const profileRepository = {
         focus_areas = excluded.focus_areas, calorie_target = excluded.calorie_target,
         protein_target_g = excluded.protein_target_g, carbs_target_g = excluded.carbs_target_g,
         fat_target_g = excluded.fat_target_g, progression_enabled = excluded.progression_enabled,
-        onboarding_completed_at = excluded.onboarding_completed_at, updated_at = excluded.updated_at`,
+        onboarding_completed_at = excluded.onboarding_completed_at, limitations = excluded.limitations,
+        session_minutes = excluded.session_minutes, goal_pace = excluded.goal_pace, updated_at = excluded.updated_at`,
       [
         name,
         p.goal,
@@ -129,6 +151,9 @@ export const profileRepository = {
         p.fatTargetG,
         p.progressionEnabled ? 1 : 0,
         p.onboardingCompletedAt,
+        JSON.stringify(limitations),
+        sessionMinutes,
+        goalPace,
         now,
         now,
       ],
