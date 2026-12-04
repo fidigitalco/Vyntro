@@ -3,6 +3,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react-nativ
 import { router } from 'expo-router';
 import Onboarding from '../../app/onboarding';
 import AddFood from '../../app/food/add';
+import EditFood from '../../app/food/edit';
 import ActiveWorkout from '../../app/workout/index';
 import ExerciseLibrary from '../../app/exercises/index';
 import { clearDeviceData, resetDevice } from '../../lib/resetDevice';
@@ -37,6 +38,9 @@ describe('onboarding', () => {
     await fireEvent.press(screen.getByLabelText(/^Build muscle/));
     await fireEvent.press(screen.getByLabelText('Continue'));
 
+    // The name is required.
+    expect(screen.getByLabelText('Continue')).toBeDisabled();
+    await fireEvent.changeText(screen.getByLabelText('Name'), 'Fuad');
     await fireEvent.changeText(screen.getByLabelText('Age'), '30');
     await fireEvent.changeText(screen.getByLabelText('Height'), '180');
     await fireEvent.changeText(screen.getByLabelText('Current weight'), '80');
@@ -58,7 +62,7 @@ describe('onboarding', () => {
 
     await waitFor(() => expect(router.replace).toHaveBeenCalledWith('/today'));
     const p = await profileRepository.get(db);
-    expect(p).toMatchObject({ goal: 'build_muscle', experience: 'beginner', proteinTargetG: 145, calorieTarget: 2750, focusAreas: [], limitations: [], sessionMinutes: null, goalPace: 'moderate' });
+    expect(p).toMatchObject({ goal: 'build_muscle', experience: 'beginner', proteinTargetG: 145, name: 'Fuad', calorieTarget: 2750, focusAreas: [], limitations: [], sessionMinutes: null, goalPace: 'moderate' });
     expect(useProfileStore.getState().latestWeight?.weightKg).toBe(80);
     db.close();
   });
@@ -216,6 +220,25 @@ describe('nutrition: amounts and unknown values', () => {
     await pickRow(/^Mystery bar\. nutrition unknown/);
     expect(await screen.findByText('Enter nutrition values')).toBeTruthy();
     expect(screen.getByLabelText('Add to diary').props.accessibilityState?.disabled).toBe(true);
+    db.close();
+  });
+});
+
+describe('my foods', () => {
+  it('a new food needs nutrition, then "Save and add to diary" opens it for logging', async () => {
+    const db = await freshDb();
+    setParams({});
+    await render(<EditFood />);
+    await fireEvent.changeText(screen.getByLabelText('Name'), 'Chicken');
+    expect(screen.getByLabelText('Save and add to diary')).toBeDisabled();
+    await fireEvent.changeText(screen.getByLabelText('Protein'), '31');
+    await fireEvent.changeText(screen.getByLabelText('Fat'), '3.6');
+    await fireEvent.press(screen.getByLabelText('Save and add to diary'));
+    await waitFor(() => expect(router.replace).toHaveBeenCalled());
+    const [food] = await foodRepository.searchFoods(db, 'Chicken');
+    // Calories worked out from the macros: 31 × 4 + 3.6 × 9 ≈ 156.
+    expect(food).toMatchObject({ name: 'Chicken', calories: 156, proteinG: 31 });
+    expect(router.replace).toHaveBeenCalledWith({ pathname: '/food/add', params: { food: food.id } });
     db.close();
   });
 });

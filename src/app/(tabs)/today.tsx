@@ -16,6 +16,7 @@ import { suggestNext, type ProgressionSuggestion } from '../../domain/progressio
 import { formatWeight, toDisplayWeight, weightUnit } from '../../domain/units';
 import { greetingFor, localDay, startOfWeek, weekdayIndex } from '../../lib/dates';
 import { startForDay } from '../../lib/workoutActions';
+import { effectiveTargets } from '../../domain/nutritionTargets';
 import { dashboardRepository, type DayNutritionTotals, type WorkoutSummaryRow } from '../../repositories/dashboardRepository';
 import { dayProgramRepository, type ProgramExercise } from '../../repositories/dayProgramRepository';
 import { planRepository, type PlanDayDetail, type PlanDetail } from '../../repositories/planRepository';
@@ -272,8 +273,8 @@ export default function Today() {
             onPress={() => router.push('/nutrition')}
             style={({ pressed }) => ({ flexDirection: 'row', marginTop: spacing.lg, gap: spacing.sm, opacity: pressed ? 0.7 : 1 })}
           >
-            <MacroPill label={tr('today.carbs')} value={data?.nutrition.carbsG ?? 0} incomplete={!!data?.nutrition.incomplete.includes('carbs')} target={profile.carbsTargetG} unit={tr('common.units.g')} />
-            <MacroPill label={tr('today.fat')} value={data?.nutrition.fatG ?? 0} incomplete={!!data?.nutrition.incomplete.includes('fat')} target={profile.fatTargetG} unit={tr('common.units.g')} />
+            <MacroPill label={tr('today.carbs')} value={data?.nutrition.carbsG ?? 0} incomplete={!!data?.nutrition.incomplete.includes('carbs')} target={effectiveTargets(profile).carbsG} unit={tr('common.units.g')} />
+            <MacroPill label={tr('today.fat')} value={data?.nutrition.fatG ?? 0} incomplete={!!data?.nutrition.incomplete.includes('fat')} target={effectiveTargets(profile).fatG} unit={tr('common.units.g')} />
           </Pressable>
         </Card>
       </View>

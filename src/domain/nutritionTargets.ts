@@ -157,6 +157,25 @@ export function estimateTargets(input: TargetInputs): NutritionTargets {
   };
 }
 
+/**
+ * Daily targets to show. When carbs or fat were never set but a calorie target exists, they are
+ * worked out from it the same way as the estimate: fat ≈ 25% of calories, carbs fill the rest.
+ */
+export function effectiveTargets(p: {
+  calorieTarget: number | null;
+  proteinTargetG: number | null;
+  carbsTargetG: number | null;
+  fatTargetG: number | null;
+}): { calories: number | null; proteinG: number | null; carbsG: number | null; fatG: number | null; derived: boolean } {
+  const calories = p.calorieTarget;
+  if (!calories || (p.carbsTargetG !== null && p.fatTargetG !== null)) {
+    return { calories, proteinG: p.proteinTargetG, carbsG: p.carbsTargetG, fatG: p.fatTargetG, derived: false };
+  }
+  const fatG = p.fatTargetG ?? roundTo((calories * 0.25) / 9, 5);
+  const carbsG = p.carbsTargetG ?? Math.max(0, roundTo((calories - (p.proteinTargetG ?? 0) * 4 - fatG * 9) / 4, 5));
+  return { calories, proteinG: p.proteinTargetG, carbsG, fatG, derived: true };
+}
+
 export function ageFromBirthYear(birthYear: number | null, now = new Date()): number | null {
   return birthYear ? now.getFullYear() - birthYear : null;
 }

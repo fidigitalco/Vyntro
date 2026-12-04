@@ -217,7 +217,8 @@ export default function Onboarding() {
       case 'setup':
         return equipment !== null;
       case 'body':
-        return Object.keys(body.errors).length === 0;
+        // The app is personal: a name is required.
+        return Object.keys(body.errors).length === 0 && nameText.trim().length > 0;
       case 'focus':
         return focusMode !== 'unset';
       case 'targets':
@@ -420,6 +421,7 @@ export default function Onboarding() {
                 autoComplete="given-name"
                 textContentType="givenName"
                 maxLength={MAX_NAME_LENGTH}
+                hint={nameText.trim() ? undefined : t('onboarding.body.errorName')}
               />
               {/* Units sit right above the fields they change, so switching visibly updates them. */}
               <View style={{ gap: spacing.xs }}>

@@ -3,7 +3,7 @@ import * as Haptics from 'expo-haptics';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Alert, Pressable, View } from 'react-native';
+import { ActivityIndicator, Alert, Pressable, View } from 'react-native';
 import { ScreenHeader, Stepper } from '../../components/common';
 import { AppText, Button, Card, Chip, Divider, Field, Row, Screen, SegmentedControl } from '../../components/ui';
 import { gramsFor, hasQuantity, parseFoodQuantity } from '../../data/foodQuantity';
@@ -86,35 +86,13 @@ export default function AddFood() {
   const [ai, setAi] = useState<AiFoodDraft[] | null>(null);
   const [aiBusy, setAiBusy] = useState<PhotoSource | 'text' | null>(null);
   const [aiLeft, setAiLeft] = useState<number | null>(null);
-  // Quick add: just calories (and optionally protein), no food saved.
-  const [quick, setQuick] = useState<{ kcal: string; p: string } | null>(null);
-  const quickKcal = quick ? parseDecimal(quick.kcal, { min: 1, max: 5000 }) : null;
-  const quickP = quick && quick.p.trim() ? parseDecimal(quick.p, { min: 0, max: 500 }) : 0;
-
-  const addQuick = async () => {
-    if (!quickKcal || quickP === null) return;
-    setBusy(true);
-    try {
-      await foodRepository.addEntry(db, {
-        day,
-        meal,
-        foodId: null,
-        name: t('food.quick.entryName'),
-        servings: 1,
-        // Only calories (and maybe protein) are known: the rest stays unknown, not 0.
-        perServing: { calories: Math.round(quickKcal), proteinG: quick!.p.trim() ? quickP : null, carbsG: null, fatG: null },
-      });
-      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
-      router.back();
-    } catch (e) {
-      Alert.alert(t('food.add.couldNotAdd'), errorText(e, t));
-    } finally {
-      setBusy(false);
-    }
-  };
-
   const runAi = async (kind: PhotoSource | 'text') => {
     if (aiBusy) return;
+    // Photo analysis runs on the Vyntro server (Claude); without it, say so instead of failing silently.
+    if (!api.available) {
+      Alert.alert(t('food.ai.offlineTitle'), t('food.ai.offlineBody'));
+      return;
+    }
     try {
       let res: Awaited<ReturnType<typeof foodAi.scanPhoto>>;
       if (kind === 'text') {
@@ -178,10 +156,17 @@ export default function AddFood() {
     }
   }, [db, searchName]);
 
+  const pickedId = picked?.id ?? null;
   useFocusEffect(
     useCallback(() => {
       load();
-    }, [load]),
+      // Back from editing the picked food (e.g. after entering its nutrition): use the new values.
+      if (pickedId && !genericFoodById(pickedId)) {
+        foodRepository.getFood(db, pickedId).then((f) => {
+          if (f) setPicked(f);
+        });
+      }
+    }, [load, db, pickedId]),
   );
 
   const generic = searchName.trim() ? searchGenericFoods(searchName, lang) : [];
@@ -280,65 +265,12 @@ export default function AddFood() {
         options={MEALS.map((x) => ({ value: x, label: mealLabel(x) }))}
       />
 
-      {api.available ? (
-        <Row style={{ marginTop: spacing.md, gap: spacing.sm }}>
-          <Button
-            label={t('food.ai.camera')}
-            variant="secondary"
-            style={{ flex: 1 }}
-            onPress={() => runAi('camera')}
-            loading={aiBusy === 'camera'}
-            disabled={aiBusy !== null}
-          />
-          <Button
-            label={t('food.ai.library')}
-            variant="secondary"
-            style={{ flex: 1 }}
-            onPress={() => runAi('library')}
-            loading={aiBusy === 'library'}
-            disabled={aiBusy !== null}
-          />
-        </Row>
-      ) : null}
-
-      <Button
-        label={t('food.barcode.scan')}
-        variant="secondary"
-        style={{ marginTop: spacing.sm }}
-        onPress={() => router.push({ pathname: '/food/scan', params: { meal, day } })}
-      />
-
-      <Button
-        label={quick ? t('food.quick.close') : t('food.quick.open')}
-        variant="ghost"
-        onPress={() => setQuick(quick ? null : { kcal: '', p: '' })}
-        style={{ marginTop: spacing.xs }}
-      />
-      {quick ? (
-        <Card style={{ gap: spacing.md, borderColor: colors.primary }}>
-          <Row>
-            <Field
-              label={t('food.macros.calories')}
-              value={quick.kcal}
-              onChangeText={(kcal) => setQuick({ ...quick, kcal })}
-              keyboardType="number-pad"
-              suffix={t('common.units.kcal')}
-              style={{ flex: 1 }}
-              autoFocus
-            />
-            <Field
-              label={t('food.quick.proteinOptional')}
-              value={quick.p}
-              onChangeText={(p) => setQuick({ ...quick, p })}
-              keyboardType="decimal-pad"
-              suffix={t('common.units.g')}
-              style={{ flex: 1 }}
-              error={quickP === null ? t('food.invalid') : null}
-            />
-          </Row>
-          <Button label={t('food.simple.addToDiary')} onPress={addQuick} loading={busy} disabled={!quickKcal || quickP === null} />
-        </Card>
-      ) : null}
+      {/* Three ways to fill nutrition automatically: barcode, a photo of the meal, or a photo from the library. */}
+      <Row style={{ marginTop: spacing.md, gap: spacing.sm }}>
+        <ScanButton icon="barcode-outline" label={t('food.barcode.short')} onPress={() => router.push({ pathname: '/food/scan', params: { meal, day } })} />
+        <ScanButton icon="camera-outline" label={t('food.ai.camera')} onPress={() => runAi('camera')} busy={aiBusy === 'camera'} disabled={aiBusy !== null} />
+        <ScanButton icon="images-outline" label={t('food.ai.library')} onPress={() => runAi('library')} busy={aiBusy === 'library'} disabled={aiBusy !== null} />
+      </Row>
 
       {ai ? (
         <Card style={{ marginTop: spacing.md, gap: spacing.md, borderColor: colors.primary }}>
@@ -574,6 +506,46 @@ const styles = {
     borderRadius: radius.md,
   },
 };
+
+function ScanButton({
+  icon,
+  label,
+  onPress,
+  busy,
+  disabled,
+}: {
+  icon: 'barcode-outline' | 'camera-outline' | 'images-outline';
+  label: string;
+  onPress: () => void;
+  busy?: boolean;
+  disabled?: boolean;
+}) {
+  return (
+    <Pressable
+      onPress={onPress}
+      disabled={disabled}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ disabled: !!disabled, busy: !!busy }}
+      style={({ pressed }) => ({
+        flex: 1,
+        alignItems: 'center',
+        gap: spacing.xs,
+        paddingVertical: spacing.md,
+        borderRadius: radius.md,
+        borderWidth: 1,
+        borderColor: colors.divider,
+        backgroundColor: pressed ? colors.elevated : colors.surface,
+        opacity: disabled && !busy ? 0.5 : 1,
+      })}
+    >
+      {busy ? <ActivityIndicator color={colors.primary} /> : <Ionicons name={icon} size={26} color={colors.primary} />}
+      <AppText variant="caption" style={{ textAlign: 'center' }}>
+        {label}
+      </AppText>
+    </Pressable>
+  );
+}
 
 function SectionLabel({ text }: { text: string }) {
   return (

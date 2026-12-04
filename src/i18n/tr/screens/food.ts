@@ -2,6 +2,7 @@ import type { Translation } from '../../en';
 
 export const food: Translation['food'] = {
   barcode: {
+    short: 'Barkod',
     scan: 'Barkod tara',
     hint: 'Kamerayı ambalajdaki barkoda tutun.',
     looking: 'Aranıyor…',
@@ -15,12 +16,6 @@ export const food: Translation['food'] = {
     permissionBody: 'Vyntro barkodu okumak için kameraya ihtiyaç duyar. Yalnızca barkod numarası kullanılır.',
     allow: 'Kameraya izin ver',
     openSettings: 'Ayarları aç',
-  },
-  quick: {
-    open: "Hızlı ekle — sadece kalori",
-    close: "Hızlı eklemeyi kapat",
-    proteinOptional: "Protein (isteğe bağlı)",
-    entryName: "Hızlı ekleme",
   },
   macros: {
     calories: 'Kalori',
@@ -62,6 +57,9 @@ export const food: Translation['food'] = {
     saveToMyFoodsChecked: '✓ Besinlerime kaydet',
   },
   edit: {
+    needNutrition: 'Bu yiyeceğin hesaplanabilmesi için kaloriyi veya protein, karbonhidrat ve yağı girin.',
+    saveAndLog: 'Kaydet ve günlüğe ekle',
+    saveOnly: 'Yalnızca kaydet',
     titleEdit: 'Besini düzenle',
     titleNew: 'Yeni besin',
     namePlaceholder: 'ör. Süzme yoğurt %2',
@@ -79,6 +77,8 @@ export const food: Translation['food'] = {
     deleteBody: 'Geçmiş günlük kayıtları değerlerini korur.',
   },
   list: {
+    tapToLog: 'Günlüğe eklemek için bir yiyeceğe dokunun. Kalem simgesi düzenler.',
+    editA11y: '{{name}} düzenle',
     title: 'Besinlerim',
     search: 'Ara',
     empty: 'Henüz besin yok. Oluşturduğunuz besinler hızlı kayıt için burada görünür.',
@@ -120,6 +120,8 @@ export const food: Translation['food'] = {
     title: 'Yapay zekâ ile besin',
     camera: 'Fotoğraf çek',
     library: 'Fotoğraf seç',
+    offlineTitle: 'Fotoğraf analizi henüz kullanılamıyor',
+    offlineBody: 'Fotoğraftan besin değeri hesaplamak için Vyntro çevrim içi hizmeti gerekir ve bu sürümde bağlı değil. Barkodu tarayın veya yiyeceği arayın: bunlar internetsiz de çalışır.',
     estimate: '“{{name}}” yapay zekâ ile hesapla',
     working: 'Hesaplanıyor…',
     resultsTitle: 'Yapay zekâ tahmini — kontrol edip düzenleyin',

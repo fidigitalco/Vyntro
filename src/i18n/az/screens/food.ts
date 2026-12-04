@@ -2,6 +2,7 @@ import type { Translation } from '../../en';
 
 export const food: Translation['food'] = {
   barcode: {
+    short: 'Barkod',
     scan: 'Barkodu skan et',
     hint: 'Kameranı qablaşdırmadakı barkoda tutun.',
     looking: 'Axtarılır…',
@@ -15,12 +16,6 @@ export const food: Translation['food'] = {
     permissionBody: 'Barkodu oxumaq üçün Vyntro-ya kamera lazımdır. Yalnız barkod nömrəsi istifadə olunur.',
     allow: 'Kameraya icazə ver',
     openSettings: 'Ayarları aç',
-  },
-  quick: {
-    open: "Sürətli əlavə — yalnız kalori",
-    close: "Sürətli əlavəni bağla",
-    proteinOptional: "Protein (istəyə görə)",
-    entryName: "Sürətli əlavə",
   },
   macros: {
     calories: 'Kalori',
@@ -62,6 +57,9 @@ export const food: Translation['food'] = {
     saveToMyFoodsChecked: '✓ Qidalarımda saxla',
   },
   edit: {
+    needNutrition: 'Bu qidanın hesablanması üçün kalorini və ya zülal, karbohidrat və yağı daxil edin.',
+    saveAndLog: 'Saxla və gündəliyə əlavə et',
+    saveOnly: 'Yalnız saxla',
     titleEdit: 'Qidanı redaktə et',
     titleNew: 'Yeni qida',
     namePlaceholder: 'məs. Yunan qatığı 2%',
@@ -79,6 +77,8 @@ export const food: Translation['food'] = {
     deleteBody: 'Gündəlikdəki əvvəlki qeydlər öz dəyərlərini saxlayır.',
   },
   list: {
+    tapToLog: 'Gündəliyə əlavə etmək üçün qidaya toxunun. Qələm işarəsi onu redaktə edir.',
+    editA11y: '{{name}} — redaktə et',
     title: 'Qidalarım',
     search: 'Axtarış',
     empty: 'Hələ qida yoxdur. Yaratdığınız qidalar sürətli qeyd üçün burada görünür.',
@@ -120,6 +120,8 @@ export const food: Translation['food'] = {
     title: 'AI qida hesablaması',
     camera: 'Şəkil çək',
     library: 'Şəkil seç',
+    offlineTitle: 'Foto analizi hələ əlçatan deyil',
+    offlineBody: 'Fotodan qida dəyərini hesablamaq üçün Vyntro onlayn xidməti lazımdır, bu versiyada isə o qoşulmayıb. Barkodu skan edin və ya qidanı axtarın: bunlar internetsiz də işləyir.',
     estimate: '“{{name}}” AI ilə hesabla',
     working: 'Hesablanır…',
     resultsTitle: 'AI hesablaması — yoxla və düzəlt',

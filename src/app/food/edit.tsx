@@ -22,47 +22,61 @@ export default function EditFood() {
     if (!id) return;
     foodRepository.getFood(db, id).then((food) => {
       if (!food) return;
+      // A food saved without nutrition shows empty fields, not "0".
+      const unknown = !food.calories && !food.proteinG && !food.carbsG && !food.fatG;
+      const num = (n: number) => (unknown ? '' : String(n));
       setF({
         name: food.name,
         size: String(food.servingSize),
         unit: food.servingUnit,
-        kcal: String(food.calories),
-        p: String(food.proteinG),
-        c: String(food.carbsG),
-        fat: String(food.fatG),
+        kcal: num(food.calories),
+        p: num(food.proteinG),
+        c: num(food.carbsG),
+        fat: num(food.fatG),
       });
       setFav(food.isFavorite);
     });
   }, [db, id]);
 
+  // Calories left empty but macros given: 4 kcal per g of protein and carbs, 9 per g of fat.
+  const macrosGiven = [f.p, f.c, f.fat].some((x) => x.trim() !== '');
   const v = {
     size: parseDecimal(f.size, { min: 0.01, max: 5000 }),
-    kcal: parseDecimal(f.kcal || '0', { min: 0, max: 5000 }),
+    kcal: f.kcal.trim() ? parseDecimal(f.kcal, { min: 0, max: 5000 }) : 0,
     p: parseDecimal(f.p || '0', { min: 0, max: 500 }),
     c: parseDecimal(f.c || '0', { min: 0, max: 500 }),
     fat: parseDecimal(f.fat || '0', { min: 0, max: 500 }),
   };
-  const valid = f.name.trim().length > 0 && f.unit.trim().length > 0 && Object.values(v).every((x) => x !== null);
   const macroKcal = (v.p ?? 0) * 4 + (v.c ?? 0) * 4 + (v.fat ?? 0) * 9;
+  // Unknown nutrition is never saved as 0: calories or at least one macro must be entered.
+  const nutritionKnown = f.kcal.trim() !== '' || macrosGiven;
+  const kcal = f.kcal.trim() ? v.kcal : Math.round(macroKcal);
+  const valid = f.name.trim().length > 0 && f.unit.trim().length > 0 && nutritionKnown && Object.values(v).every((x) => x !== null);
   const mismatch = v.kcal !== null && v.kcal > 0 && Math.abs(macroKcal - v.kcal) / v.kcal > 0.25;
 
-  const save = async () => {
+  const save = async (thenLog = false) => {
     if (!valid) return;
     setBusy(true);
     const input = {
       name: f.name,
       servingSize: v.size!,
       servingUnit: f.unit,
-      calories: v.kcal!,
+      calories: kcal!,
       proteinG: v.p!,
       carbsG: v.c!,
       fatG: v.fat!,
       isFavorite: fav,
     };
     try {
-      if (id) await foodRepository.updateFood(db, id, input);
-      else await foodRepository.createFood(db, input);
-      router.back();
+      if (id) {
+        await foodRepository.updateFood(db, id, input);
+        router.back();
+      } else {
+        const created = await foodRepository.createFood(db, input);
+        // Straight to the diary: pick the amount and the meal.
+        if (thenLog) router.replace({ pathname: '/food/add', params: { food: created.id } });
+        else router.back();
+      }
     } catch (e) {
       Alert.alert(t('common.status.couldNotSave'), errorText(e, t));
       setBusy(false);
@@ -108,7 +122,23 @@ export default function EditFood() {
           </AppText>
         ) : null}
         <Chip label={fav ? t('food.edit.favorite') : t('food.edit.addToFavorites')} selected={fav} onPress={() => setFav(!fav)} />
-        <Button label={t('food.edit.save')} onPress={save} disabled={!valid} loading={busy} />
+        {!nutritionKnown ? (
+          <AppText variant="caption" color={colors.warning}>
+            {t('food.edit.needNutrition')}
+          </AppText>
+        ) : !f.kcal.trim() ? (
+          <AppText variant="caption" color={colors.primary}>
+            {t('food.simple.kcalFromMacros', { kcal: Math.round(macroKcal) })}
+          </AppText>
+        ) : null}
+        {id ? (
+          <Button label={t('food.edit.save')} onPress={() => save()} disabled={!valid} loading={busy} />
+        ) : (
+          <>
+            <Button label={t('food.edit.saveAndLog')} onPress={() => save(true)} disabled={!valid} loading={busy} />
+            <Button label={t('food.edit.saveOnly')} variant="secondary" onPress={() => save()} disabled={!valid || busy} />
+          </>
+        )}
         {id ? <Button label={t('food.edit.delete')} variant="danger" onPress={remove} /> : null}
       </View>
     </Screen>

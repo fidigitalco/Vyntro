@@ -6,9 +6,10 @@ import { BarChart } from '../../components/charts';
 import { IconButton, ListRow } from '../../components/common';
 import { AppText, Button, Card, ProgressBar, Row, Screen, SectionHeader } from '../../components/ui';
 import { mealLabel } from '../../domain/labels';
-import type { FoodEntry, Meal } from '../../domain/models';
+import type { Food, FoodEntry, Meal } from '../../domain/models';
 import { useT } from '../../i18n';
 import { addDays, dayLabel, localDay } from '../../lib/dates';
+import { effectiveTargets } from '../../domain/nutritionTargets';
 import { foodRepository, sumEntries, type DayTotals } from '../../repositories/foodRepository';
 import { WaterCard } from '../../components/WaterCard';
 import { useProfileStore } from '../../state/profileStore';
@@ -26,11 +27,14 @@ export default function Nutrition() {
   const [day, setDay] = useState(localDay());
   const [entries, setEntries] = useState<FoodEntry[]>([]);
   const [week, setWeek] = useState<DayTotals[]>([]);
+  const [foods, setFoods] = useState<Record<string, Food>>({});
 
   const load = useCallback(async () => {
     const [e, w] = await Promise.all([foodRepository.entriesForDay(db, day), foodRepository.dailyTotals(db, addDays(day, -6), day)]);
     setEntries(e);
     setWeek(w);
+    const saved = await foodRepository.foodsByIds(db, e.map((x) => x.foodId).filter((x): x is string => !!x));
+    setFoods(Object.fromEntries(saved.map((f) => [f.id, f])));
   }, [db, day]);
 
   useFocusEffect(
@@ -41,15 +45,33 @@ export default function Nutrition() {
 
   if (!profile) return null;
   const totals = sumEntries(entries);
+  // Carbs and fat targets follow from the calorie target when not set by hand.
+  const targets = effectiveTargets(profile);
   const today = localDay();
 
-  const editEntry = (e: FoodEntry) =>
-    Alert.alert(e.name, t('nutrition.entrySummary', { servings: fmt(e.servings), kcal: Math.round(e.calories), protein: fmtMacro(e.proteinG) }), [
-      { text: t('nutrition.half'), onPress: () => foodRepository.updateEntryServings(db, e.id, e.servings / 2).then(load) },
-      { text: t('nutrition.double'), onPress: () => foodRepository.updateEntryServings(db, e.id, e.servings * 2).then(load) },
-      { text: t('common.actions.delete'), style: 'destructive', onPress: () => foodRepository.deleteEntry(db, e.id).then(load) },
-      { text: t('common.actions.cancel'), style: 'cancel' },
-    ]);
+  /** What was eaten, in the food's own terms: grams for database foods, else its serving unit. */
+  const amountOf = (e: FoodEntry) => {
+    const f = e.foodId ? foods[e.foodId] : undefined;
+    if (!f) return t('nutrition.servingsAmount', { count: fmt(e.servings) });
+    return `${fmt(e.servings * f.servingSize)} ${f.servingUnit === 'g' ? t('common.units.g') : f.servingUnit}`;
+  };
+
+  // Tapping an entry shows everything it adds to the day.
+  const showEntry = (e: FoodEntry) =>
+    Alert.alert(
+      e.name,
+      t('nutrition.entryDetail', {
+        amount: amountOf(e),
+        kcal: Math.round(e.calories),
+        p: fmtMacro(e.proteinG),
+        c: fmtMacro(e.carbsG),
+        f: fmtMacro(e.fatG),
+      }),
+      [
+        { text: t('common.actions.delete'), style: 'destructive', onPress: () => foodRepository.deleteEntry(db, e.id).then(load) },
+        { text: t('common.actions.close'), style: 'cancel' },
+      ],
+    );
 
   const copyPrevious = async () => {
     const n = await foodRepository.copyDay(db, addDays(day, -1), day).catch(() => 0);
@@ -60,8 +82,8 @@ export default function Nutrition() {
   // A total with an unknown part is a minimum: "45+ g".
   const plus = (m: 'protein' | 'carbs' | 'fat') => (totals.incomplete.includes(m) ? '+' : '');
   const macros: { key: 'carbs' | 'fat'; name: string; value: number; target: number | null; unit: string }[] = [
-    { key: 'carbs', name: t('food.macros.carbs'), value: totals.carbsG, target: profile.carbsTargetG, unit: t('common.units.g') },
-    { key: 'fat', name: t('food.macros.fat'), value: totals.fatG, target: profile.fatTargetG, unit: t('common.units.g') },
+    { key: 'carbs', name: t('food.macros.carbs'), value: totals.carbsG, target: targets.carbsG, unit: t('common.units.g') },
+    { key: 'fat', name: t('food.macros.fat'), value: totals.fatG, target: targets.fatG, unit: t('common.units.g') },
   ];
 
   const weekBars = Array.from({ length: 7 }, (_, i) => {
@@ -160,14 +182,14 @@ export default function Nutrition() {
                       e.calories === 0 && !e.proteinG && !e.carbsG && !e.fatG
                         ? t('food.simple.noNutrition')
                         : t('nutrition.entrySubtitle', {
-                            servings: fmt(e.servings),
+                            amount: amountOf(e),
                             kcal: Math.round(e.calories),
                             p: fmtMacro(e.proteinG),
                             c: fmtMacro(e.carbsG),
                             f: fmtMacro(e.fatG),
                           })
                     }
-                    onPress={() => editEntry(e)}
+                    onPress={() => showEntry(e)}
                     right={<View />}
                   />
                 ))}

@@ -1,6 +1,6 @@
 import { PLAN_TEMPLATES } from '../../data/templates';
 import { EXERCISE_SEED } from '../../data/exercises';
-import { estimateTargets, weeksToTarget } from '../nutritionTargets';
+import { effectiveTargets, estimateTargets, weeksToTarget } from '../nutritionTargets';
 import { adaptTemplate, estimateMinutes, fitToMinutes, LIMITATION_RISKS, riskyFor } from '../planAdaptation';
 import { LIMITATIONS } from '../models';
 
@@ -72,5 +72,22 @@ describe('goal pace', () => {
     expect(weeksToTarget(70, 75, 0.25)).toBe(20);
     expect(weeksToTarget(90, 95, -0.5)).toBeNull(); // wrong direction
     expect(weeksToTarget(null, 80, -0.5)).toBeNull();
+  });
+});
+
+describe('effective targets', () => {
+  it('works out carbs and fat from calories when they were never set', () => {
+    expect(effectiveTargets({ calorieTarget: 2800, proteinTargetG: 145, carbsTargetG: null, fatTargetG: null })).toEqual({
+      calories: 2800,
+      proteinG: 145,
+      fatG: 80, // 25% of 2800 / 9 ≈ 77.8 → 80
+      carbsG: 375, // (2800 − 580 − 720) / 4 = 375
+      derived: true,
+    });
+  });
+
+  it('keeps targets set by hand', () => {
+    const t = effectiveTargets({ calorieTarget: 2000, proteinTargetG: 150, carbsTargetG: 200, fatTargetG: 60 });
+    expect(t).toMatchObject({ carbsG: 200, fatG: 60, derived: false });
   });
 });

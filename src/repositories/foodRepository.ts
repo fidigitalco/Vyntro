@@ -189,6 +189,14 @@ export const foodRepository = {
     return food;
   },
 
+  /** Saved foods by id (for showing diary amounts in grams or the food's own unit). */
+  async foodsByIds(db: Db, ids: string[]): Promise<Food[]> {
+    const unique = [...new Set(ids)];
+    if (!unique.length) return [];
+    const rows = await db.getAllAsync<FoodRow>(`SELECT * FROM foods WHERE id IN (${unique.map(() => '?').join(', ')})`, unique);
+    return rows.map(foodFromRow);
+  },
+
   async getFood(db: Db, id: string): Promise<Food | null> {
     const r = await db.getFirstAsync<FoodRow>('SELECT * FROM foods WHERE id = ?', [id]);
     return r ? foodFromRow(r) : null;

@@ -1,5 +1,6 @@
 export const food = {
   barcode: {
+    short: 'Scan barcode',
     scan: 'Scan barcode',
     hint: 'Point the camera at the barcode on the package.',
     looking: 'Looking it up…',
@@ -13,12 +14,6 @@ export const food = {
     permissionBody: 'Vyntro needs the camera to read barcodes. Only the barcode number is used.',
     allow: 'Allow camera',
     openSettings: 'Open Settings',
-  },
-  quick: {
-    open: "Quick add — calories only",
-    close: "Close quick add",
-    proteinOptional: "Protein (optional)",
-    entryName: "Quick add",
   },
   macros: {
     calories: 'Calories',
@@ -60,6 +55,9 @@ export const food = {
     saveToMyFoodsChecked: '✓ Save to my foods',
   },
   edit: {
+    needNutrition: 'Enter the calories, or protein, carbs and fat, so this food can be counted.',
+    saveAndLog: 'Save and add to diary',
+    saveOnly: 'Save only',
     titleEdit: 'Edit food',
     titleNew: 'New food',
     namePlaceholder: 'e.g. Greek yogurt 2%',
@@ -77,6 +75,8 @@ export const food = {
     deleteBody: 'Past diary entries keep their values.',
   },
   list: {
+    tapToLog: 'Tap a food to add it to your diary. The pencil edits it.',
+    editA11y: 'Edit {{name}}',
     title: 'My foods',
     search: 'Search',
     empty: 'No foods yet. Foods you create appear here for quick logging.',
@@ -118,6 +118,8 @@ export const food = {
     title: 'AI nutrition',
     camera: 'Take photo',
     library: 'Choose photo',
+    offlineTitle: 'Photo analysis is not available yet',
+    offlineBody: 'Calculating nutrition from a photo needs the Vyntro online service, which is not connected in this version. Scan the barcode or search for the food: that works offline.',
     estimate: 'Calculate “{{name}}” with AI',
     working: 'Calculating…',
     resultsTitle: 'AI estimate — check and adjust',
