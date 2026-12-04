@@ -23,6 +23,8 @@ export default function TabsLayout() {
   return (
     <>
     <Tabs
+      // Android back goes to the tab you came from, not always to the first tab.
+      backBehavior="history"
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: colors.primary,

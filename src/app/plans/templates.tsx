@@ -30,7 +30,7 @@ export default function Templates() {
     setBusy(tpl.id);
     const id = await adoptTemplate(db, tpl, isPro);
     setBusy(null);
-    if (id) router.replace({ pathname: '/plans/[id]', params: { id } });
+    if (id) router.push({ pathname: '/plans/[id]', params: { id } });
   };
 
   return (

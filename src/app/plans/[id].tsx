@@ -80,7 +80,7 @@ export default function PlanEditor() {
     const count = await planRepository.count(db);
     if (!isPro && count >= FREE_PLAN_LIMIT) return router.push('/pro');
     const newId = await planRepository.duplicate(db, plan.id);
-    router.replace({ pathname: '/plans/[id]', params: { id: newId } });
+    router.push({ pathname: '/plans/[id]', params: { id: newId } });
   };
 
   const totalSets = (dayIdx: number) => plan.days[dayIdx].exercises.reduce((n, e) => n + e.targetSets, 0);

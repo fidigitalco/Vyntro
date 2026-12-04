@@ -51,7 +51,7 @@ export const program = {
   copyTitle: 'Start from',
   copyHint: 'Copy a day from your plan and change what you like, or start empty.',
   copyFromPlanDay: 'Copy “{{name}}”',
-  empty: 'Empty program',
+  empty: 'Write program',
   markRest: 'Make it a rest day',
   unmarkRest: 'Not a rest day',
   resetToPlan: 'Use the plan day instead',

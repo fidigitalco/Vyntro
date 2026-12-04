@@ -3,7 +3,7 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useState } from 'react';
 import { Alert, View } from 'react-native';
 import { IconButton, ScreenHeader, Stepper } from '../../components/common';
-import { AppText, Button, Card, Divider, Field, Row, Screen, SectionHeader } from '../../components/ui';
+import { AppText, Button, Card, Divider, Row, Screen, SectionHeader } from '../../components/ui';
 import { muscleLabel } from '../../domain/labels';
 import { formatDate, errorText, useT } from '../../i18n';
 import { exerciseName } from '../../i18n/exercises';
@@ -21,8 +21,6 @@ export default function DayProgramEditor() {
   const [planDays, setPlanDays] = useState<PlanDayDetail[]>([]);
   const [hasPlanDay, setHasPlanDay] = useState(false);
   const [loaded, setLoaded] = useState(false);
-  const [name, setName] = useState('');
-  const [notes, setNotes] = useState('');
   const [editing, setEditing] = useState<string | null>(null);
   const [draft, setDraft] = useState<ExerciseTargets | null>(null);
 
@@ -34,8 +32,6 @@ export default function DayProgramEditor() {
     ]);
     const plan = activeId ? await planRepository.get(db, activeId) : null;
     setProgram(p);
-    setName(p?.name ?? '');
-    setNotes(p?.notes ?? '');
     setPlanDays((plan?.days ?? []).filter((d) => d.exercises.length));
     setHasPlanDay(!!fromPlan);
     setLoaded(true);
@@ -58,15 +54,6 @@ export default function DayProgramEditor() {
 
   const defaultName = t('program.defaultName');
   const dateLabel = day ? formatDate(new Date(`${day}T12:00:00`), { weekday: 'long', month: 'long', day: 'numeric' }) : '';
-
-  const saveName = () => {
-    if (!program) return;
-    if (name.trim() && name.trim() !== program.name) run(() => dayProgramRepository.rename(db, day, name));
-    else setName(program.name);
-  };
-  const saveNotes = () => {
-    if (program && notes.trim() !== (program.notes ?? '')) run(() => dayProgramRepository.setNotes(db, day, notes));
-  };
 
   const confirmReset = () =>
     Alert.alert(t('program.resetTitle'), t('program.resetBody'), [
@@ -98,18 +85,6 @@ export default function DayProgramEditor() {
         </>
       ) : (
         <>
-          <Field label={t('program.name')} value={name} onChangeText={setName} onBlur={saveName} onSubmitEditing={saveName} maxLength={50} returnKeyType="done" />
-          <Field
-            label={t('program.notes')}
-            value={notes}
-            onChangeText={setNotes}
-            onBlur={saveNotes}
-            placeholder={t('program.notesPlaceholder')}
-            maxLength={500}
-            multiline
-            style={{ marginTop: spacing.md }}
-          />
-
           {program.isRest ? (
             <Card style={{ marginTop: spacing.lg, gap: spacing.sm }}>
               <AppText variant="heading">{t('calendar.restDay')}</AppText>
@@ -197,12 +172,6 @@ export default function DayProgramEditor() {
                   onPress={() => router.push({ pathname: '/exercises', params: { pickFor: 'program', targetId: day } })}
                 />
               </Card>
-              <Button
-                label={t('program.markRest')}
-                variant="ghost"
-                style={{ marginTop: spacing.sm }}
-                onPress={() => run(() => dayProgramRepository.setRest(db, day, true, defaultName))}
-              />
             </>
           )}
 
@@ -212,7 +181,6 @@ export default function DayProgramEditor() {
         </>
       )}
 
-      <Button label={t('program.done')} onPress={() => router.back()} style={{ marginTop: spacing.lg }} />
     </Screen>
   );
 }

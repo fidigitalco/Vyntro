@@ -12,6 +12,8 @@ export const exercises = {
     rowSubtitle: '{{muscle}} · {{equipment}} · {{mechanic}}',
     noMatch: 'No exercises match. Try another search or create a custom exercise.',
     createCustom: 'Create custom exercise',
+    createNamed: 'Add “{{name}}” as a new exercise',
+    createNamedHint: 'Choose its category (muscle group) on the next screen; it is then listed there.',
   },
   detail: {
     trendCaption: { one: 'Estimated 1RM {{pct}}% across {{count}} session in this period.', other: 'Estimated 1RM {{pct}}% across {{count}} sessions in this period.' },

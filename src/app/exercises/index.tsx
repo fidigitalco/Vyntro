@@ -2,7 +2,7 @@ import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { usePrefsStore } from '../../state/prefsStore';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useMemo, useState } from 'react';
-import { Alert, FlatList, ScrollView, View } from 'react-native';
+import { Alert, ScrollView, SectionList, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ListRow, ScreenHeader } from '../../components/common';
 import { AppText, Button, Chip, Field } from '../../components/ui';
@@ -50,6 +50,22 @@ export default function ExerciseLibrary() {
     }, [load]),
   );
 
+  // Grouped by muscle (category), in the usual order; custom exercises land in their own group.
+  const sections = useMemo(
+    () =>
+      MUSCLE_GROUPS.map((m) => ({ key: m, title: muscleLabel(m), data: items.filter((e) => e.primaryMuscle === m) })).filter(
+        (s) => s.data.length > 0,
+      ),
+    [items],
+  );
+  const typed = search.trim();
+  const exactMatch = !!typed && all.some((e) => [exerciseName(e, lang), e.name].some((n) => n.toLocaleLowerCase() === typed.toLocaleLowerCase()));
+  const createNew = (name = '') =>
+    router.push({
+      pathname: '/exercises/new',
+      params: { ...(pickFor && targetId ? { pickFor, targetId } : {}), ...(name ? { name } : {}), ...(muscle ? { muscle } : {}) },
+    });
+
   const choose = (e: Exercise) => {
     if (!picking) return router.push({ pathname: '/exercises/[id]', params: { id: e.id } });
     setSelected((cur) => (cur.some((x) => x.id === e.id) ? cur.filter((x) => x.id !== e.id) : [...cur, e]));
@@ -88,12 +104,25 @@ export default function ExerciseLibrary() {
           ))}
         </ScrollView>
       </View>
-      <FlatList
-        data={items}
+      <SectionList
+        sections={sections}
         keyExtractor={(e) => e.id}
         keyboardShouldPersistTaps="handled"
+        stickySectionHeadersEnabled={false}
         contentContainerStyle={{ paddingHorizontal: spacing.lg, paddingBottom: spacing.xxl }}
         ItemSeparatorComponent={() => <View style={{ height: 1, backgroundColor: colors.divider }} />}
+        ListHeaderComponent={
+          typed && !exactMatch ? (
+            <ListRow icon="add-circle-outline" title={t('exercises.library.createNamed', { name: typed })} subtitle={t('exercises.library.createNamedHint')} onPress={() => createNew(typed)} />
+          ) : undefined
+        }
+        renderSectionHeader={({ section }) =>
+          muscle ? null : (
+            <AppText variant="label" color={colors.textSecondary} style={{ paddingTop: spacing.lg, paddingBottom: spacing.xs }}>
+              {section.title}
+            </AppText>
+          )
+        }
         renderItem={({ item }) => (
           <ListRow
             title={item.isCustom ? t('exercises.library.customName', { name: item.name }) : exerciseName(item, lang)}
@@ -112,12 +141,7 @@ export default function ExerciseLibrary() {
           </AppText>
         }
         ListFooterComponent={
-          <Button
-            label={t('exercises.library.createCustom')}
-            variant="secondary"
-            style={{ marginTop: spacing.lg }}
-            onPress={() => router.push({ pathname: '/exercises/new', params: pickFor && targetId ? { pickFor, targetId } : {} })}
-          />
+          <Button label={t('exercises.library.createCustom')} variant="secondary" style={{ marginTop: spacing.lg }} onPress={() => createNew()} />
         }
       />
       {picking && selected.length ? (

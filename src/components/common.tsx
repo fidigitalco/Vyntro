@@ -71,7 +71,7 @@ export function ScreenHeader({
         minHeight: 48,
       }}
     >
-      <IconButton icon="chevron-back" label={t('common.actions.back')} onPress={onBack ?? (() => router.back())} size={26} />
+      <IconButton icon="chevron-back" label={t('common.actions.back')} onPress={onBack ?? (() => (router.canGoBack() ? router.back() : router.replace('/today')))} size={26} />
       <View style={{ flex: 1 }}>
         <AppText variant="heading" accessibilityRole="header" numberOfLines={1}>
           {title}

@@ -14,6 +14,8 @@ export const exercises: Translation['exercises'] = {
     rowSubtitle: '{{muscle}} · {{equipment}} · {{mechanic}}',
     noMatch: 'Eşleşen egzersiz yok. Başka bir arama deneyin veya özel bir egzersiz oluşturun.',
     createCustom: 'Özel egzersiz oluştur',
+    createNamed: '“{{name}}” yeni hareket olarak ekle',
+    createNamedHint: 'Sonraki ekranda kategorisini (kas grubu) seçin; hareket listede o grupta görünür.',
   },
   detail: {
     trendCaption: { one: 'Bu dönemde {{count}} antrenmanda tahmini 1RM %{{pct}}.', other: 'Bu dönemde {{count}} antrenmanda tahmini 1RM %{{pct}}.' },

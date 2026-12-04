@@ -53,7 +53,7 @@ export const program: Translation['program'] = {
   copyTitle: 'Haradan başlayaq',
   copyHint: 'Planınızdan bir günü köçürüb istədiyinizi dəyişin və ya boş başlayın.',
   copyFromPlanDay: '“{{name}}” köçür',
-  empty: 'Boş proqram',
+  empty: 'Proqram yaz',
   markRest: 'İstirahət günü et',
   unmarkRest: 'İstirahət günü deyil',
   resetToPlan: 'Əvəzinə plan gününü istifadə et',

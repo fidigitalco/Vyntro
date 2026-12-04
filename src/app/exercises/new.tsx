@@ -20,10 +20,14 @@ import { errorText, useT } from '../../i18n';
 export default function NewExercise() {
   const db = useSQLiteContext();
   const t = useT();
-  const { pickFor, targetId } = useLocalSearchParams<{ pickFor?: 'plan' | 'workout' | 'program'; targetId?: string }>();
+  const params = useLocalSearchParams<{ pickFor?: 'plan' | 'workout' | 'program'; targetId?: string; name?: string; muscle?: string }>();
+  const { pickFor, targetId } = params;
   const units = useProfileStore((s) => s.profile?.unitSystem ?? 'metric');
-  const [name, setName] = useState('');
-  const [primary, setPrimary] = useState<MuscleGroup | null>(null);
+  // Opened from the picker's search: the typed name and the selected category are filled in.
+  const [name, setName] = useState(typeof params.name === 'string' ? params.name : '');
+  const [primary, setPrimary] = useState<MuscleGroup | null>(
+    (MUSCLE_GROUPS as readonly string[]).includes(params.muscle ?? '') ? (params.muscle as MuscleGroup) : null,
+  );
   const [secondary, setSecondary] = useState<MuscleGroup[]>([]);
   const [equipment, setEquipment] = useState<ExerciseEquipment>('machine');
   const [loadType, setLoadType] = useState<ExerciseLoadType>('weighted');

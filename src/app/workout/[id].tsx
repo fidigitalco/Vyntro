@@ -58,7 +58,8 @@ export default function WorkoutSummary() {
   }
 
   const u = weightUnit(units);
-  const done = () => (fresh ? router.replace('/today') : router.back());
+  // Back to wherever the workout was started (Today, Train, a calendar day…).
+  const done = () => (router.canGoBack() ? router.back() : router.replace('/today'));
 
   const remove = () =>
     Alert.alert(t('workout.summary.deleteTitle'), t('workout.summary.deleteBody'), [

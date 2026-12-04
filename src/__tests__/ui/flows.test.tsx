@@ -260,6 +260,20 @@ describe('exercise picker', () => {
     expect(p!.exercises.map((e) => e.exerciseId)).toEqual(['bench_press', 'back_squat']);
     db.close();
   });
+  it('offers a typed name that is not in the list as a new exercise, with the chosen category', async () => {
+    const db = await freshDb();
+    setParams({ pickFor: 'program', targetId: '2026-12-10' });
+    await render(<ExerciseLibrary />);
+
+    await fireEvent.press(screen.getByLabelText('Glutes'));
+    await fireEvent.changeText(screen.getByLabelText('Search'), 'Sled push');
+    await fireEvent.press(await screen.findByText('Add “Sled push” as a new exercise'));
+    expect(router.push).toHaveBeenCalledWith({
+      pathname: '/exercises/new',
+      params: { pickFor: 'program', targetId: '2026-12-10', name: 'Sled push', muscle: 'glutes' },
+    });
+    db.close();
+  });
 });
 
 describe('device data and accounts', () => {

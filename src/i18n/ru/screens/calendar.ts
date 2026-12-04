@@ -53,7 +53,7 @@ export const program: Translation['program'] = {
   copyTitle: 'С чего начать',
   copyHint: 'Скопируйте день из плана и измените что нужно, или начните с нуля.',
   copyFromPlanDay: 'Копировать «{{name}}»',
-  empty: 'Пустая программа',
+  empty: 'Написать программу',
   markRest: 'Сделать днём отдыха',
   unmarkRest: 'Не день отдыха',
   resetToPlan: 'Использовать день из плана',
