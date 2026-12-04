@@ -1,0 +1,27 @@
+import type { Translation } from '../../en';
+
+export const photos: Translation['photos'] = {
+  title: 'İlerleme fotoğrafları',
+  subtitle: 'Özel — yalnızca bu cihazda saklanır',
+  permissionTitle: 'İzin gerekli',
+  permissionCamera: 'İlerleme fotoğrafı eklemek için Ayarlar’dan kamera erişimine izin verin.',
+  permissionLibrary: 'İlerleme fotoğrafı eklemek için Ayarlar’dan fotoğraf arşivi erişimine izin verin.',
+  couldNotAdd: 'Fotoğraf eklenemedi',
+  deleteTitle: 'Fotoğraf silinsin mi?',
+  deleteBody: 'Bu cihazdan kaldırılacak.',
+  take: 'Fotoğraf çek',
+  fromLibrary: 'Arşivden seç',
+  privacyNote: 'Fotoğraflar uygulamanın özel depolama alanına kopyalanır ve hiçbir zaman yüklenmez. Benzer ışık ve poz, karşılaştırmaları daha adil kılar.',
+  all: 'Tüm fotoğraflar',
+  longPressHint: 'Karşılaştırmak için iki fotoğrafa uzun basın',
+  empty: 'Henüz fotoğraf yok.',
+  photoA11y: 'İlerleme fotoğrafı {{date}} {{pose}}',
+  sideBySide: 'Yan yana',
+  gateTitle: 'Fotoğraf karşılaştırması',
+  gateDescription: 'İki ilerleme fotoğrafını yan yana karşılaştırın.',
+  compareHint: 'Karşılaştırmak için yukarıdaki iki fotoğrafa uzun basın.',
+  count: '{{count}} / {{limit}} fotoğraf',
+  limitTitle: 'Fotoğraf limitine ulaşıldı',
+  limitBody: 'Ücretsiz sürümde {{limit}} ilerleme fotoğrafı bulunur. Daha fazlası için bir fotoğraf silin ya da Pro’ya geçin.',
+  limitProBody: '{{limit}} fotoğraf limitine ulaştınız. Yeni fotoğraf eklemek için eskileri silin.',
+};

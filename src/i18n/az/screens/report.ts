@@ -1,0 +1,25 @@
+import type { Translation } from '../../en';
+
+export const report: Translation['report'] = {
+  title: "Həftəlik hesabat",
+  prevWeek: "Əvvəlki həftə",
+  nextWeek: "Növbəti həftə",
+  weekOf: "{{date}} həftəsi",
+  workouts: "Məşqlər",
+  trainingTime: "Məşq vaxtı",
+  duration: "{{h}} saat {{m}} dəq",
+  workingSets: "İşçi setlər",
+  muscles: "İşlənmiş əzələ qrupları",
+  avgProtein: "Orta zülal",
+  avgProteinValue: "gündə {{value}} q · qeyd olunmuş gün: {{days}}",
+  noFood: "Bu həftə qida qeyd olunmayıb.",
+  weight: "Bədən çəkisinin dəyişməsi",
+  notEnoughWeight: "Bu həftə kifayət qədər çəki qeydi yoxdur.",
+  prs: "Şəxsi rekordlar",
+  improved: "Ən yaxşı nəticələr",
+  focus: "Növbəti həftə üçün",
+  noFocus: "Xüsusi bir şey yoxdur — planınıza davam edin.",
+  none: "Hələ yoxdur",
+  detailedTitle: 'Ətraflı həftəlik hesabat',
+  detailedBody: 'İşlənmiş əzələ qruplarını, ən yaxşı nəticələrinizi və növbəti həftə üçün tövsiyələri görün.',
+};

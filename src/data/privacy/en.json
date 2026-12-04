@@ -1,0 +1,181 @@
+{
+  "title": "Vyntro Privacy Policy",
+  "effectiveDate": "December 3, 2026",
+  "effectiveLabel": "Effective",
+  "developerName": "Fabo Soft",
+  "contactEmail": "info@fabo-soft.com",
+  "intro": "Vyntro is a fitness tracking app that works offline and stores your information on your device. This policy explains what information the app handles, where it is kept, and the choices you have. In short: you need an account to use the app, but your training, body and nutrition data stay on your device and are not uploaded to it. Only when you use the AI coach or the AI food scanner is a short summary or a photo sent to answer your request (section 9); there is no advertising and no tracking. Your training, body and nutrition data stay on your device unless you choose to export or share them.",
+  "sections": [
+    {
+      "heading": "1. Who we are",
+      "paragraphs": [
+        "Vyntro is developed by {developerName} (“we”, “us”). You can contact us at {contactEmail}."
+      ]
+    },
+    {
+      "heading": "2. Information stored on your device",
+      "paragraphs": [
+        "When you use Vyntro, the following information is stored locally in the app’s private storage on your device:"
+      ],
+      "bullets": [
+        "Profile and goals: training goal, experience level, training days, equipment, preferred units, and — only if you enter them — age (stored as birth year), height, sex for the calorie formula, current and target body weight, and focus muscle groups.",
+        "Training data: workout plans, logged workouts, sets, weights, reps, optional effort ratings (RPE) and custom exercises.",
+        "Body data: body-weight entries and body measurements you log.",
+        "Progress photos: photos you choose to add are copied into the app’s private storage.",
+        "Nutrition data: daily targets, foods you create and your food diary.",
+        "App settings: such as reminders, units and display preferences."
+      ],
+      "after": [
+        "This information is not sent to us or to any server operated by us or on our behalf, even though you are signed in to an account. We cannot see it, and we do not sell it, rent it or use it for advertising. The only exception is the AI coach and the AI food scanner: when you use them, the information described in section 9 is sent to answer your request."
+      ]
+    },
+    {
+      "heading": "3. Your account",
+      "paragraphs": [
+        "To use Vyntro you need an account. On first launch, after a short intro tour, you sign up or sign in with Apple (“Sign in with Apple”), Google, or an email address and password.",
+        "Accounts are stored on Vyntro’s own server, which we operate ourselves. The following is stored there:"
+      ],
+      "bullets": [
+        "your account’s email address (with Sign in with Apple this may be a private relay address provided by Apple);",
+        "a user identifier and the sign-in method you used;",
+        "your name, only if you sign in with Apple or Google and the provider shares it;",
+        "for email sign-in, your password — stored only as a hash. We never see your password."
+      ],
+      "after": [
+        "Your training, body and nutrition data and your progress photos are not uploaded to your account; they stay on your device. If you turn on iCloud backup (section 4), a copy is kept in your own private iCloud storage — never on our servers.",
+        "Our server also processes your IP address and basic request information to keep the service secure, for example to block repeated failed sign-in attempts. These technical logs are kept only briefly.",
+        "If you sign in with Apple or Google, that company processes the sign-in under its own privacy policy (Apple: https://www.apple.com/legal/privacy/, Google: https://policies.google.com/privacy).",
+        "Signing out (Log out) never deletes the data on your device. If a different account signs in on the same device, the app first asks you to delete the previous account’s data on the device before continuing, so one account never sees another account’s data. You can delete your account in the app at Profile → Account → Delete account; this deletes your account record on our server and all Vyntro data on your device. If you only want to remove the data on your device, use Profile → Data & backup → Delete all data."
+      ]
+    },
+    {
+      "heading": "4. iCloud and Google Drive backup (optional, iPhone)",
+      "paragraphs": [
+        "On iPhone you can turn on automatic backups to iCloud Drive (daily, weekly or monthly) in Profile → Data & backup. It is off by default.",
+        "When it is on, Vyntro saves a backup file of your profile, plans, workouts, body weight, measurements, food and water log and app settings in your own iCloud Drive (Files → iCloud Drive → Vyntro). The newest 10 backups are kept. Progress photos and Apple Health data are not included.",
+        "These files are stored in your own iCloud account and count toward your iCloud storage. We cannot see them, and they are never sent to our servers. Apple’s privacy policy: https://www.apple.com/legal/privacy/.",
+        "You can turn automatic backups off at any time. Existing backup files stay in iCloud Drive until you delete them in the Files app or in Settings → [your name] → iCloud → Manage Storage → Vyntro. “Delete account” does not remove them.",
+        "On iPhone you can also connect your own Google Drive in Profile → Data & backup and turn on automatic backups there (daily, weekly or monthly). It is off until you connect it.",
+        "Google asks for your permission first. Vyntro gets access only to the files it creates itself (the “Vyntro” folder), not to the rest of your Drive, plus your Google email address so the app can show which account is connected. The access token is kept in this device’s secure Keychain. The backup file contains the same data as the iCloud backup above, goes straight from your device to Google and never passes through our servers. Google’s privacy policy: https://policies.google.com/privacy.",
+        "“Disconnect” stops the backups and withdraws Vyntro’s access in Google. Files already in Drive stay until you delete them; you can also remove Vyntro’s access at https://myaccount.google.com/permissions."
+      ]
+    },
+    {
+      "heading": "5. Apple Health (optional)",
+      "paragraphs": [
+        "On iPhone you can choose to connect Vyntro to Apple Health. This is off by default and you decide which permissions to grant in the system permission screen. If enabled, Vyntro can:"
+      ],
+      "bullets": [
+        "write completed workouts (as Strength Training, with start and end time) to Apple Health;",
+        "write body-weight entries you log in Vyntro to Apple Health;",
+        "read body-weight samples from Apple Health and save them in Vyntro’s local storage (at most one per day) so your weight trend is complete."
+      ],
+      "after": [
+        "Data obtained from Apple Health stays on your device. It is never uploaded to a server, never shared with third parties, and never used for advertising, marketing or data mining. You can turn the connection off in Vyntro, and change or revoke permissions at any time in the Health app (Profile → Apps → Vyntro). Data already written to Apple Health remains there until you delete it in the Health app."
+      ]
+    },
+    {
+      "heading": "6. Camera and photo library",
+      "paragraphs": [
+        "Vyntro asks for camera or photo-library access only when you choose to add a progress photo. Only the photos you select are copied into the app. They are never uploaded."
+      ]
+    },
+    {
+      "heading": "7. Notifications",
+      "paragraphs": [
+        "Reminders (training days, weigh-ins, food logging) and the rest-timer alert are local notifications scheduled on your device. They are optional and off by default. No push-notification service is used."
+      ]
+    },
+    {
+      "heading": "8. Purchases (Vyntro Pro)",
+      "paragraphs": [
+        "Payments for Vyntro Pro are processed by Apple (App Store) or Google (Google Play). We never receive your payment card details.",
+        "To verify and restore purchases we use RevenueCat, a subscription management service. When you view purchase options, buy or restore Pro, RevenueCat receives your account’s identifier (a random ID, not your name or email address, so your Pro access follows your account), purchase and transaction information from the store, and basic technical information such as device type, operating system, app version, country/region and IP address. This information is used only to provide and verify your Pro access. Our server asks RevenueCat whether your account has Pro, to apply the monthly AI limits (section 9). RevenueCat does not receive your workouts, body data, photos, health data or food diary. See RevenueCat’s privacy policy at https://www.revenuecat.com/privacy, Apple’s at https://www.apple.com/legal/privacy/ and Google’s at https://policies.google.com/privacy.",
+        "Free-version limits never delete your data. Anything over a limit stays on your device — for example, workouts older than 30 days are hidden in the free version and shown again with Pro."
+      ]
+    },
+    {
+      "heading": "9. AI coach and AI food scanner (optional)",
+      "paragraphs": [
+        "The AI coach answers questions about your training and nutrition, and the AI food scanner estimates the foods and nutrients in a meal photo. Both are optional and run only when you ask a question or choose a photo to scan. Nothing is sent in the background.",
+        "When you ask the AI coach a question, the app sends our server your question and a short summary that it builds on your device:"
+      ],
+      "bullets": [
+        "your goal, experience level and training days per week;",
+        "the number of workouts in the last 4 weeks, weekly sets per muscle group, and up to 5 lifts with their change in strength in percent;",
+        "your average protein intake and protein target, your body-weight change over 30 days, and today’s calories, macronutrients and water compared with your targets;",
+        "age, sex, height, and current and target body weight, if you entered them (body weight may include entries imported from Apple Health);",
+        "tips the app has already shown you (as short codes)."
+      ],
+      "after": [
+        "The summary never contains your name, email address, birth date, your workout or food diary entries, or your photos. When you use the AI food scanner, the app sends the meal photo you chose.",
+        "Our server sends the request to Anthropic (Claude API), the AI provider that acts as our service provider (processor), and returns the answer to the app. Under its commercial terms, Anthropic does not use this data to train its models. See Anthropic’s privacy policy at https://www.anthropic.com/legal/privacy.",
+        "We do not store your questions, summaries, photos or the answers on our server. We keep only how many AI requests your account made each month, to apply the monthly limits of your plan. AI answers are estimates and general information, not medical or nutrition advice (section 17)."
+      ]
+    },
+    {
+      "heading": "10. Invite codes (referrals)",
+      "paragraphs": [
+        "If you invite friends or redeem a friend’s invite code, our server stores a random identifier created for this installation of the app, your invite code, which code was redeemed on which installation, and the store offer codes given out for it. This does not need your account, name or email address. The app also tells our server whether it runs on iOS or Android, so the offer code works in your store. Offer codes are redeemed in the App Store or Google Play under Apple’s or Google’s terms."
+      ]
+    },
+    {
+      "heading": "11. Shop (affiliate links)",
+      "paragraphs": [
+        "The product list is loaded from our server; to show the right products, the app sends only your language and region. Products link to partner websites. These are affiliate links: if you buy something after opening one, the partner may pay us a commission and may learn that you came from Vyntro. The partner’s own privacy policy applies on its website. We do not share your personal data with partners."
+      ]
+    },
+    {
+      "heading": "12. Backups and exports",
+      "paragraphs": [
+        "You can export a backup file (JSON) or spreadsheet files (CSV). These files contain your personal data, including body and nutrition information. They are created only when you ask, and you choose where to save or send them (for example Files, iCloud Drive, Google Drive or email). Once exported, the file is handled by the service you chose and that service’s privacy policy applies. Progress photos are not included in backups.",
+        "Your device’s own backup system (for example iCloud Backup or Google backup) may include Vyntro’s app data, depending on your device settings."
+      ]
+    },
+    {
+      "heading": "13. What we do not do",
+      "bullets": [
+        "No upload of your training, body or nutrition data or photos to your account — it only holds your sign-in details. A summary or a photo is sent only when you use the AI features, and is not stored (section 9).",
+        "No analytics, crash-reporting or advertising SDKs.",
+        "No tracking across apps or websites, and no data brokers.",
+        "No sale or sharing of your personal data."
+      ]
+    },
+    {
+      "heading": "14. Retention and deletion",
+      "paragraphs": [
+        "Your data stays on your device until you delete it. You can delete individual entries in the app, delete everything at Profile → Data & backup → Delete all data, or uninstall the app, which removes its local data. Your account record is kept on our server until you delete the account in the app (Profile → Account → Delete account), which also deletes all Vyntro data on your device. Because we do not hold copies of your training, body or nutrition data on servers, we cannot recover deleted data for you — export a backup if you want to keep it. AI request counts are kept per month and deleted with your account. Invite code records are kept while the invite program runs; you can ask us to delete them at {contactEmail}."
+      ]
+    },
+    {
+      "heading": "15. Your choices and rights",
+      "paragraphs": [
+        "You can view, correct, export and delete your data directly in the app at any time. An account is required to use the app. Optional features — Apple Health, reminders, progress photos, purchases and the AI features — are only used if you turn them on. You can delete your account at any time at Profile → Account → Delete account. Depending on where you live (for example under the GDPR or CCPA), you may have rights to access, correct, delete or port your personal data. Since this data is held on your device, you can exercise these rights in the app; for questions about account data held on our server or purchase data held by RevenueCat or the app stores, contact us at {contactEmail}."
+      ]
+    },
+    {
+      "heading": "16. Children",
+      "paragraphs": [
+        "Vyntro is not directed at children under 13 and is not intended for use by them."
+      ]
+    },
+    {
+      "heading": "17. Health information disclaimer",
+      "paragraphs": [
+        "Vyntro is for general fitness tracking. It is not a medical device and does not provide medical advice. Calorie and macro figures are estimates."
+      ]
+    },
+    {
+      "heading": "18. Changes to this policy",
+      "paragraphs": [
+        "If we change how Vyntro handles information, we will update this policy and its effective date, and describe significant changes in the app’s release notes."
+      ]
+    },
+    {
+      "heading": "19. Contact",
+      "paragraphs": [
+        "Questions or requests: {contactEmail}."
+      ]
+    }
+  ]
+}

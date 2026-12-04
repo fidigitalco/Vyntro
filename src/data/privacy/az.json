@@ -1,0 +1,181 @@
+{
+  "title": "Vyntro Məxfilik Siyasəti",
+  "effectiveDate": "3 dekabr 2026",
+  "effectiveLabel": "Qüvvəyə minmə tarixi",
+  "developerName": "Fabo Soft",
+  "contactEmail": "info@fabo-soft.com",
+  "intro": "Vyntro oflayn işləyən və məlumatlarınızı cihazınızda saxlayan fitnes izləmə tətbiqidir. Bu siyasət tətbiqin hansı məlumatları emal etdiyini, onların harada saxlanıldığını və hansı seçimlərə malik olduğunuzu izah edir. Qısaca: tətbiqdən istifadə üçün hesab lazımdır, lakin məşq, bədən və qidalanma məlumatlarınız cihazınızda qalır və hesaba yüklənmir. Yalnız AI məşqçidən və ya AI qida skanerindən istifadə etdikdə sorğunuza cavab vermək üçün qısa xülasə və ya foto göndərilir (9-cu bölmə); reklam yoxdur və izləmə yoxdur. Məşq, bədən və qidalanma məlumatlarınız siz onları ixrac etməyi və ya paylaşmağı seçməyincə cihazınızda qalır.",
+  "sections": [
+    {
+      "heading": "1. Biz kimik",
+      "paragraphs": [
+        "Vyntro {developerName} (“biz”) tərəfindən hazırlanıb. Bizimlə {contactEmail} ünvanı vasitəsilə əlaqə saxlaya bilərsiniz."
+      ]
+    },
+    {
+      "heading": "2. Cihazınızda saxlanılan məlumatlar",
+      "paragraphs": [
+        "Vyntro-dan istifadə etdiyiniz zaman aşağıdakı məlumatlar cihazınızda, tətbiqin şəxsi yaddaşında lokal olaraq saxlanılır:"
+      ],
+      "bullets": [
+        "Profil və məqsədlər: məşq məqsədi, təcrübə səviyyəsi, məşq günləri, avadanlıq, üstünlük verdiyiniz ölçü vahidləri və — yalnız siz daxil etdikdə — yaş (doğum ili kimi saxlanılır), boy, kalori düsturu üçün cins, hazırkı və hədəf bədən çəkisi, habelə fokus əzələ qrupları.",
+        "Məşq məlumatları: məşq planları, qeyd olunmuş məşqlər, setlər, çəkilər, təkrarlar, istəyə görə səy qiymətləndirmələri (RPE) və fərdi hərəkətlər.",
+        "Bədən məlumatları: qeyd etdiyiniz bədən çəkisi qeydləri və bədən ölçüləri.",
+        "İrəliləyiş fotoları: əlavə etməyi seçdiyiniz fotolar tətbiqin şəxsi yaddaşına kopyalanır.",
+        "Qidalanma məlumatları: gündəlik hədəflər, yaratdığınız qidalar və qida gündəliyiniz.",
+        "Tətbiq ayarları: məsələn, xatırlatmalar, ölçü vahidləri və görüntü seçimləri."
+      ],
+      "after": [
+        "Hesaba daxil olmağınıza baxmayaraq, bu məlumatlar nə bizə, nə də bizim tərəfimizdən və ya bizim adımızdan idarə olunan hər hansı serverə göndərilmir. Biz onları görə bilmirik, satmırıq, icarəyə vermirik və reklam üçün istifadə etmirik. Yeganə istisna AI məşqçi və AI qida skaneridir: onlardan istifadə etdikdə sorğunuza cavab vermək üçün 9-cu bölmədə təsvir olunan məlumatlar göndərilir."
+      ]
+    },
+    {
+      "heading": "3. Hesabınız",
+      "paragraphs": [
+        "Vyntro-dan istifadə etmək üçün hesab lazımdır. İlk açılışda qısa tanışlıq turundan sonra Apple (“Sign in with Apple”), Google, yaxud e-poçt ünvanı və parol ilə qeydiyyatdan keçir və ya daxil olursunuz.",
+        "Hesablar Vyntro-nun özümüzün idarə etdiyimiz serverində saxlanılır. Orada aşağıdakılar saxlanılır:"
+      ],
+      "bullets": [
+        "hesabınızın e-poçt ünvanı (Sign in with Apple ilə bu, Apple-ın təqdim etdiyi şəxsi yönləndirmə (private relay) ünvanı ola bilər);",
+        "istifadəçi identifikatoru və istifadə etdiyiniz daxil olma üsulu;",
+        "adınız — yalnız Apple və ya Google ilə daxil olduqda və təminatçı onu paylaşdıqda;",
+        "e-poçt ilə daxil olduqda parolunuz — yalnız heş (hash) şəklində saxlanılır. Biz parolunuzu heç vaxt görmürük."
+      ],
+      "after": [
+        "Məşq, bədən və qidalanma məlumatlarınız, habelə irəliləyiş fotolarınız hesabınıza yüklənmir — onlar cihazınızda qalır. iCloud ehtiyat nüsxəsini aktivləşdirsəniz (4-cü bölmə), surəti bizim serverlərdə deyil, yalnız sizin şəxsi iCloud yaddaşınızda saxlanılır.",
+        "Serverimiz xidmətin təhlükəsizliyini təmin etmək üçün, məsələn, təkrarlanan uğursuz giriş cəhdlərinin qarşısını almaq üçün IP ünvanınızı və sorğular haqqında əsas məlumatları da emal edir. Bu texniki qeydlər qısa müddət saxlanılır.",
+        "Apple və ya Google ilə daxil olsanız, daxil olma həmin şirkət tərəfindən onun öz məxfilik siyasətinə uyğun emal olunur (Apple: https://www.apple.com/legal/privacy/, Google: https://policies.google.com/privacy).",
+        "Hesabdan çıxış (Çıxış) cihazınızdakı məlumatları heç vaxt silmir. Eyni cihazda başqa hesab daxil olarsa, tətbiq davam etməzdən əvvəl əvvəlki hesabın cihazdakı məlumatlarını silməyi təklif edir — beləliklə, bir hesab heç vaxt digər hesabın məlumatlarını görmür. Hesabınızı tətbiqdə Profil → Hesab → Hesabı sil bölməsində silə bilərsiniz; bu, serverimizdəki hesab qeydinizi və cihazınızdakı bütün Vyntro məlumatlarını silir. Yalnız cihazdakı məlumatları silmək istəyirsinizsə, Profil → Məlumatlar və ehtiyat nüsxə → Bütün məlumatları sil bölməsindən istifadə edin."
+      ]
+    },
+    {
+      "heading": "4. iCloud və Google Drive ehtiyat nüsxəsi (istəyə görə, iPhone)",
+      "paragraphs": [
+        "iPhone-da Profil → Məlumatlar və ehtiyat nüsxə bölməsində iCloud Drive-a avtomatik ehtiyat nüsxəni (gündəlik, həftəlik və ya aylıq) aça bilərsiniz. Standart olaraq söndürülüdür.",
+        "Açıq olanda Vyntro profiliniz, planlarınız, məşqləriniz, bədən çəkiniz, ölçüləriniz, qida və su gündəliyiniz və tətbiq ayarlarından ibarət ehtiyat faylını öz iCloud Drive-ınızda saxlayır (Fayllar → iCloud Drive → Vyntro). Son 10 nüsxə saxlanılır. İrəliləyiş fotoları və Apple Health məlumatları daxil deyil.",
+        "Bu fayllar öz iCloud hesabınızda saxlanılır və iCloud yaddaşınızdan yer tutur. Biz onları görə bilmirik və onlar heç vaxt serverlərimizə göndərilmir. Apple-ın məxfilik siyasəti: https://www.apple.com/legal/privacy/.",
+        "Avtomatik ehtiyat nüsxəni istənilən vaxt söndürə bilərsiniz. Mövcud fayllar siz onları Fayllar tətbiqində və ya Ayarlar → [adınız] → iCloud → Yaddaşı idarə et → Vyntro bölməsində silənə qədər iCloud Drive-da qalır. “Hesabı sil” onları silmir.",
+        "iPhone-da Profil → Məlumatlar və ehtiyat nüsxə bölməsində öz Google Drive-ınızı da qoşa və orada avtomatik ehtiyat nüsxəni (gündəlik, həftəlik və ya aylıq) aça bilərsiniz. Siz qoşmayana qədər söndürülüdür.",
+        "Google əvvəlcə sizdən icazə istəyir. Vyntro yalnız özünün yaratdığı fayllara (“Vyntro” qovluğu) çıxış əldə edir, Drive-ınızın qalan hissəsinə yox; üstəlik tətbiq hansı hesabın qoşulduğunu göstərmək üçün Google e-poçt ünvanınızı görür. Giriş açarı bu cihazın təhlükəsiz Keychain yaddaşında saxlanılır. Ehtiyat nüsxə faylı yuxarıdakı iCloud nüsxəsi ilə eyni məlumatları ehtiva edir, birbaşa cihazınızdan Google-a gedir və heç vaxt bizim serverlərdən keçmir. Google-un məxfilik siyasəti: https://policies.google.com/privacy.",
+        "“Ayır” nüsxələri dayandırır və Vyntro-nun Google-dakı icazəsini geri alır. Drive-dakı fayllar siz silənə qədər qalır; Vyntro-nun icazəsini https://myaccount.google.com/permissions ünvanında da silə bilərsiniz."
+      ]
+    },
+    {
+      "heading": "5. Apple Health (istəyə görə)",
+      "paragraphs": [
+        "iPhone-da Vyntro-nu Apple Health ilə əlaqələndirməyi seçə bilərsiniz. Bu funksiya standart olaraq söndürülüb və hansı icazələri verəcəyinizə sistemin icazə ekranında özünüz qərar verirsiniz. Aktivləşdirildikdə Vyntro:"
+      ],
+      "bullets": [
+        "tamamlanmış məşqləri (başlama və bitmə vaxtı ilə “Güc məşqi” (Strength Training) kimi) Apple Health-ə yaza bilər;",
+        "Vyntro-da qeyd etdiyiniz bədən çəkisi qeydlərini Apple Health-ə yaza bilər;",
+        "çəki trendinizin tam olması üçün Apple Health-dən bədən çəkisi göstəricilərini oxuyub Vyntro-nun lokal yaddaşında saxlaya bilər (gündə ən çoxu bir)."
+      ],
+      "after": [
+        "Apple Health-dən alınan məlumatlar cihazınızda qalır. Onlar heç vaxt serverə yüklənmir, üçüncü tərəflərlə paylaşılmır və reklam, marketinq və ya məlumatların analizi (data mining) üçün istifadə olunmur. Əlaqəni Vyntro-da söndürə, icazələri isə istənilən vaxt Health tətbiqində (Profile → Apps → Vyntro) dəyişə və ya ləğv edə bilərsiniz. Apple Health-ə artıq yazılmış məlumatlar siz onları Health tətbiqində silənə qədər orada qalır."
+      ]
+    },
+    {
+      "heading": "6. Kamera və foto qalereyası",
+      "paragraphs": [
+        "Vyntro kameraya və ya foto qalereyasına giriş icazəsini yalnız siz irəliləyiş fotosu əlavə etməyi seçdikdə istəyir. Tətbiqə yalnız seçdiyiniz fotolar kopyalanır. Onlar heç vaxt serverə yüklənmir."
+      ]
+    },
+    {
+      "heading": "7. Bildirişlər",
+      "paragraphs": [
+        "Xatırlatmalar (məşq günləri, çəki ölçümü, qida qeydi) və istirahət taymeri xəbərdarlığı cihazınızda planlaşdırılan lokal bildirişlərdir. Onlar istəyə görədir və standart olaraq söndürülüb. Heç bir push-bildiriş xidmətindən istifadə olunmur."
+      ]
+    },
+    {
+      "heading": "8. Alışlar (Vyntro Pro)",
+      "paragraphs": [
+        "Vyntro Pro üçün ödənişlər Apple (App Store) və ya Google (Google Play) tərəfindən emal olunur. Biz heç vaxt ödəniş kartınızın məlumatlarını almırıq.",
+        "Alışları yoxlamaq və bərpa etmək üçün abunəlik idarəetmə xidməti olan RevenueCat-dən istifadə edirik. Siz alış seçimlərinə baxdıqda, Pro aldıqda və ya bərpa etdikdə RevenueCat hesabınızın identifikatorunu (adınız və ya e-poçtunuz deyil, təsadüfi ID; Pro girişiniz hesabınıza bağlı qalsın deyə), mağazadan alış və tranzaksiya məlumatlarını, habelə cihaz növü, əməliyyat sistemi, tətbiq versiyası, ölkə/region və IP ünvanı kimi əsas texniki məlumatları alır. Bu məlumatlar yalnız Pro girişinizi təmin etmək və yoxlamaq üçün istifadə olunur. Serverimiz aylıq AI limitlərini tətbiq etmək üçün RevenueCat-dən hesabınızda Pro olub-olmadığını soruşur (9-cu bölmə). RevenueCat məşqlərinizi, bədən məlumatlarınızı, fotolarınızı, sağlamlıq məlumatlarınızı və ya qida gündəliyinizi almır. RevenueCat-in məxfilik siyasəti: https://www.revenuecat.com/privacy, Apple-ın: https://www.apple.com/legal/privacy/ və Google-un: https://policies.google.com/privacy.",
+        "Pulsuz versiyanın limitləri heç vaxt məlumatlarınızı silmir. Limitdən artıq olan hər şey cihazınızda qalır — məsələn, 30 gündən köhnə məşqlər pulsuz versiyada gizlədilir və Pro ilə yenidən görünür."
+      ]
+    },
+    {
+      "heading": "9. AI məşqçi və AI qida skaneri (istəyə görə)",
+      "paragraphs": [
+        "AI məşqçi məşq və qidalanmanızla bağlı suallara cavab verir, AI qida skaneri isə yemək fotosuna əsasən qidaları və onların qida dəyərini təxmin edir. Hər ikisi istəyə görədir və yalnız siz sual verdikdə və ya skan üçün foto seçdikdə işləyir. Arxa planda heç nə göndərilmir.",
+        "AI məşqçiyə sual verdikdə tətbiq serverimizə sualınızı və cihazınızda hazırladığı qısa xülasəni göndərir:"
+      ],
+      "bullets": [
+        "məqsədiniz, təcrübə səviyyəniz və həftəlik məşq günlərinin sayı;",
+        "son 4 həftədəki məşqlərin sayı, əzələ qrupları üzrə həftəlik setlərin sayı və güc dəyişməsi faizlə göstərilən ən çox 5 hərəkət;",
+        "orta protein qəbulunuz və protein hədəfiniz, 30 gün ərzində çəkinizin dəyişməsi, habelə bugünkü kalori, makronutrient və suyun hədəflərinizlə müqayisəsi;",
+        "daxil etmisinizsə, yaş, cins, boy, cari və hədəf çəki (çəkiyə Apple Health-dən idxal olunmuş qeydlər də daxil ola bilər);",
+        "tətbiqin sizə artıq göstərdiyi tövsiyələr (qısa kodlar şəklində)."
+      ],
+      "after": [
+        "Xülasədə heç vaxt adınız, e-poçt ünvanınız, doğum tarixiniz, məşq və ya qida gündəliyi qeydləriniz və fotolarınız olmur. AI qida skanerindən istifadə etdikdə tətbiq seçdiyiniz yemək fotosunu göndərir.",
+        "Serverimiz sorğunu xidmət təminatçımız (emalçı) kimi çıxış edən AI təminatçısı Anthropic-ə (Claude API) ötürür və cavabı tətbiqə qaytarır. Kommersiya şərtlərinə əsasən Anthropic bu məlumatları öz modellərini öyrətmək üçün istifadə etmir. Anthropic-in məxfilik siyasəti: https://www.anthropic.com/legal/privacy.",
+        "Suallarınızı, xülasələri, fotoları və cavabları serverimizdə saxlamırıq. Yalnız planınızın aylıq limitlərini tətbiq etmək üçün hesabınızın hər ay neçə AI sorğusu etdiyini saxlayırıq. AI cavabları təxmini və ümumi məlumatdır, tibbi və ya qidalanma məsləhəti deyil (17-ci bölmə)."
+      ]
+    },
+    {
+      "heading": "10. Dəvət kodları (referallar)",
+      "paragraphs": [
+        "Dostlarınızı dəvət etdikdə və ya dostunuzun dəvət kodunu daxil etdikdə serverimiz tətbiqin bu quraşdırması üçün yaradılmış təsadüfi identifikatoru, dəvət kodunuzu, hansı kodun hansı quraşdırmada istifadə olunduğunu və bunun üçün verilmiş mağaza təklif kodlarını saxlayır. Bunun üçün hesabınız, adınız və ya e-poçtunuz lazım deyil. Təklif kodu mağazanızda işləsin deyə tətbiq serverə iOS-da, yoxsa Android-də işlədiyini də bildirir. Təklif kodları App Store və ya Google Play-də Apple-ın və ya Google-un şərtlərinə uyğun istifadə olunur."
+      ]
+    },
+    {
+      "heading": "11. Mağaza (tərəfdaş linkləri)",
+      "paragraphs": [
+        "Məhsul siyahısı serverimizdən yüklənir; uyğun məhsulları göstərmək üçün tətbiq yalnız dilinizi və regionunuzu göndərir. Məhsullar tərəfdaşların saytlarına aparır. Bunlar tərəfdaş (affiliate) linkləridir: linki açdıqdan sonra nəsə alsanız, tərəfdaş bizə komissiya ödəyə və Vyntro-dan gəldiyinizi öyrənə bilər. Tərəfdaşın saytında onun öz məxfilik siyasəti tətbiq olunur. Şəxsi məlumatlarınızı tərəfdaşlarla paylaşmırıq."
+      ]
+    },
+    {
+      "heading": "12. Ehtiyat nüsxələr və ixrac",
+      "paragraphs": [
+        "Ehtiyat nüsxə faylını (JSON) və ya cədvəl fayllarını (CSV) ixrac edə bilərsiniz. Bu fayllarda bədən və qidalanma məlumatları da daxil olmaqla şəxsi məlumatlarınız var. Onlar yalnız siz istədikdə yaradılır və onları harada saxlayacağınızı və ya hara göndərəcəyinizi özünüz seçirsiniz (məsələn, Files, iCloud Drive, Google Drive və ya e-poçt). İxrac edildikdən sonra fayl seçdiyiniz xidmət tərəfindən emal olunur və həmin xidmətin məxfilik siyasəti tətbiq edilir. İrəliləyiş fotoları ehtiyat nüsxələrə daxil edilmir.",
+        "Cihaz ayarlarınızdan asılı olaraq, cihazınızın öz ehtiyat nüsxə sistemi (məsələn, iCloud Backup və ya Google ehtiyat nüsxəsi) Vyntro-nun tətbiq məlumatlarını da əhatə edə bilər."
+      ]
+    },
+    {
+      "heading": "13. Nə etmirik",
+      "bullets": [
+        "Məşq, bədən və qidalanma məlumatlarınız və fotolarınız hesaba yüklənmir — hesabda yalnız daxil olma məlumatları saxlanılır. Xülasə və ya foto yalnız AI funksiyalarından istifadə etdikdə göndərilir və saxlanılmır (9-cu bölmə).",
+        "Analitika, xəta hesabatı və ya reklam SDK-ları yoxdur.",
+        "Tətbiqlər və ya veb-saytlar arasında izləmə yoxdur, məlumat brokerləri yoxdur.",
+        "Şəxsi məlumatlarınız satılmır və paylaşılmır."
+      ]
+    },
+    {
+      "heading": "14. Saxlanma və silinmə",
+      "paragraphs": [
+        "Məlumatlarınız siz onları silənə qədər cihazınızda qalır. Tətbiqdə ayrı-ayrı qeydləri silə, Profil → Məlumatlar və ehtiyat nüsxə → Bütün məlumatları sil bölməsində hər şeyi silə və ya tətbiqi silərək onun lokal məlumatlarını silə bilərsiniz. Hesab qeydiniz siz hesabı tətbiqdə silənə qədər (Profil → Hesab → Hesabı sil) serverimizdə saxlanılır; hesabın silinməsi cihazınızdakı bütün Vyntro məlumatlarını da silir. Məşq, bədən və qidalanma məlumatlarınızın surətlərini serverlərdə saxlamadığımız üçün silinmiş məlumatları sizin üçün bərpa edə bilmərik — saxlamaq istəyirsinizsə, ehtiyat nüsxə ixrac edin. AI sorğularının sayı aylar üzrə saxlanılır və hesabla birlikdə silinir. Dəvət kodu qeydləri dəvət proqramı davam etdikcə saxlanılır; onların silinməsini {contactEmail} ünvanına yazaraq istəyə bilərsiniz."
+      ]
+    },
+    {
+      "heading": "15. Seçimləriniz və hüquqlarınız",
+      "paragraphs": [
+        "Məlumatlarınıza istənilən vaxt birbaşa tətbiqdə baxa, onları düzəldə, ixrac edə və silə bilərsiniz. Tətbiqdən istifadə üçün hesab tələb olunur. İstəyə görə olan funksiyalardan — Apple Health, xatırlatmalar, irəliləyiş fotoları, alışlar və AI funksiyaları — yalnız siz onları aktivləşdirdikdə istifadə olunur. Hesabınızı istənilən vaxt Profil → Hesab → Hesabı sil bölməsində silə bilərsiniz. Yaşadığınız yerdən asılı olaraq (məsələn, GDPR və ya CCPA çərçivəsində) şəxsi məlumatlarınıza giriş, onların düzəldilməsi, silinməsi və ya köçürülməsi hüquqlarınız ola bilər. Bu məlumatlar cihazınızda saxlanıldığı üçün həmin hüquqlarınızı tətbiqdə həyata keçirə bilərsiniz; serverimizdə saxlanılan hesab məlumatları və ya RevenueCat və tətbiq mağazalarında saxlanılan alış məlumatları ilə bağlı suallar üçün {contactEmail} ünvanı ilə bizimlə əlaqə saxlayın."
+      ]
+    },
+    {
+      "heading": "16. Uşaqlar",
+      "paragraphs": [
+        "Vyntro 13 yaşından kiçik uşaqlar üçün nəzərdə tutulmayıb və onların istifadəsi üçün deyil."
+      ]
+    },
+    {
+      "heading": "17. Sağlamlıq məlumatı ilə bağlı xəbərdarlıq",
+      "paragraphs": [
+        "Vyntro ümumi fitnes göstəricilərini izləmək üçündür. O, tibbi cihaz deyil və tibbi məsləhət vermir. Kalori və makro göstəriciləri təxminidir."
+      ]
+    },
+    {
+      "heading": "18. Bu siyasətdə dəyişikliklər",
+      "paragraphs": [
+        "Vyntro-nun məlumatlarla işləmə qaydasını dəyişsək, bu siyasəti və onun qüvvəyə minmə tarixini yeniləyəcək, əhəmiyyətli dəyişiklikləri isə tətbiqin buraxılış qeydlərində təsvir edəcəyik."
+      ]
+    },
+    {
+      "heading": "19. Əlaqə",
+      "paragraphs": [
+        "Suallar və ya müraciətlər: {contactEmail}."
+      ]
+    }
+  ]
+}

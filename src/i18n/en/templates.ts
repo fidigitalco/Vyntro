@@ -1,0 +1,32 @@
+/** Starter plan names, descriptions and day names. */
+export const templates = {
+  plans: {
+    fb2: { name: 'Full Body · 2 days', description: 'Two full-body sessions a week. A simple, sustainable starting point.' },
+    fb3: { name: 'Full Body · 3 days', description: 'Three full-body sessions with a rest day between each. Great for beginners.' },
+    ul4: { name: 'Upper / Lower · 4 days', description: 'Each muscle trained twice a week across two upper and two lower days.' },
+    bw3: { name: 'Bodyweight · 3 days', description: 'Full-body sessions with little or no equipment. Add reps, then harder variations.' },
+    db3: { name: 'Dumbbell Full Body · 3 days', description: 'Three full-body sessions using only dumbbells and a bench.' },
+    ppl3: { name: 'Push / Pull / Legs · 3 days', description: 'Each session focuses on one movement pattern. Each muscle trained once a week.' },
+    pplul5: { name: 'PPL + Upper/Lower · 5 days', description: 'Push, pull and legs, followed by an upper and lower day. For experienced lifters.' },
+  },
+  days: {
+    fullBodyA: 'Full Body A',
+    fullBodyB: 'Full Body B',
+    fullBodyC: 'Full Body C',
+    upperA: 'Upper A',
+    upperB: 'Upper B',
+    lowerA: 'Lower A',
+    lowerB: 'Lower B',
+    bodyweightA: 'Bodyweight A',
+    bodyweightB: 'Bodyweight B',
+    bodyweightC: 'Bodyweight C',
+    dumbbellA: 'Dumbbell A',
+    dumbbellB: 'Dumbbell B',
+    dumbbellC: 'Dumbbell C',
+    push: 'Push',
+    pull: 'Pull',
+    legs: 'Legs',
+    upper: 'Upper',
+    lower: 'Lower',
+  },
+};

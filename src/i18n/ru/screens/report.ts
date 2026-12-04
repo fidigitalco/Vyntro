@@ -1,0 +1,25 @@
+import type { Translation } from '../../en';
+
+export const report: Translation['report'] = {
+  title: "Недельный отчёт",
+  prevWeek: "Предыдущая неделя",
+  nextWeek: "Следующая неделя",
+  weekOf: "Неделя с {{date}}",
+  workouts: "Тренировки",
+  trainingTime: "Время тренировок",
+  duration: "{{h}} ч {{m}} мин",
+  workingSets: "Рабочие подходы",
+  muscles: "Проработанные группы мышц",
+  avgProtein: "Средний белок",
+  avgProteinValue: "{{value}} г / день · записанных дней: {{days}}",
+  noFood: "На этой неделе питание не записано.",
+  weight: "Изменение веса",
+  notEnoughWeight: "На этой неделе недостаточно взвешиваний.",
+  prs: "Личные рекорды",
+  improved: "Лучшие результаты",
+  focus: "На следующую неделю",
+  noFocus: "Ничего особенного — продолжайте следовать плану.",
+  none: "Пока нет",
+  detailedTitle: 'Подробный недельный отчёт',
+  detailedBody: 'Проработанные группы мышц, лучшие результаты и советы на следующую неделю.',
+};

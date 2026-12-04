@@ -1,25 +1,110 @@
 {
   "expo": {
-    "name": "app-tmp",
-    "slug": "app-tmp",
+    "name": "Vyntro",
+    "slug": "vyntro",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": false,
+      "bundleIdentifier": "com.fidigital.vyntro",
+      "appleTeamId": "487J3W7W6Q",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleAllowMixedLocalizations": true,
+        "CFBundleLocalizations": [
+          "en",
+          "ru",
+          "az",
+          "tr"
+        ],
+        "NSUbiquitousContainers": {
+          "iCloud.com.fidigital.vyntro": {
+            "NSUbiquitousContainerIsDocumentScopePublic": true,
+            "NSUbiquitousContainerName": "Vyntro",
+            "NSUbiquitousContainerSupportedFolderLevels": "None"
+          }
+        }
+      },
+      "usesAppleSignIn": true,
+      "usesIcloudStorage": true
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#050807",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.fidigital.vyntro"
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-sharing",
+      "expo-image",
+      "expo-font",
+      "expo-asset",
+      [
+        "@kingstinct/react-native-healthkit",
+        {
+          "NSHealthShareUsageDescription": "Vyntro reads your body weight from Apple Health so your weight trend stays up to date. Only if you turn this on.",
+          "NSHealthUpdateUsageDescription": "Vyntro saves your completed strength workouts and the body weights you log to Apple Health. Only if you turn this on.",
+          "background": false
+        }
+      ],
+      "expo-localization",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Vyntro uses the camera only when you take a progress photo. Photos stay on this device.",
+          "photosPermission": "Vyntro opens your photo library only when you choose a progress photo. Photos stay on this device.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 180,
+          "resizeMode": "contain",
+          "backgroundColor": "#050807"
+        }
+      ],
+      "expo-web-browser",
+      "expo-apple-authentication",
+      [
+        "expo-document-picker",
+        {
+          "iCloudContainerEnvironment": "Production"
+        }
+      ],
+      "@react-native-community/datetimepicker",
+      "expo-secure-store"
+    ],
+    "scheme": "vyntro",
+    "backgroundColor": "#050807",
+    "locales": {
+      "en": "./locales/ios/en.json",
+      "ru": "./locales/ios/ru.json",
+      "az": "./locales/ios/az.json",
+      "tr": "./locales/ios/tr.json"
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "86ae0b19-1cdd-46df-bc36-54be099162be"
+      }
+    },
+    "owner": "fidigital"
   }
 }

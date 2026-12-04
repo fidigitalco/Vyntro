@@ -1,0 +1,108 @@
+import type { Goal, Sex } from './models';
+
+/**
+ * Starting-point nutrition estimates. These are deliberately simple and are
+ * always presented to the user as editable estimates, not prescriptions.
+ *
+ * BMR: Mifflin–St Jeor. When sex is not provided we use the midpoint of the
+ * male (+5) and female (−161) constants, i.e. −78, and say so in the UI.
+ */
+
+export interface TargetInputs {
+  goal: Goal;
+  daysPerWeek: number;
+  weightKg: number | null;
+  heightCm: number | null;
+  age: number | null;
+  sex: Sex | null;
+}
+
+export interface NutritionTargets {
+  /** null when we lack weight/height/age to estimate energy needs. */
+  calories: number | null;
+  /** null when body weight is unknown. */
+  proteinG: number | null;
+  carbsG: number | null;
+  fatG: number | null;
+  /** True if the sex-neutral BMR constant was used. */
+  usedSexNeutralFormula: boolean;
+  /** The intermediate numbers, so the UI can show how each target was derived. */
+  breakdown: {
+    proteinPerKg: number;
+    bmr: number | null;
+    activityFactor: number | null;
+    goalFactor: number | null;
+  };
+}
+
+export function bmrMifflinStJeor(weightKg: number, heightCm: number, age: number, sex: Sex | null): number {
+  const constant = sex === 'male' ? 5 : sex === 'female' ? -161 : -78;
+  return 10 * weightKg + 6.25 * heightCm - 5 * age + constant;
+}
+
+/** Rough activity multiplier from planned training days only. */
+export function activityFactor(daysPerWeek: number): number {
+  if (daysPerWeek <= 1) return 1.2;
+  if (daysPerWeek <= 3) return 1.375;
+  if (daysPerWeek <= 5) return 1.55;
+  return 1.725;
+}
+
+const GOAL_CALORIE_ADJUSTMENT: Record<Goal, number> = {
+  build_muscle: 1.1,
+  get_stronger: 1.05,
+  lose_fat: 0.85,
+  maintain: 1.0,
+};
+
+/** Protein g per kg body weight; within commonly cited 1.6–2.2 g/kg guidance. */
+const PROTEIN_G_PER_KG: Record<Goal, number> = {
+  build_muscle: 1.8,
+  get_stronger: 1.8,
+  lose_fat: 2.0,
+  maintain: 1.6,
+};
+
+const roundTo = (n: number, step: number) => Math.round(n / step) * step;
+
+export function estimateTargets(input: TargetInputs): NutritionTargets {
+  const { weightKg, heightCm, age, sex, goal, daysPerWeek } = input;
+
+  const proteinG = weightKg ? roundTo(weightKg * PROTEIN_G_PER_KG[goal], 5) : null;
+
+  const proteinPerKg = PROTEIN_G_PER_KG[goal];
+
+  if (!weightKg || !heightCm || !age) {
+    return {
+      calories: null,
+      proteinG,
+      carbsG: null,
+      fatG: null,
+      usedSexNeutralFormula: false,
+      breakdown: { proteinPerKg, bmr: null, activityFactor: null, goalFactor: null },
+    };
+  }
+
+  const bmr = bmrMifflinStJeor(weightKg, heightCm, age, sex);
+  const af = activityFactor(daysPerWeek);
+  const goalFactor = GOAL_CALORIE_ADJUSTMENT[goal];
+  const calories = roundTo(bmr * af * goalFactor, 50);
+
+  // Fat: ~25% of calories, but never below ~0.6 g/kg.
+  const fatG = roundTo(Math.max((calories * 0.25) / 9, weightKg * 0.6), 5);
+  const remaining = calories - (proteinG ?? 0) * 4 - fatG * 9;
+  const carbsG = Math.max(0, roundTo(remaining / 4, 5));
+
+  return {
+    calories,
+    proteinG,
+    carbsG,
+    fatG,
+    usedSexNeutralFormula: sex === null,
+    breakdown: { proteinPerKg, bmr: Math.round(bmr), activityFactor: af, goalFactor },
+  };
+}
+
+export function ageFromBirthYear(birthYear: number | null, now = new Date()): number | null {
+  return birthYear ? now.getFullYear() - birthYear : null;
+}

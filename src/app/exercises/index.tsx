@@ -1,0 +1,133 @@
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { usePrefsStore } from '../../state/prefsStore';
+import { useSQLiteContext } from 'expo-sqlite';
+import { useCallback, useMemo, useState } from 'react';
+import { Alert, FlatList, ScrollView, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { ListRow, ScreenHeader } from '../../components/common';
+import { AppText, Button, Chip, Field } from '../../components/ui';
+import { exerciseEquipmentLabel, mechanicLabel, muscleLabel } from '../../domain/labels';
+import { MUSCLE_GROUPS, type Exercise, type MuscleGroup } from '../../domain/models';
+import { exerciseRepository } from '../../repositories/exerciseRepository';
+import { defaultTargets } from '../../domain/defaults';
+import { dayProgramRepository } from '../../repositories/dayProgramRepository';
+import { planRepository } from '../../repositories/planRepository';
+import { workoutRepository } from '../../repositories/workoutRepository';
+import { colors, spacing } from '../../theme';
+import { errorText, useLang, useT } from '../../i18n';
+import { exerciseName } from '../../i18n/exercises';
+
+export default function ExerciseLibrary() {
+  const db = useSQLiteContext();
+  const t = useT();
+  const lang = useLang();
+  const { pickFor, targetId } = useLocalSearchParams<{ pickFor?: 'plan' | 'workout' | 'program'; targetId?: string }>();
+  const picking = !!pickFor && !!targetId;
+  const [search, setSearch] = useState('');
+  const [muscle, setMuscle] = useState<MuscleGroup | null>(null);
+  const [all, setAll] = useState<Exercise[]>([]);
+  const [adding, setAdding] = useState(false);
+  // Picking mode: tap to select several, then add them all at once (in tap order).
+  const [selected, setSelected] = useState<Exercise[]>([]);
+
+  const load = useCallback(async () => {
+    setAll(await exerciseRepository.list(db, { muscle }));
+  }, [db, muscle]);
+
+  // Search by the localised name or the English name; sort by the localised name.
+  const items = useMemo(() => {
+    const q = search.trim().toLocaleLowerCase();
+    return all
+      .map((e) => ({ e, label: exerciseName(e, lang) }))
+      .filter(({ e, label }) => !q || label.toLocaleLowerCase().includes(q) || e.name.toLocaleLowerCase().includes(q))
+      .sort((a, b) => a.label.localeCompare(b.label, undefined, { sensitivity: 'base' }))
+      .map(({ e }) => e);
+  }, [all, search, lang]);
+
+  useFocusEffect(
+    useCallback(() => {
+      load();
+    }, [load]),
+  );
+
+  const choose = (e: Exercise) => {
+    if (!picking) return router.push({ pathname: '/exercises/[id]', params: { id: e.id } });
+    setSelected((cur) => (cur.some((x) => x.id === e.id) ? cur.filter((x) => x.id !== e.id) : [...cur, e]));
+  };
+
+  const addSelected = async () => {
+    if (adding || !selected.length) return;
+    setAdding(true);
+    try {
+      for (const e of selected) {
+        if (pickFor === 'plan') await planRepository.addExercise(db, targetId!, e.id, defaultTargets(e, usePrefsStore.getState().defaultRestSeconds));
+        else if (pickFor === 'program') await dayProgramRepository.addExercise(db, targetId!, e.id, defaultTargets(e, usePrefsStore.getState().defaultRestSeconds), t('program.defaultName'));
+        else await workoutRepository.addExercise(db, targetId!, e.id, defaultTargets(e, usePrefsStore.getState().defaultRestSeconds));
+      }
+      router.back();
+    } catch (err) {
+      Alert.alert(t('exercises.library.couldNotAdd'), errorText(err, t));
+      setAdding(false);
+    }
+  };
+
+  return (
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.bg }} edges={['top']}>
+      <View style={{ paddingHorizontal: spacing.lg, paddingTop: spacing.md, gap: spacing.sm }}>
+        <ScreenHeader
+          title={picking ? t('exercises.library.addTitle') : t('exercises.library.title')}
+          subtitle={picking ? t('exercises.library.pickHint') : t('common.count.exercises', { count: items.length })}
+        />
+        <Field
+          label={t('exercises.library.search')}
+          placeholder={t('exercises.library.searchPlaceholder')} value={search} onChangeText={setSearch} autoCorrect={false} returnKeyType="search" />
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.xs, paddingVertical: spacing.xs }}>
+          <Chip label={t('exercises.library.all')} selected={muscle === null} onPress={() => setMuscle(null)} />
+          {MUSCLE_GROUPS.map((m) => (
+            <Chip key={m} label={muscleLabel(m)} selected={muscle === m} onPress={() => setMuscle(muscle === m ? null : m)} />
+          ))}
+        </ScrollView>
+      </View>
+      <FlatList
+        data={items}
+        keyExtractor={(e) => e.id}
+        keyboardShouldPersistTaps="handled"
+        contentContainerStyle={{ paddingHorizontal: spacing.lg, paddingBottom: spacing.xxl }}
+        ItemSeparatorComponent={() => <View style={{ height: 1, backgroundColor: colors.divider }} />}
+        renderItem={({ item }) => (
+          <ListRow
+            title={item.isCustom ? t('exercises.library.customName', { name: item.name }) : exerciseName(item, lang)}
+            subtitle={t('exercises.library.rowSubtitle', {
+              muscle: muscleLabel(item.primaryMuscle),
+              equipment: exerciseEquipmentLabel(item.equipment),
+              mechanic: mechanicLabel(item.mechanic),
+            })}
+            onPress={() => choose(item)}
+            icon={picking ? (selected.some((x) => x.id === item.id) ? 'checkmark-circle' : 'ellipse-outline') : undefined}
+          />
+        )}
+        ListEmptyComponent={
+          <AppText color={colors.textSecondary} style={{ textAlign: 'center', marginTop: spacing.xl }}>
+            {t('exercises.library.noMatch')}
+          </AppText>
+        }
+        ListFooterComponent={
+          <Button
+            label={t('exercises.library.createCustom')}
+            variant="secondary"
+            style={{ marginTop: spacing.lg }}
+            onPress={() => router.push({ pathname: '/exercises/new', params: pickFor && targetId ? { pickFor, targetId } : {} })}
+          />
+        }
+      />
+      {picking && selected.length ? (
+        <SafeAreaView edges={['bottom']} style={{ paddingHorizontal: spacing.lg, paddingTop: spacing.sm, borderTopWidth: 1, borderTopColor: colors.divider, backgroundColor: colors.surface }}>
+          <AppText variant="caption" color={colors.textSecondary} numberOfLines={2} style={{ marginBottom: spacing.xs }}>
+            {selected.map((e) => exerciseName(e, lang)).join(' · ')}
+          </AppText>
+          <Button label={t('exercises.library.addSelected', { count: selected.length })} onPress={addSelected} disabled={adding} style={{ marginBottom: spacing.sm }} />
+        </SafeAreaView>
+      ) : null}
+    </SafeAreaView>
+  );
+}

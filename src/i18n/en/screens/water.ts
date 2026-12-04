@@ -1,0 +1,15 @@
+export const water = {
+  custom: "Custom",
+  customAmount: "Amount ({{unit}})",
+  title: "Water",
+  ofTarget: "{{value}} / {{target}} {{unit}}",
+  add: "+{{amount}} {{unit}}",
+  addA11y: "Add {{amount}} {{unit}} of water",
+  undo: "Undo last",
+  target: "Daily target",
+  remaining: "{{value}} {{unit}} left",
+  reached: "Daily target reached",
+  progress: "Water progress",
+  ml: "ml",
+  flOz: "fl oz",
+};

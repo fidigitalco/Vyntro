@@ -1,0 +1,575 @@
+import { Ionicons } from '@expo/vector-icons';
+import * as Haptics from 'expo-haptics';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { useSQLiteContext } from 'expo-sqlite';
+import { useCallback, useState } from 'react';
+import { Alert, Pressable, View } from 'react-native';
+import { ScreenHeader, Stepper } from '../../components/common';
+import { AppText, Button, Card, Chip, Divider, Field, Row, Screen, SegmentedControl } from '../../components/ui';
+import { GENERIC_PREFIX, genericFoodById, normalize, searchGenericFoods } from '../../data/foodSearch';
+import type { GenericFood } from '../../data/foods';
+import { mealLabel } from '../../domain/labels';
+import type { Food, Meal } from '../../domain/models';
+import { parseDecimal } from '../../domain/units';
+import { AppError, errorText, useLang, useT, type Lang } from '../../i18n';
+import { localDay } from '../../lib/dates';
+import { mealForNow } from '../../lib/meals';
+import { foodRepository } from '../../repositories/foodRepository';
+import { api } from '../../services/api/client';
+import { addDraftsToDiary, foodAi, pickMealPhoto, scaled, toDrafts, type AiFoodDraft, type PhotoSource } from '../../services/foodAi';
+import { colors, radius, spacing } from '../../theme';
+
+const MEALS: Meal[] = ['breakfast', 'lunch', 'dinner', 'snacks'];
+const r1 = (n: number) => Math.round(n * 10) / 10;
+/** Foods measured per 100 g (database foods) are logged in grams. */
+const isPer100g = (f: Food) => f.servingUnit === 'g' && f.servingSize === 100;
+
+/** A built-in database food as an unsaved per-100 g Food (saved on first use). */
+const genericAsFood = (g: GenericFood, lang: Lang): Food => ({
+  id: GENERIC_PREFIX + g.id,
+  name: g.names[lang],
+  servingSize: 100,
+  servingUnit: 'g',
+  calories: g.per100g.kcal,
+  proteinG: g.per100g.protein,
+  carbsG: g.per100g.carbs,
+  fatG: g.per100g.fat,
+  isFavorite: false,
+  lastUsedAt: null,
+});
+
+/**
+ * One simple flow: type → pick from your foods or the built-in database (or
+ * just a name) → choose amount → add. Nutrition is calculated automatically.
+ */
+export default function AddFood() {
+  const db = useSQLiteContext();
+  const t = useT();
+  const lang = useLang();
+  const params = useLocalSearchParams<{ meal?: Meal; day?: string; q?: string; pick?: string; grams?: string }>();
+  const day = params.day ?? localDay();
+  const [meal, setMeal] = useState<Meal>(params.meal ?? mealForNow());
+  const [query, setQuery] = useState(typeof params.q === 'string' ? params.q : '');
+  const [mine, setMine] = useState<Food[]>([]);
+  // Opened from a suggestion ("My summary" protein ideas): start with that food and amount preselected.
+  const [picked, setPicked] = useState<Food | null>(() => {
+    const g = typeof params.pick === 'string' ? genericFoodById(params.pick) : undefined;
+    return g ? genericAsFood(g, lang) : null;
+  });
+  const [creating, setCreating] = useState(false);
+  // servings, or grams for per-100 g foods
+  const [amount, setAmount] = useState(() => {
+    const grams = Number(params.grams);
+    return picked && grams > 0 ? Math.min(grams, 5000) : 1;
+  });
+  const [macro, setMacro] = useState({ kcal: '', p: '', c: '', f: '' });
+  const [busy, setBusy] = useState(false);
+  // AI results from a photo or a typed food; the user reviews them before saving.
+  const [ai, setAi] = useState<AiFoodDraft[] | null>(null);
+  const [aiBusy, setAiBusy] = useState<PhotoSource | 'text' | null>(null);
+  const [aiLeft, setAiLeft] = useState<number | null>(null);
+  // Quick add: just calories (and optionally protein), no food saved.
+  const [quick, setQuick] = useState<{ kcal: string; p: string } | null>(null);
+  const quickKcal = quick ? parseDecimal(quick.kcal, { min: 1, max: 5000 }) : null;
+  const quickP = quick && quick.p.trim() ? parseDecimal(quick.p, { min: 0, max: 500 }) : 0;
+
+  const addQuick = async () => {
+    if (!quickKcal || quickP === null) return;
+    setBusy(true);
+    try {
+      await foodRepository.addEntry(db, {
+        day,
+        meal,
+        foodId: null,
+        name: t('food.quick.entryName'),
+        servings: 1,
+        perServing: { calories: Math.round(quickKcal), proteinG: quickP, carbsG: 0, fatG: 0 },
+      });
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+      router.back();
+    } catch (e) {
+      Alert.alert(t('food.add.couldNotAdd'), errorText(e, t));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const runAi = async (kind: PhotoSource | 'text') => {
+    if (aiBusy) return;
+    try {
+      let res: Awaited<ReturnType<typeof foodAi.scanPhoto>>;
+      if (kind === 'text') {
+        setAiBusy('text');
+        res = await foodAi.estimateText(db, query, lang);
+      } else {
+        const photo = await pickMealPhoto(kind);
+        if (!photo) return;
+        setAiBusy(kind);
+        res = await foodAi.scanPhoto(db, photo, lang);
+      }
+      setPicked(null);
+      setCreating(false);
+      setAi(toDrafts(res.items));
+      if (typeof res.remaining === 'number') setAiLeft(res.remaining);
+    } catch (e) {
+      const err = errorText(e, t);
+      if (e instanceof AppError && e.key === 'errors.aiLimit') {
+        Alert.alert(t('food.ai.limitTitle'), err, [
+          { text: t('common.actions.cancel'), style: 'cancel' },
+          { text: t('food.ai.seePro'), onPress: () => router.push('/pro') },
+        ]);
+      } else if (e instanceof AppError && e.key === 'errors.aiSignIn') {
+        Alert.alert(t('food.ai.title'), err, [
+          { text: t('common.actions.cancel'), style: 'cancel' },
+          { text: t('account.signIn'), onPress: () => router.push({ pathname: '/auth', params: { mode: 'signIn' } }) },
+        ]);
+      } else {
+        Alert.alert(t('food.ai.title'), err);
+      }
+    } finally {
+      setAiBusy(null);
+    }
+  };
+
+  const updateDraft = (key: string, patch: Partial<AiFoodDraft>) => setAi((list) => list?.map((d) => (d.key === key ? { ...d, ...patch } : d)) ?? null);
+
+  const addAi = async () => {
+    if (!ai) return;
+    setBusy(true);
+    try {
+      const n = await addDraftsToDiary(db, ai, day, meal);
+      if (n === 0) return;
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+      router.back();
+    } catch (e) {
+      Alert.alert(t('food.add.couldNotAdd'), errorText(e, t));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const load = useCallback(async () => {
+    if (query.trim()) setMine(await foodRepository.searchFoods(db, query));
+    else {
+      const [fav, recent] = await Promise.all([foodRepository.favoriteFoods(db), foodRepository.recentFoods(db)]);
+      setMine([...fav, ...recent.filter((r) => !fav.some((f) => f.id === r.id))]);
+    }
+  }, [db, query]);
+
+  useFocusEffect(
+    useCallback(() => {
+      load();
+    }, [load]),
+  );
+
+  const generic = query.trim() ? searchGenericFoods(query, lang) : [];
+  // Database foods already saved in "my foods" are shown once, in the database section.
+  const mineShown = query.trim() ? mine.filter((f) => !(f.id.startsWith(GENERIC_PREFIX) && generic.some((g) => GENERIC_PREFIX + g.id === f.id))) : mine;
+  const q = normalize(query);
+  const exact = q !== '' && (mine.some((f) => normalize(f.name) === q) || generic.some((g) => normalize(g.names[lang]) === q));
+
+  const pickFood = (f: Food) => {
+    setPicked(f);
+    setCreating(false);
+    const g = genericFoodById(f.id);
+    setAmount(isPer100g(f) ? (g?.portions[0]?.grams ?? 100) : 1);
+  };
+
+  const pickGeneric = async (g: GenericFood) => {
+    try {
+      const f = await foodRepository.upsertGeneric(db, GENERIC_PREFIX + g.id, g.names[lang], {
+        calories: g.per100g.kcal,
+        proteinG: g.per100g.protein,
+        carbsG: g.per100g.carbs,
+        fatG: g.per100g.fat,
+      });
+      pickFood(f);
+    } catch (e) {
+      Alert.alert(t('food.add.couldNotAdd'), errorText(e, t));
+    }
+  };
+
+  const startCreate = () => {
+    setPicked(null);
+    setCreating(true);
+    setAmount(1);
+  };
+
+  const m = {
+    kcal: macro.kcal ? parseDecimal(macro.kcal, { min: 0, max: 5000 }) : 0,
+    p: macro.p ? parseDecimal(macro.p, { min: 0, max: 500 }) : 0,
+    c: macro.c ? parseDecimal(macro.c, { min: 0, max: 500 }) : 0,
+    f: macro.f ? parseDecimal(macro.f, { min: 0, max: 500 }) : 0,
+  };
+  // Only the name is required; nutrition values are optional.
+  const createValid = creating && query.trim().length > 0 && Object.values(m).every((v) => v !== null);
+  const servings = picked && isPer100g(picked) ? amount / 100 : amount;
+  // Calories left empty but macros entered: 4 kcal per g of protein and carbs, 9 per g of fat.
+  const kcalFromMacros = !macro.kcal.trim() && ((m.p ?? 0) > 0 || (m.c ?? 0) > 0 || (m.f ?? 0) > 0) ? Math.round(4 * (m.p ?? 0) + 4 * (m.c ?? 0) + 9 * (m.f ?? 0)) : null;
+  const newKcal = kcalFromMacros ?? m.kcal ?? 0;
+  const per = picked ?? (creating ? { calories: newKcal, proteinG: m.p ?? 0 } : null);
+  const pickedGeneric = picked ? genericFoodById(picked.id) : undefined;
+
+  const add = async (confirmedEmpty = false) => {
+    if (creating && createValid && !confirmedEmpty && newKcal === 0) {
+      Alert.alert(t('food.simple.noNutritionTitle'), t('food.simple.noNutritionBody'), [
+        { text: t('common.actions.cancel'), style: 'cancel' },
+        { text: t('food.simple.saveAnyway'), onPress: () => add(true) },
+      ]);
+      return;
+    }
+    setBusy(true);
+    try {
+      let food = picked;
+      if (creating) {
+        if (!createValid) return;
+        food = await foodRepository.createFood(db, {
+          name: query.trim(),
+          servingSize: 1,
+          servingUnit: 'serving',
+          calories: newKcal,
+          proteinG: m.p!,
+          carbsG: m.c!,
+          fatG: m.f!,
+        });
+      }
+      if (!food) return;
+      const g = genericFoodById(food.id);
+      if (g) food = await foodRepository.upsertGeneric(db, food.id, food.name, genericAsFood(g, lang));
+      await foodRepository.addEntry(db, { day, meal, foodId: food.id, name: food.name, servings, perServing: food });
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+      router.back();
+    } catch (e) {
+      Alert.alert(t('food.add.couldNotAdd'), errorText(e, t));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const editFood = (f: Food) => router.push({ pathname: '/food/edit', params: { id: f.id } });
+  const summaryOf = (kcal: number, protein: number) => t('food.simple.summary', { kcal: Math.round(kcal), protein: r1(protein) });
+
+  return (
+    <Screen>
+      <ScreenHeader title={t('food.simple.addFood')} />
+
+      <SegmentedControl<Meal>
+        accessibilityLabel={t('food.simple.meal')}
+        value={meal}
+        onChange={setMeal}
+        options={MEALS.map((x) => ({ value: x, label: mealLabel(x) }))}
+      />
+
+      {api.available ? (
+        <Row style={{ marginTop: spacing.md, gap: spacing.sm }}>
+          <Button
+            label={t('food.ai.camera')}
+            variant="secondary"
+            style={{ flex: 1 }}
+            onPress={() => runAi('camera')}
+            loading={aiBusy === 'camera'}
+            disabled={aiBusy !== null}
+          />
+          <Button
+            label={t('food.ai.library')}
+            variant="secondary"
+            style={{ flex: 1 }}
+            onPress={() => runAi('library')}
+            loading={aiBusy === 'library'}
+            disabled={aiBusy !== null}
+          />
+        </Row>
+      ) : null}
+
+      <Button
+        label={quick ? t('food.quick.close') : t('food.quick.open')}
+        variant="ghost"
+        onPress={() => setQuick(quick ? null : { kcal: '', p: '' })}
+        style={{ marginTop: spacing.xs }}
+      />
+      {quick ? (
+        <Card style={{ gap: spacing.md, borderColor: colors.primary }}>
+          <Row>
+            <Field
+              label={t('food.macros.calories')}
+              value={quick.kcal}
+              onChangeText={(kcal) => setQuick({ ...quick, kcal })}
+              keyboardType="number-pad"
+              suffix={t('common.units.kcal')}
+              style={{ flex: 1 }}
+              autoFocus
+            />
+            <Field
+              label={t('food.quick.proteinOptional')}
+              value={quick.p}
+              onChangeText={(p) => setQuick({ ...quick, p })}
+              keyboardType="decimal-pad"
+              suffix={t('common.units.g')}
+              style={{ flex: 1 }}
+              error={quickP === null ? t('food.invalid') : null}
+            />
+          </Row>
+          <Button label={t('food.simple.addToDiary')} onPress={addQuick} loading={busy} disabled={!quickKcal || quickP === null} />
+        </Card>
+      ) : null}
+
+      {ai ? (
+        <Card style={{ marginTop: spacing.md, gap: spacing.md, borderColor: colors.primary }}>
+          <Row style={{ justifyContent: 'space-between' }}>
+            <AppText variant="bodyStrong">{t('food.ai.resultsTitle')}</AppText>
+            <Pressable onPress={() => setAi(null)} accessibilityRole="button" accessibilityLabel={t('common.actions.close')} hitSlop={8}>
+              <Ionicons name="close" size={22} color={colors.textSecondary} />
+            </Pressable>
+          </Row>
+          {ai.length === 0 ? (
+            <AppText color={colors.textSecondary}>{t('food.ai.nothingFound')}</AppText>
+          ) : (
+            ai.map((d) => {
+              const v = scaled(d);
+              return (
+                <View key={d.key} style={{ gap: spacing.sm }}>
+                  <Pressable
+                    onPress={() => updateDraft(d.key, { selected: !d.selected })}
+                    accessibilityRole="checkbox"
+                    accessibilityState={{ checked: d.selected }}
+                    style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}
+                  >
+                    <Ionicons name={d.selected ? 'checkbox' : 'square-outline'} size={24} color={d.selected ? colors.primary : colors.muted} />
+                    <View style={{ flex: 1, gap: 2 }}>
+                      <AppText variant="bodyStrong">{d.name}</AppText>
+                      <AppText variant="caption" color={colors.textSecondary}>
+                        {summaryOf(v.calories, v.proteinG)}
+                      </AppText>
+                    </View>
+                  </Pressable>
+                  {d.selected ? (
+                    <Stepper
+                      label={t('food.simple.grams')}
+                      value={d.amountG}
+                      min={5}
+                      max={3000}
+                      step={10}
+                      format={(x) => `${x} ${t('common.units.g')}`}
+                      onChange={(amountG) => updateDraft(d.key, { amountG })}
+                    />
+                  ) : null}
+                  <Divider />
+                </View>
+              );
+            })
+          )}
+          <AppText variant="caption" color={colors.muted}>
+            {aiLeft !== null ? `${t('food.ai.estimateNote')} ${t('food.ai.left', { count: aiLeft })}` : t('food.ai.estimateNote')}
+          </AppText>
+          {ai.length > 0 ? (
+            <Button
+              label={t('food.ai.addSelected', { count: ai.filter((d) => d.selected).length })}
+              onPress={addAi}
+              loading={busy}
+              disabled={!ai.some((d) => d.selected)}
+            />
+          ) : null}
+        </Card>
+      ) : null}
+
+      <View style={{ marginTop: spacing.md }}>
+        <Field
+          label={t('food.add.search')}
+          placeholder={t('food.simple.searchPlaceholder')}
+          value={query}
+          onChangeText={(v) => {
+            setQuery(v);
+            setCreating(false);
+          }}
+          autoCorrect={false}
+          returnKeyType="search"
+        />
+      </View>
+
+      <Card style={{ marginTop: spacing.md, paddingVertical: spacing.sm }}>
+        {query.trim() && !exact && api.available ? (
+          <Pressable
+            onPress={() => runAi('text')}
+            disabled={aiBusy !== null}
+            accessibilityRole="button"
+            style={({ pressed }) => [styles.row, { backgroundColor: pressed ? colors.elevated : 'transparent' }]}
+          >
+            <Ionicons name="sparkles-outline" size={22} color={colors.primary} />
+            <AppText variant="bodyStrong" color={colors.primary} style={{ flex: 1 }}>
+              {aiBusy === 'text' ? t('food.ai.working') : t('food.ai.estimate', { name: query.trim() })}
+            </AppText>
+          </Pressable>
+        ) : null}
+        {query.trim() && !exact ? (
+          <Pressable
+            onPress={startCreate}
+            accessibilityRole="button"
+            style={({ pressed }) => [styles.row, { backgroundColor: creating ? colors.primaryTint : pressed ? colors.elevated : 'transparent' }]}
+          >
+            <Ionicons name="create-outline" size={22} color={colors.primary} />
+            <AppText variant="bodyStrong" color={colors.primary} style={{ flex: 1 }}>
+              {t('food.simple.createNew', { name: query.trim() })}
+            </AppText>
+          </Pressable>
+        ) : null}
+
+        {!query.trim() && mine.length === 0 ? (
+          <AppText color={colors.textSecondary} style={{ padding: spacing.sm }}>
+            {t('food.simple.emptyFoods')}
+          </AppText>
+        ) : null}
+
+        {mineShown.length > 0 && query.trim() ? (
+          <SectionLabel text={t('food.simple.sectionMine')} />
+        ) : null}
+        {mineShown.map((f) => (
+          <FoodRow key={f.id} title={f.name} subtitle={summaryOf(f.calories, f.proteinG)} favorite={f.isFavorite} selected={picked?.id === f.id} onPress={() => pickFood(f)} onLongPress={() => editFood(f)} />
+        ))}
+
+        {generic.length > 0 ? <SectionLabel text={t('food.simple.sectionDb')} /> : null}
+        {generic.map((g) => (
+          <FoodRow
+            key={g.id}
+            title={g.names[lang]}
+            subtitle={`${summaryOf(g.per100g.kcal, g.per100g.protein)} · 100 ${t('common.units.g')}`}
+            selected={picked?.id === GENERIC_PREFIX + g.id}
+            onPress={() => pickGeneric(g)}
+          />
+        ))}
+
+        {mineShown.length > 0 ? (
+          <AppText variant="caption" color={colors.muted} style={{ padding: spacing.sm }}>
+            {t('food.simple.editHint')}
+          </AppText>
+        ) : null}
+      </Card>
+
+      {creating ? (
+        <Card style={{ marginTop: spacing.md, gap: spacing.md, borderColor: colors.primary }}>
+          <AppText variant="bodyStrong">{t('food.simple.newFoodTitle', { name: query.trim() })}</AppText>
+          <AppText variant="caption" color={colors.textSecondary}>
+            {t('food.simple.optionalHint')}
+          </AppText>
+          {kcalFromMacros !== null ? (
+            <AppText variant="caption" color={colors.primary}>
+              {t('food.simple.kcalFromMacros', { kcal: kcalFromMacros })}
+            </AppText>
+          ) : null}
+          <Row>
+            <Field label={t('food.macros.calories')} value={macro.kcal} onChangeText={(v) => setMacro({ ...macro, kcal: v })} keyboardType="decimal-pad" suffix={t('common.units.kcal')} style={{ flex: 1 }} error={m.kcal === null ? t('food.invalid') : null} />
+            <Field label={t('food.macros.protein')} value={macro.p} onChangeText={(v) => setMacro({ ...macro, p: v })} keyboardType="decimal-pad" suffix={t('common.units.g')} style={{ flex: 1 }} error={m.p === null ? t('food.invalid') : null} />
+          </Row>
+          <Row>
+            <Field label={t('food.macros.carbs')} value={macro.c} onChangeText={(v) => setMacro({ ...macro, c: v })} keyboardType="decimal-pad" suffix={t('common.units.g')} style={{ flex: 1 }} error={m.c === null ? t('food.invalid') : null} />
+            <Field label={t('food.macros.fat')} value={macro.f} onChangeText={(v) => setMacro({ ...macro, f: v })} keyboardType="decimal-pad" suffix={t('common.units.g')} style={{ flex: 1 }} error={m.f === null ? t('food.invalid') : null} />
+          </Row>
+        </Card>
+      ) : null}
+
+      {picked || creating ? (
+        <Card style={{ marginTop: spacing.md, gap: spacing.md }}>
+          {picked && isPer100g(picked) ? (
+            <>
+              {pickedGeneric ? (
+                <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs }}>
+                  {pickedGeneric.portions.map((p) => (
+                    <Chip
+                      key={p.key}
+                      label={t('food.simple.portionChip', { portion: t(`common.portions.${p.key}`), grams: p.grams })}
+                      selected={amount === p.grams}
+                      onPress={() => setAmount(p.grams)}
+                    />
+                  ))}
+                </View>
+              ) : null}
+              <Stepper label={t('food.simple.grams')} value={amount} min={5} max={2000} step={10} format={(v) => `${v} ${t('common.units.g')}`} onChange={setAmount} />
+            </>
+          ) : (
+            <Stepper
+              label={t('food.simple.amount')}
+              value={amount}
+              min={0.5}
+              max={20}
+              step={0.5}
+              format={(v) => t('food.simple.servings', { count: v })}
+              onChange={setAmount}
+            />
+          )}
+          {per ? (
+            <>
+              <Divider />
+              <AppText variant="bodyStrong" style={{ textAlign: 'center' }}>
+                {summaryOf(per.calories * servings, per.proteinG * servings)}
+              </AppText>
+              {pickedGeneric ? (
+                <AppText variant="caption" color={colors.muted} style={{ textAlign: 'center' }}>
+                  {t('food.simple.approx')}
+                </AppText>
+              ) : null}
+            </>
+          ) : null}
+          <Button label={t('food.simple.addToDiary')} onPress={() => add()} loading={busy} disabled={creating ? !createValid : !picked} />
+        </Card>
+      ) : null}
+    </Screen>
+  );
+}
+
+const styles = {
+  row: {
+    flexDirection: 'row' as const,
+    alignItems: 'center' as const,
+    gap: spacing.md,
+    paddingVertical: spacing.md,
+    paddingHorizontal: spacing.sm,
+    borderRadius: radius.md,
+  },
+};
+
+function SectionLabel({ text }: { text: string }) {
+  return (
+    <AppText variant="label" color={colors.textSecondary} style={{ paddingHorizontal: spacing.sm, paddingTop: spacing.sm }}>
+      {text}
+    </AppText>
+  );
+}
+
+function FoodRow({
+  title,
+  subtitle,
+  favorite,
+  selected,
+  onPress,
+  onLongPress,
+}: {
+  title: string;
+  subtitle: string;
+  favorite?: boolean;
+  selected: boolean;
+  onPress: () => void;
+  onLongPress?: () => void;
+}) {
+  const t = useT();
+  return (
+    <Pressable
+      onPress={onPress}
+      onLongPress={onLongPress}
+      accessibilityRole="button"
+      accessibilityState={{ selected }}
+      accessibilityLabel={`${title}. ${subtitle}`}
+      accessibilityHint={onLongPress ? t('food.simple.editHint') : undefined}
+      style={({ pressed }) => [styles.row, { backgroundColor: selected ? colors.primaryTint : pressed ? colors.elevated : 'transparent' }]}
+    >
+      <View style={{ flex: 1, gap: 2 }}>
+        <AppText variant="bodyStrong" color={selected ? colors.primary : colors.text}>
+          {favorite ? '★ ' : ''}
+          {title}
+        </AppText>
+        <AppText variant="caption" color={colors.textSecondary}>
+          {subtitle}
+        </AppText>
+      </View>
+      <Ionicons name={selected ? 'checkmark-circle' : 'add-circle-outline'} size={24} color={selected ? colors.primary : colors.muted} />
+    </Pressable>
+  );
+}

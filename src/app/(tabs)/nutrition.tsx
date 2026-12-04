@@ -1,0 +1,214 @@
+import { router, useFocusEffect } from 'expo-router';
+import { useSQLiteContext } from 'expo-sqlite';
+import { useCallback, useState } from 'react';
+import { Alert, Pressable, View } from 'react-native';
+import { BarChart } from '../../components/charts';
+import { IconButton, ListRow } from '../../components/common';
+import { AppText, Button, Card, ProgressBar, Row, Screen, SectionHeader } from '../../components/ui';
+import { mealLabel } from '../../domain/labels';
+import type { FoodEntry, Meal } from '../../domain/models';
+import { useT } from '../../i18n';
+import { addDays, dayLabel, localDay } from '../../lib/dates';
+import { foodRepository, sumEntries, type DayTotals } from '../../repositories/foodRepository';
+import { WaterCard } from '../../components/WaterCard';
+import { useProfileStore } from '../../state/profileStore';
+import { colors, spacing } from '../../theme';
+
+const MEALS: Meal[] = ['breakfast', 'lunch', 'dinner', 'snacks'];
+const fmt = (n: number) => (Math.round(n * 10) / 10).toString();
+
+export default function Nutrition() {
+  const t = useT();
+  const db = useSQLiteContext();
+  const profile = useProfileStore((s) => s.profile);
+  const [day, setDay] = useState(localDay());
+  const [entries, setEntries] = useState<FoodEntry[]>([]);
+  const [week, setWeek] = useState<DayTotals[]>([]);
+
+  const load = useCallback(async () => {
+    const [e, w] = await Promise.all([foodRepository.entriesForDay(db, day), foodRepository.dailyTotals(db, addDays(day, -6), day)]);
+    setEntries(e);
+    setWeek(w);
+  }, [db, day]);
+
+  useFocusEffect(
+    useCallback(() => {
+      load();
+    }, [load]),
+  );
+
+  if (!profile) return null;
+  const totals = sumEntries(entries);
+  const today = localDay();
+
+  const editEntry = (e: FoodEntry) =>
+    Alert.alert(e.name, t('nutrition.entrySummary', { servings: fmt(e.servings), kcal: Math.round(e.calories), protein: fmt(e.proteinG) }), [
+      { text: t('nutrition.half'), onPress: () => foodRepository.updateEntryServings(db, e.id, e.servings / 2).then(load) },
+      { text: t('nutrition.double'), onPress: () => foodRepository.updateEntryServings(db, e.id, e.servings * 2).then(load) },
+      { text: t('common.actions.delete'), style: 'destructive', onPress: () => foodRepository.deleteEntry(db, e.id).then(load) },
+      { text: t('common.actions.cancel'), style: 'cancel' },
+    ]);
+
+  const copyPrevious = async () => {
+    const n = await foodRepository.copyDay(db, addDays(day, -1), day).catch(() => 0);
+    if (n === 0) Alert.alert(t('nutrition.nothingToCopy'));
+    load();
+  };
+
+  const macros: { key: string; name: string; value: number; target: number | null; unit: string }[] = [
+    { key: 'carbs', name: t('food.macros.carbs'), value: totals.carbsG, target: profile.carbsTargetG, unit: t('common.units.g') },
+    { key: 'fat', name: t('food.macros.fat'), value: totals.fatG, target: profile.fatTargetG, unit: t('common.units.g') },
+  ];
+
+  const weekBars = Array.from({ length: 7 }, (_, i) => {
+    const d = addDays(day, i - 6);
+    const dt = week.find((w) => w.day === d);
+    return { label: d.slice(8), value: Math.round(dt?.proteinG ?? 0), target: profile.proteinTargetG };
+  });
+  const daysHit = profile.proteinTargetG ? week.filter((w) => w.proteinG >= profile.proteinTargetG!).length : 0;
+
+  return (
+    <Screen>
+      <Row style={{ justifyContent: 'space-between', marginTop: spacing.sm }}>
+        <AppText variant="title" accessibilityRole="header">
+          {t('nutrition.title')}
+        </AppText>
+      </Row>
+      <Row style={{ justifyContent: 'space-between', marginTop: spacing.sm }}>
+        <IconButton icon="chevron-back" label={t('nutrition.previousDay')} onPress={() => setDay(addDays(day, -1))} />
+        <Pressable onPress={() => setDay(today)} accessibilityRole="button" accessibilityLabel={t('nutrition.dayA11y', { day: dayLabel(day) })}>
+          <AppText variant="bodyStrong">{dayLabel(day)}</AppText>
+        </Pressable>
+        <IconButton icon="chevron-forward" label={t('nutrition.nextDay')} onPress={() => setDay(addDays(day, 1))} disabled={day >= today} />
+      </Row>
+
+      <SectionHeader title={t('nutrition.dailyGoal')} />
+      <Card style={{ gap: spacing.md }}>
+        {profile.calorieTarget ? (
+          <View style={{ gap: spacing.sm }}>
+            <Row style={{ alignItems: 'baseline', gap: spacing.xs, flexWrap: 'wrap' }}>
+              <AppText variant="metric" color={totals.calories > profile.calorieTarget ? colors.warning : colors.primary}>
+                {Math.abs(Math.round(profile.calorieTarget - totals.calories))} {t('common.units.kcal')}
+              </AppText>
+              <AppText color={colors.textSecondary}>
+                {totals.calories > profile.calorieTarget
+                  ? t('nutrition.kcalOver', { eaten: Math.round(totals.calories), target: profile.calorieTarget })
+                  : t('nutrition.kcalLeft', { eaten: Math.round(totals.calories), target: profile.calorieTarget })}
+              </AppText>
+            </Row>
+            <ProgressBar value={totals.calories} max={profile.calorieTarget} label={t('nutrition.macroProgress', { label: t('food.macros.calories') })} />
+          </View>
+        ) : null}
+        {profile.proteinTargetG ? (
+          <View style={{ gap: spacing.xs }}>
+            <Row style={{ justifyContent: 'space-between' }}>
+              <AppText variant="label" color={colors.textSecondary}>
+                {t('food.macros.protein')}
+              </AppText>
+              <AppText variant="bodyStrong">
+                {Math.round(totals.proteinG)} / {profile.proteinTargetG} {t('common.units.g')}
+              </AppText>
+            </Row>
+            <ProgressBar value={totals.proteinG} max={profile.proteinTargetG} color={colors.secondary} label={t('nutrition.proteinProgress')} />
+          </View>
+        ) : null}
+        {!profile.calorieTarget && !profile.proteinTargetG ? (
+          <AppText color={colors.textSecondary}>{t('nutrition.noProteinTarget')}</AppText>
+        ) : null}
+      </Card>
+
+      <Button
+        label={t('food.simple.addFood')}
+        onPress={() => router.push({ pathname: '/food/add', params: { day } })}
+        style={{ marginTop: spacing.lg }}
+      />
+      <Row style={{ gap: spacing.sm, marginTop: spacing.sm, alignItems: 'stretch' }}>
+        {entries.length === 0 ? (
+          <Button label={t('nutrition.copyPrevious')} variant="secondary" style={{ flex: 1 }} onPress={copyPrevious} />
+        ) : null}
+        <Button label={t('nutrition.myFoods')} variant="secondary" style={{ flex: 1 }} onPress={() => router.push('/food/foods')} />
+      </Row>
+
+      <SectionHeader title={t('nutrition.diary')} />
+      <Card>
+        {entries.length === 0 ? (
+          <AppText color={colors.textSecondary}>{t('food.simple.emptyDay')}</AppText>
+        ) : (
+          MEALS.filter((meal) => entries.some((e) => e.meal === meal)).map((meal, mi) => {
+            const items = entries.filter((e) => e.meal === meal);
+            const mt = sumEntries(items);
+            return (
+              <View key={meal} style={{ marginTop: mi > 0 ? spacing.md : 0 }}>
+                <Row style={{ justifyContent: 'space-between' }}>
+                  <AppText variant="label" color={colors.primary}>
+                    {mealLabel(meal)}
+                  </AppText>
+                  <AppText variant="caption" color={colors.textSecondary}>
+                    {t('nutrition.mealSummary', { kcal: Math.round(mt.calories), protein: fmt(mt.proteinG) })}
+                  </AppText>
+                </Row>
+                {items.map((e) => (
+                  <ListRow
+                    key={e.id}
+                    title={e.name}
+                    subtitle={
+                      e.calories === 0 && e.proteinG === 0 && e.carbsG === 0 && e.fatG === 0
+                        ? t('food.simple.noNutrition')
+                        : t('nutrition.entrySubtitle', {
+                            servings: fmt(e.servings),
+                            kcal: Math.round(e.calories),
+                            p: fmt(e.proteinG),
+                            c: fmt(e.carbsG),
+                            f: fmt(e.fatG),
+                          })
+                    }
+                    onPress={() => editEntry(e)}
+                    right={<View />}
+                  />
+                ))}
+              </View>
+            );
+          })
+        )}
+      </Card>
+
+      <SectionHeader title={t('nutrition.totals')} subtitle={t('nutrition.totalsSubtitle')} />
+      <Card style={{ gap: spacing.lg }}>
+        {macros.map((m) => (
+          <View key={m.key} style={{ gap: spacing.sm }}>
+            <Row style={{ justifyContent: 'space-between' }}>
+              <AppText variant="label" color={colors.textSecondary}>
+                {m.name}
+              </AppText>
+              <AppText variant="bodyStrong">
+                {Math.round(m.value)}
+                {m.target ? ` / ${m.target}` : ''} {m.unit}
+              </AppText>
+            </Row>
+            {m.target ? <ProgressBar value={m.value} max={m.target} color={colors.secondary} label={t('nutrition.macroProgress', { label: m.name })} /> : null}
+          </View>
+        ))}
+      </Card>
+
+      <View style={{ marginTop: spacing.md }}>
+        <WaterCard key={day} units={profile.unitSystem} day={day} />
+      </View>
+
+      <SectionHeader
+        title={t('nutrition.proteinWeek')}
+        subtitle={profile.proteinTargetG ? t('nutrition.targetReached', { count: daysHit }) : undefined}
+      />
+      <Card>
+        <BarChart
+          bars={weekBars.map((b) => ({
+            label: b.label,
+            value: b.value,
+            color: b.target && b.value >= b.target ? colors.primary : colors.secondary,
+          }))}
+          accessibilityLabel={t('nutrition.proteinChart')}
+        />
+      </Card>
+
+    </Screen>
+  );
+}

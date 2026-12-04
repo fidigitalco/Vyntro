@@ -1,0 +1,8 @@
+{
+  "name": "vyntro-icloud",
+  "version": "1.0.0",
+  "description": "Writes Vyntro backups to the app's iCloud Drive folder",
+  "main": "index.ts",
+  "license": "UNLICENSED",
+  "private": true
+}

@@ -1,0 +1,601 @@
+import { Ionicons } from '@expo/vector-icons';
+import { router, useLocalSearchParams } from 'expo-router';
+import { useSQLiteContext } from 'expo-sqlite';
+import { useMemo, useState } from 'react';
+import { Alert, KeyboardAvoidingView, Platform, Pressable, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import {
+  AppText,
+  Button,
+  Card,
+  Chip,
+  Field,
+  OptionCard,
+  ProgressBar,
+  Screen,
+  SegmentedControl,
+} from '../components/ui';
+import {
+  equipmentDescription,
+  equipmentLabel,
+  EXPERIENCES,
+  experienceDescription,
+  experienceLabel,
+  GOALS,
+  goalDescription,
+  goalLabel,
+  muscleLabel,
+  PROFILE_EQUIPMENT,
+} from '../domain/labels';
+import { FOCUS_AREAS, type Equipment, type Experience, type FocusArea, type Goal, type Sex, type UnitSystem } from '../domain/models';
+import { ageFromBirthYear, estimateTargets } from '../domain/nutritionTargets';
+import {
+  cmToIn,
+  fromDisplayWeight,
+  inToCm,
+  parseDecimal,
+  round,
+  toDisplayWeight,
+  weightUnit,
+} from '../domain/units';
+import { MAX_BODY_WEIGHT_KG, MIN_BODY_WEIGHT_KG } from '../repositories/bodyWeightRepository';
+import { MAX_NAME_LENGTH } from '../repositories/profileRepository';
+import { useProfileStore } from '../state/profileStore';
+import { colors, spacing } from '../theme';
+import { nowIso } from '../lib/dates';
+import { errorText, useT } from '../i18n';
+
+type Step = 'welcome' | 'goal' | 'experience' | 'setup' | 'body' | 'focus' | 'targets';
+
+const numText = (n: number | null | undefined) => (n === null || n === undefined ? '' : String(n));
+
+export default function Onboarding() {
+  const db = useSQLiteContext();
+  const t = useT();
+  const { edit, step: startStep } = useLocalSearchParams<{ edit?: string; step?: Step }>();
+  const isEdit = edit === '1';
+  const { profile, latestWeight, save } = useProfileStore();
+  // New users: 5 short steps (goal → body → experience → days & equipment → targets).
+  // Focus muscles are optional and set later from Profile (edit mode).
+  const steps: Step[] = isEdit ? ['goal', 'body', 'experience', 'setup', 'focus', 'targets'] : ['goal', 'body', 'experience', 'setup', 'targets'];
+
+  // Profile can open a specific section ("My body", "Nutrition targets").
+  const [stepIndex, setStepIndex] = useState(() => (isEdit && startStep && steps.includes(startStep) ? steps.indexOf(startStep) : 0));
+  const step = steps[stepIndex];
+  const [saving, setSaving] = useState(false);
+
+  // ----- form state (prefilled from the existing profile in edit mode) -----
+  const p = isEdit ? profile : null;
+  const [goal, setGoal] = useState<Goal | null>(p?.goal ?? null);
+  const [experience, setExperience] = useState<Experience | null>(p?.experience ?? null);
+  const [days, setDays] = useState<number>(p?.daysPerWeek ?? 3);
+  const [equipment, setEquipment] = useState<Equipment | null>(p?.equipment ?? null);
+  const [units, setUnits] = useState<UnitSystem>(p?.unitSystem ?? 'metric');
+  const [nameText, setNameText] = useState(p?.name ?? '');
+  const [ageText, setAgeText] = useState(numText(ageFromBirthYear(p?.birthYear ?? null)));
+  const [heightCmText, setHeightCmText] = useState(p?.heightCm ? String(round(p.heightCm, 0)) : '');
+  const [heightFtText, setHeightFtText] = useState(p?.heightCm ? String(Math.floor(cmToIn(p.heightCm) / 12)) : '');
+  const [heightInText, setHeightInText] = useState(p?.heightCm ? String(Math.round(cmToIn(p.heightCm) % 12)) : '');
+  const initialWeight = isEdit && latestWeight ? String(toDisplayWeight(latestWeight.weightKg, units)) : '';
+  const [weightText, setWeightText] = useState(initialWeight);
+  const [targetWeightText, setTargetWeightText] = useState(
+    p?.targetWeightKg ? String(toDisplayWeight(p.targetWeightKg, units)) : '',
+  );
+  const [sex, setSex] = useState<Sex | 'skip'>(p ? (p.sex ?? 'skip') : 'skip');
+  const [focus, setFocus] = useState<FocusArea[]>(p?.focusAreas ?? []);
+  // Explicit choice required: 'all' (no priority) or 'custom' (≥1 group). Empty list is stored for 'all'.
+  const [focusMode, setFocusMode] = useState<'unset' | 'all' | 'custom'>(
+    p ? (p.focusAreas.length ? 'custom' : 'all') : 'unset',
+  );
+  const toggleFocus = (a: FocusArea) => {
+    const nextFocus = focus.includes(a) ? focus.filter((x) => x !== a) : [...focus, a];
+    setFocus(nextFocus);
+    setFocusMode(nextFocus.length ? 'custom' : 'unset');
+  };
+  const chooseAllFocus = () => {
+    setFocus([]);
+    setFocusMode('all');
+  };
+  const [calText, setCalText] = useState(numText(p?.calorieTarget));
+  const [proteinText, setProteinText] = useState(numText(p?.proteinTargetG));
+  const [carbsText, setCarbsText] = useState(numText(p?.carbsTargetG));
+  const [fatText, setFatText] = useState(numText(p?.fatTargetG));
+  const [targetsTouched, setTargetsTouched] = useState(isEdit);
+
+  // ----- parsing + validation for the body step -----
+  const body = useMemo(() => {
+    const errors: Record<string, string> = {};
+    const age = ageText ? parseDecimal(ageText, { min: 13, max: 100 }) : null;
+    if (ageText && (age === null || !Number.isInteger(age))) errors.age = t('onboarding.body.errorAge');
+
+    let heightCm: number | null = null;
+    if (units === 'metric') {
+      if (heightCmText) {
+        heightCm = parseDecimal(heightCmText, { min: 100, max: 250 });
+        if (heightCm === null) errors.height = t('onboarding.body.errorHeightCm');
+      }
+    } else if (heightFtText || heightInText) {
+      const ft = parseDecimal(heightFtText || '0', { min: 3, max: 8 });
+      const inch = parseDecimal(heightInText || '0', { min: 0, max: 11.9 });
+      if (ft === null || inch === null) errors.height = t('onboarding.body.errorHeightFtIn');
+      else heightCm = inToCm(ft * 12 + inch);
+    }
+
+    const wMin = toDisplayWeight(MIN_BODY_WEIGHT_KG, units);
+    const wMax = toDisplayWeight(MAX_BODY_WEIGHT_KG, units);
+    let weightKg: number | null = null;
+    if (weightText) {
+      const w = parseDecimal(weightText, { min: wMin, max: wMax });
+      if (w === null) errors.weight = t('onboarding.body.errorWeight', { min: wMin, max: wMax, unit: weightUnit(units) });
+      else weightKg = fromDisplayWeight(w, units);
+    }
+    let targetWeightKg: number | null = null;
+    if (targetWeightText) {
+      const w = parseDecimal(targetWeightText, { min: wMin, max: wMax });
+      if (w === null) errors.targetWeight = t('onboarding.body.errorWeight', { min: wMin, max: wMax, unit: weightUnit(units) });
+      else targetWeightKg = fromDisplayWeight(w, units);
+    }
+    return { errors, age: age !== null ? Math.round(age) : null, heightCm, weightKg, targetWeightKg };
+  }, [ageText, heightCmText, heightFtText, heightInText, weightText, targetWeightText, units, t]);
+
+  const estimate = useMemo(
+    () =>
+      estimateTargets({
+        goal: goal ?? 'maintain',
+        daysPerWeek: days,
+        weightKg: body.weightKg,
+        heightCm: body.heightCm,
+        age: body.age,
+        sex: sex === 'skip' ? null : sex,
+      }),
+    [goal, days, body.weightKg, body.heightCm, body.age, sex],
+  );
+
+  const applyEstimate = () => {
+    setCalText(numText(estimate.calories));
+    setProteinText(numText(estimate.proteinG));
+    setCarbsText(numText(estimate.carbsG));
+    setFatText(numText(estimate.fatG));
+  };
+
+  const targets = useMemo(() => {
+    const errors: Record<string, string> = {};
+    const parse = (text: string, key: string, max: number) => {
+      if (!text) return null;
+      const v = parseDecimal(text, { min: 0, max });
+      if (v === null) errors[key] = t('onboarding.targets.errorNumber', { max });
+      return v === null ? null : Math.round(v);
+    };
+    return {
+      calories: parse(calText, 'calories', 10000),
+      protein: parse(proteinText, 'protein', 500),
+      carbs: parse(carbsText, 'carbs', 1500),
+      fat: parse(fatText, 'fat', 500),
+      errors,
+    };
+  }, [calText, proteinText, carbsText, fatText, t]);
+
+  const canContinue = (() => {
+    switch (step) {
+      case 'goal':
+        return goal !== null;
+      case 'experience':
+        return experience !== null;
+      case 'setup':
+        return equipment !== null;
+      case 'body':
+        return Object.keys(body.errors).length === 0;
+      case 'focus':
+        return focusMode !== 'unset';
+      case 'targets':
+        return Object.keys(targets.errors).length === 0;
+      default:
+        return true;
+    }
+  })();
+
+  const switchUnits = (next: UnitSystem) => {
+    if (next === units) return;
+    // Convert anything already typed so the user doesn't have to re-enter it.
+    const convertW = (text: string) => {
+      const v = parseDecimal(text);
+      return v === null ? text : String(toDisplayWeight(fromDisplayWeight(v, units), next));
+    };
+    setWeightText(convertW(weightText));
+    setTargetWeightText(convertW(targetWeightText));
+    if (body.heightCm) {
+      const totalIn = cmToIn(body.heightCm);
+      setHeightCmText(String(Math.round(body.heightCm)));
+      setHeightFtText(String(Math.floor(totalIn / 12)));
+      setHeightInText(String(Math.round(totalIn % 12)));
+    }
+    setUnits(next);
+  };
+
+  const next = async () => {
+    // Fill in calculated targets on the way to the targets step (until the user edits them).
+    if (steps[stepIndex + 1] === 'targets' && !targetsTouched) applyEstimate();
+    if (stepIndex < steps.length - 1) {
+      setStepIndex(stepIndex + 1);
+      return;
+    }
+    // Final step → persist.
+    if (!goal || !experience || !equipment) return;
+    setSaving(true);
+    try {
+      const weightChanged = !isEdit || weightText !== initialWeight;
+      await save(
+        db,
+        {
+          name: nameText.trim() || null,
+          goal,
+          experience,
+          daysPerWeek: days,
+          equipment,
+          unitSystem: units,
+          birthYear: body.age ? new Date().getFullYear() - body.age : null,
+          heightCm: body.heightCm ? round(body.heightCm, 1) : null,
+          sex: sex === 'skip' ? null : sex,
+          targetWeightKg: body.targetWeightKg ? round(body.targetWeightKg, 2) : null,
+          focusAreas: focus,
+          calorieTarget: targets.calories,
+          proteinTargetG: targets.protein,
+          carbsTargetG: targets.carbs,
+          fatTargetG: targets.fat,
+          progressionEnabled: profile?.progressionEnabled ?? true,
+          onboardingCompletedAt: profile?.onboardingCompletedAt ?? nowIso(),
+        },
+        weightChanged && body.weightKg ? round(body.weightKg, 2) : null,
+      );
+      if (isEdit) router.back();
+      else router.replace('/today');
+    } catch (e) {
+      Alert.alert(t('common.status.couldNotSave'), errorText(e, t));
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const back = () => {
+    if (stepIndex > 0) setStepIndex(stepIndex - 1);
+    else if (isEdit) router.back();
+  };
+
+  const showBack = stepIndex > 0 || isEdit;
+
+  return (
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.bg }} edges={['top', 'bottom']}>
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
+        {step !== 'welcome' ? (
+          <View style={{ paddingHorizontal: spacing.lg, paddingTop: spacing.sm, gap: spacing.md }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', minHeight: 44 }}>
+              {showBack ? (
+                <Pressable
+                  onPress={back}
+                  accessibilityRole="button"
+                  accessibilityLabel={stepIndex === 0 ? t('common.actions.close') : t('common.actions.back')}
+                  hitSlop={12}
+                  style={{ width: 44, height: 44, justifyContent: 'center' }}
+                >
+                  <Ionicons name={stepIndex === 0 ? 'close' : 'chevron-back'} size={26} color={colors.text} />
+                </Pressable>
+              ) : null}
+              <AppText variant="label" color={colors.textSecondary} style={{ marginLeft: 'auto' }}>
+                {t(isEdit ? 'onboarding.stepOfEdit' : 'onboarding.stepOf', { current: stepIndex + 1, total: steps.length })}
+              </AppText>
+            </View>
+            <ProgressBar value={stepIndex + 1} max={steps.length} label={t('onboarding.progressLabel')} />
+          </View>
+        ) : null}
+
+        <Screen edges={[]} keyboardAware={false} contentStyle={{ paddingTop: spacing.xl, gap: spacing.md, flexGrow: 1 }}>
+
+          {step === 'goal' && (
+            <>
+              <StepTitle title={t('onboarding.goal.title')} subtitle={t('onboarding.goal.subtitle')} />
+              {GOALS.map((g) => (
+                <OptionCard key={g} title={goalLabel(g)} description={goalDescription(g)} selected={goal === g} onPress={() => setGoal(g)} />
+              ))}
+            </>
+          )}
+
+          {step === 'experience' && (
+            <>
+              <StepTitle title={t('onboarding.experience.title')} subtitle={t('onboarding.experience.subtitle')} />
+              {EXPERIENCES.map((x) => (
+                <OptionCard
+                  key={x}
+                  title={experienceLabel(x)}
+                  description={experienceDescription(x)}
+                  selected={experience === x}
+                  onPress={() => setExperience(x)}
+                />
+              ))}
+            </>
+          )}
+
+          {step === 'setup' && (
+            <>
+              <StepTitle title={t('onboarding.setup.title')} />
+              <AppText variant="label" color={colors.textSecondary}>
+                {t('onboarding.setup.daysPerWeek')}
+              </AppText>
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }} accessibilityRole="radiogroup">
+                {[1, 2, 3, 4, 5, 6, 7].map((d) => (
+                  <Chip key={d} label={`${d}`} selected={days === d} onPress={() => setDays(d)} />
+                ))}
+              </View>
+              {days >= 6 ? (
+                <AppText variant="caption" color={colors.warning}>
+                  {t('onboarding.setup.highFrequencyWarning')}
+                </AppText>
+              ) : null}
+              <AppText variant="label" color={colors.textSecondary} style={{ marginTop: spacing.md }}>
+                {t('onboarding.setup.equipment')}
+              </AppText>
+              {PROFILE_EQUIPMENT.map((q) => (
+                <OptionCard
+                  key={q}
+                  title={equipmentLabel(q)}
+                  description={equipmentDescription(q)}
+                  selected={equipment === q}
+                  onPress={() => setEquipment(q)}
+                />
+              ))}
+            </>
+          )}
+
+          {step === 'body' && (
+            <>
+              <StepTitle
+                title={t('onboarding.body.title')}
+                subtitle={t('onboarding.body.subtitle')}
+              />
+              <Field
+                label={t('onboarding.body.name')}
+                value={nameText}
+                onChangeText={setNameText}
+                placeholder={t('onboarding.body.namePlaceholder')}
+                autoCapitalize="words"
+                autoComplete="given-name"
+                textContentType="givenName"
+                maxLength={MAX_NAME_LENGTH}
+              />
+              {/* Units sit right above the fields they change, so switching visibly updates them. */}
+              <View style={{ gap: spacing.xs }}>
+                <AppText variant="label" color={colors.textSecondary}>
+                  {t('onboarding.setup.units')}
+                </AppText>
+                <SegmentedControl
+                  accessibilityLabel={t('onboarding.setup.units')}
+                  value={units}
+                  onChange={switchUnits}
+                  options={[
+                    { value: 'metric', label: t('common.unitSystem.metric') },
+                    { value: 'imperial', label: t('common.unitSystem.imperial') },
+                  ]}
+                />
+                <AppText variant="caption" color={colors.muted}>
+                  {t('onboarding.body.unitsHint')}
+                </AppText>
+              </View>
+              <Field
+                label={t('onboarding.body.age')}
+                value={ageText}
+                onChangeText={setAgeText}
+                keyboardType="number-pad"
+                suffix={t('common.units.years')}
+                error={body.errors.age}
+                hint={t('onboarding.body.whyCalories')}
+              />
+              {units === 'metric' ? (
+                <Field
+                  label={t('onboarding.body.height')}
+                  value={heightCmText}
+                  onChangeText={setHeightCmText}
+                  keyboardType="decimal-pad"
+                  suffix={t('common.units.cm')}
+                  error={body.errors.height}
+                  hint={t('onboarding.body.whyCalories')}
+                />
+              ) : (
+                <View style={{ gap: spacing.xs }}>
+                  <View style={{ flexDirection: 'row', gap: spacing.md }}>
+                    <Field
+                      label={t('onboarding.body.height')}
+                      value={heightFtText}
+                      onChangeText={setHeightFtText}
+                      keyboardType="number-pad"
+                      suffix={t('common.units.ft')}
+                      style={{ flex: 1 }}
+                    />
+                    <Field
+                      label=" "
+                      accessibilityLabel={t('onboarding.body.heightInches')}
+                      value={heightInText}
+                      onChangeText={setHeightInText}
+                      keyboardType="decimal-pad"
+                      suffix={t('common.units.in')}
+                      style={{ flex: 1 }}
+                    />
+                  </View>
+                  {body.errors.height ? (
+                    <AppText variant="caption" color={colors.error}>
+                      {body.errors.height}
+                    </AppText>
+                  ) : null}
+                </View>
+              )}
+              <Field
+                label={t('onboarding.body.currentWeight')}
+                value={weightText}
+                onChangeText={setWeightText}
+                keyboardType="decimal-pad"
+                suffix={weightUnit(units)}
+                error={body.errors.weight}
+                hint={isEdit ? t('onboarding.body.weightHint') : t('onboarding.body.whyWeight')}
+              />
+              <Field
+                label={t('onboarding.body.targetWeight')}
+                value={targetWeightText}
+                onChangeText={setTargetWeightText}
+                keyboardType="decimal-pad"
+                suffix={weightUnit(units)}
+                error={body.errors.targetWeight}
+                hint={t('onboarding.body.whyTarget')}
+              />
+              <AppText variant="label" color={colors.textSecondary} style={{ marginTop: spacing.sm }}>
+                {t('onboarding.body.sexLabel')}
+              </AppText>
+              <SegmentedControl
+                accessibilityLabel={t('onboarding.body.sexA11y')}
+                value={sex}
+                onChange={setSex}
+                options={[
+                  { value: 'female', label: t('common.sex.female') },
+                  { value: 'male', label: t('common.sex.male') },
+                  { value: 'skip', label: t('common.sex.skip') },
+                ]}
+              />
+              <AppText variant="caption" color={colors.muted}>
+                {t('onboarding.body.sexNote')}
+              </AppText>
+            </>
+          )}
+
+          {step === 'focus' && (
+            <>
+              <StepTitle
+                title={t('onboarding.focus.title')}
+                subtitle={t('onboarding.focus.subtitle')}
+              />
+              <OptionCard
+                title={t('common.allMuscleGroups')}
+                description={t('onboarding.focus.allDescription')}
+                selected={focusMode === 'all'}
+                onPress={chooseAllFocus}
+              />
+              <AppText variant="label" color={colors.textSecondary} style={{ marginTop: spacing.md }}>
+                {t('onboarding.focus.orChoose')}
+              </AppText>
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+                {FOCUS_AREAS.map((a) => (
+                  <Chip key={a} label={muscleLabel(a)} selected={focus.includes(a)} onPress={() => toggleFocus(a)} />
+                ))}
+              </View>
+              {focusMode === 'custom' ? (
+                <AppText variant="caption" color={colors.textSecondary} style={{ marginTop: spacing.sm }}>
+                  {t('onboarding.focus.prioritising', { count: focus.length })}
+                </AppText>
+              ) : focusMode === 'unset' ? (
+                <AppText variant="caption" color={colors.muted} style={{ marginTop: spacing.sm }}>
+                  {t('onboarding.focus.makeChoice')}
+                </AppText>
+              ) : null}
+            </>
+          )}
+
+          {step === 'targets' && (
+            <>
+              <StepTitle title={t('onboarding.targets.title')} subtitle={t('onboarding.targets.subtitle')} />
+              {estimate.calories === null ? (
+                <Card>
+                  <AppText variant="caption" color={colors.textSecondary}>
+                    {estimate.proteinG
+                      ? t('onboarding.targets.needAgeHeight')
+                      : t('onboarding.targets.needAll')}
+                  </AppText>
+                </Card>
+              ) : estimate.usedSexNeutralFormula ? (
+                <AppText variant="caption" color={colors.muted}>
+                  {t('onboarding.targets.sexNeutral')}
+                </AppText>
+              ) : null}
+              <Field label={t('onboarding.targets.protein')} value={proteinText} onChangeText={(v) => { setTargetsTouched(true); setProteinText(v); }} keyboardType="number-pad" suffix={t('common.units.g')} error={targets.errors.protein} />
+              <Field label={t('onboarding.targets.calories')} value={calText} onChangeText={(v) => { setTargetsTouched(true); setCalText(v); }} keyboardType="number-pad" suffix={t('common.units.kcal')} error={targets.errors.calories} hint={t('onboarding.targets.caloriesHint')} />
+              <View style={{ flexDirection: 'row', gap: spacing.md }}>
+                <Field label={t('onboarding.targets.carbs')} value={carbsText} onChangeText={(v) => { setTargetsTouched(true); setCarbsText(v); }} keyboardType="number-pad" suffix={t('common.units.g')} error={targets.errors.carbs} style={{ flex: 1 }} />
+                <Field label={t('onboarding.targets.fat')} value={fatText} onChangeText={(v) => { setTargetsTouched(true); setFatText(v); }} keyboardType="number-pad" suffix={t('common.units.g')} error={targets.errors.fat} style={{ flex: 1 }} />
+              </View>
+              {isEdit &&
+              estimate.proteinG !== null &&
+              (targets.protein !== estimate.proteinG || (estimate.calories !== null && targets.calories !== estimate.calories)) ? (
+                <AppText variant="caption" color={colors.warning}>
+                  {t('onboarding.targets.differ', {
+                    protein: estimate.proteinG,
+                    calories:
+                      estimate.calories !== null ? t('onboarding.targets.differCalories', { calories: estimate.calories }) : '',
+                  })}
+                </AppText>
+              ) : null}
+              {estimate.proteinG !== null && body.weightKg ? (
+                <Card style={{ gap: spacing.xs }}>
+                  <AppText variant="label">{t('onboarding.targets.howCalculated')}</AppText>
+                  <AppText variant="caption" color={colors.textSecondary}>
+                    {t('onboarding.targets.proteinCalc', {
+                      perKg: estimate.breakdown.proteinPerKg,
+                      weight: round(body.weightKg, 1),
+                      protein: estimate.proteinG,
+                    })}
+                  </AppText>
+                  {estimate.calories !== null && estimate.breakdown.bmr !== null ? (
+                    <>
+                      <AppText variant="caption" color={colors.textSecondary}>
+                        {t('onboarding.targets.caloriesCalc', {
+                          bmr: estimate.breakdown.bmr,
+                          activity: estimate.breakdown.activityFactor ?? '',
+                          days,
+                          goal:
+                            estimate.breakdown.goalFactor === 1
+                              ? '±0%'
+                              : `${estimate.breakdown.goalFactor! > 1 ? '+' : '−'}${Math.round(Math.abs(estimate.breakdown.goalFactor! - 1) * 100)}%`,
+                          calories: estimate.calories,
+                        })}
+                      </AppText>
+                      <AppText variant="caption" color={colors.textSecondary}>
+                        {t('onboarding.targets.fatCarbs', { fat: estimate.fatG ?? '', carbs: estimate.carbsG ?? '' })}
+                      </AppText>
+                    </>
+                  ) : null}
+                  <Button label={t('onboarding.targets.useEstimate')} variant="ghost" onPress={applyEstimate} />
+                </Card>
+              ) : null}
+              <AppText variant="caption" color={colors.muted}>
+                {t('common.disclaimer')}
+              </AppText>
+            </>
+          )}
+        </Screen>
+
+        <View style={{ paddingHorizontal: spacing.lg, paddingBottom: spacing.md, paddingTop: spacing.sm }}>
+          <Button
+            label={
+              step === 'welcome'
+                ? t('onboarding.getStarted')
+                : stepIndex === steps.length - 1
+                  ? isEdit
+                    ? t('common.actions.saveChanges')
+                    : t('common.actions.finish')
+                  : t('common.actions.continue')
+            }
+            onPress={next}
+            disabled={!canContinue}
+            loading={saving}
+          />
+        </View>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
+  );
+}
+
+function StepTitle({ title, subtitle }: { title: string; subtitle?: string }) {
+  return (
+    <View style={{ gap: spacing.xs, marginBottom: spacing.sm }}>
+      <AppText variant="title" accessibilityRole="header">
+        {title}
+      </AppText>
+      {subtitle ? <AppText color={colors.textSecondary}>{subtitle}</AppText> : null}
+    </View>
+  );
+}
+

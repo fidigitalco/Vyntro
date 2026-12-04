@@ -1,0 +1,7 @@
+{
+  "CFBundleDisplayName": "Vyntro",
+  "NSCameraUsageDescription": "Vyntro kameradan yalnız proqres şəkli çəkəndə istifadə edir. Şəkillər bu cihazda qalır.",
+  "NSPhotoLibraryUsageDescription": "Vyntro foto qalereyanı yalnız proqres şəkli seçəndə açır. Şəkillər bu cihazda qalır.",
+  "NSHealthShareUsageDescription": "Vyntro çəki tendensiyanız aktual qalsın deyə bədən çəkinizi Apple Health-dən oxuyur. Yalnız siz bunu aktiv etsəniz.",
+  "NSHealthUpdateUsageDescription": "Vyntro tamamladığınız güc məşqlərini və qeyd etdiyiniz bədən çəkisini Apple Health-ə yazır. Yalnız siz bunu aktiv etsəniz."
+}

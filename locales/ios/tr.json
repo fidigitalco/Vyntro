@@ -1,0 +1,7 @@
+{
+  "CFBundleDisplayName": "Vyntro",
+  "NSCameraUsageDescription": "Vyntro kamerayı yalnızca ilerleme fotoğrafı çektiğinizde kullanır. Fotoğraflar bu cihazda kalır.",
+  "NSPhotoLibraryUsageDescription": "Vyntro fotoğraf arşivinizi yalnızca ilerleme fotoğrafı seçtiğinizde açar. Fotoğraflar bu cihazda kalır.",
+  "NSHealthShareUsageDescription": "Vyntro, kilo trendiniz güncel kalsın diye vücut ağırlığınızı Apple Sağlık’tan okur. Yalnızca siz açarsanız.",
+  "NSHealthUpdateUsageDescription": "Vyntro tamamladığınız kuvvet antrenmanlarını ve kaydettiğiniz vücut ağırlığını Apple Sağlık’a kaydeder. Yalnızca siz açarsanız."
+}
