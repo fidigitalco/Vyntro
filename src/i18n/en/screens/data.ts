@@ -5,7 +5,7 @@ export const data = {
     'Your data lives only on this device. Export a backup regularly and keep it somewhere safe (Files, iCloud Drive, Google Drive, email).',
   backup: {
     section: 'Backup',
-    export: 'Export backup (.json)',
+    export: 'Export backup',
     restore: 'Restore from backup',
     note: 'Backups include your profile, plans, workouts, measurements and food diary. Progress photos are not included and stay on this device.',
   },
@@ -42,10 +42,10 @@ export const data = {
   },
   csv: {
     section: 'Spreadsheet export',
-    workouts: 'Workouts (.csv)',
+    workouts: 'Workouts',
     workoutsSubtitle: 'Every completed set',
-    bodyWeight: 'Body weight (.csv)',
-    foodDiary: 'Food diary (.csv)',
+    bodyWeight: 'Body weight',
+    foodDiary: 'Food diary',
   },
   danger: {
     section: 'Danger zone',

@@ -97,6 +97,8 @@ export default function ExerciseLibrary() {
         <Field
           label={t('exercises.library.search')}
           placeholder={t('exercises.library.searchPlaceholder')} value={search} onChangeText={setSearch} autoCorrect={false} returnKeyType="search" />
+        {/* Write your own: an exercise the library doesn't have yet. Saved with its category (muscle group). */}
+        <Button label={t('exercises.library.createCustom')} variant="secondary" onPress={() => createNew(exactMatch ? '' : typed)} />
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.xs, paddingVertical: spacing.xs }}>
           <Chip label={t('exercises.library.all')} selected={muscle === null} onPress={() => setMuscle(null)} />
           {MUSCLE_GROUPS.map((m) => (
@@ -139,9 +141,6 @@ export default function ExerciseLibrary() {
           <AppText color={colors.textSecondary} style={{ textAlign: 'center', marginTop: spacing.xl }}>
             {t('exercises.library.noMatch')}
           </AppText>
-        }
-        ListFooterComponent={
-          <Button label={t('exercises.library.createCustom')} variant="secondary" style={{ marginTop: spacing.lg }} onPress={() => createNew()} />
         }
       />
       {picking && selected.length ? (

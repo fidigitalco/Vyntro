@@ -7,7 +7,7 @@ export const data: Translation['data'] = {
     'Verileriniz yalnızca bu cihazda bulunur. Düzenli olarak yedek dışa aktarın ve güvenli bir yerde saklayın (Dosyalar, iCloud Drive, Google Drive, e-posta).',
   backup: {
     section: 'Yedekleme',
-    export: 'Yedeği dışa aktar (.json)',
+    export: 'Yedeği dışa aktar',
     restore: 'Yedekten geri yükle',
     note: 'Yedekler profilinizi, planlarınızı, antrenmanlarınızı, ölçülerinizi ve beslenme günlüğünüzü içerir. İlerleme fotoğrafları dahil değildir ve bu cihazda kalır.',
   },
@@ -44,10 +44,10 @@ export const data: Translation['data'] = {
   },
   csv: {
     section: 'Tablo olarak dışa aktarma',
-    workouts: 'Antrenmanlar (.csv)',
+    workouts: 'Antrenmanlar',
     workoutsSubtitle: 'Tamamlanan her set',
-    bodyWeight: 'Vücut ağırlığı (.csv)',
-    foodDiary: 'Beslenme günlüğü (.csv)',
+    bodyWeight: 'Vücut ağırlığı',
+    foodDiary: 'Beslenme günlüğü',
   },
   danger: {
     section: 'Tehlikeli bölge',

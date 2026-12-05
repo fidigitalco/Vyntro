@@ -13,7 +13,7 @@ export const exercises: Translation['exercises'] = {
     customName: '{{name}} (своё)',
     rowSubtitle: '{{muscle}} · {{equipment}} · {{mechanic}}',
     noMatch: 'Упражнения не найдены. Попробуйте другой запрос или создайте своё упражнение.',
-    createCustom: 'Создать своё упражнение',
+    createCustom: '+ Написать новое упражнение',
     createNamed: 'Добавить «{{name}}» как новое упражнение',
     createNamedHint: 'На следующем экране выберите категорию (группу мышц) — упражнение появится в этой группе списка.',
   },

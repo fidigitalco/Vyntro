@@ -7,7 +7,7 @@ export const data: Translation['data'] = {
     'Məlumatlarınız yalnız bu cihazda saxlanılır. Müntəzəm olaraq ehtiyat nüsxə ixrac edin və onu etibarlı yerdə saxlayın (Files, iCloud Drive, Google Drive, e-poçt).',
   backup: {
     section: 'Ehtiyat nüsxə',
-    export: 'Ehtiyat nüsxəni ixrac et (.json)',
+    export: 'Ehtiyat nüsxəni ixrac et',
     restore: 'Ehtiyat nüsxədən bərpa et',
     note: 'Ehtiyat nüsxəyə profiliniz, planlarınız, məşqləriniz, ölçüləriniz və qida gündəliyiniz daxildir. İrəliləyiş fotoları daxil deyil və bu cihazda qalır.',
   },
@@ -44,10 +44,10 @@ export const data: Translation['data'] = {
   },
   csv: {
     section: 'Cədvəl ixracı',
-    workouts: 'Məşqlər (.csv)',
+    workouts: 'Məşqlər',
     workoutsSubtitle: 'Bütün tamamlanmış setlər',
-    bodyWeight: 'Bədən çəkisi (.csv)',
-    foodDiary: 'Qida gündəliyi (.csv)',
+    bodyWeight: 'Bədən çəkisi',
+    foodDiary: 'Qida gündəliyi',
   },
   danger: {
     section: 'Təhlükəli zona',

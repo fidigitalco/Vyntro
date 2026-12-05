@@ -7,6 +7,7 @@ export const me: Translation['me'] = {
   openSubtitle: 'Ваши данные, питание за сегодня и личные советы',
   noName: 'Добавьте имя',
   editProfile: 'Изменить профиль',
+  tapToEdit: 'Нажмите, чтобы изменить',
   about: 'О вас',
   name: 'Имя',
   age: 'Возраст',

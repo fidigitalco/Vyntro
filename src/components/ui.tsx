@@ -165,7 +165,14 @@ export function Button({
         style,
       ]}
     >
-      {loading ? <ActivityIndicator color={fg} /> : <AppText variant="bodyStrong" color={fg}>{label}</AppText>}
+      {loading ? (
+        <ActivityIndicator color={fg} />
+      ) : (
+        // Long labels (and narrow side-by-side buttons) shrink a little, then wrap: always inside the button.
+        <AppText variant="bodyStrong" color={fg} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.8} style={{ textAlign: 'center' }}>
+          {label}
+        </AppText>
+      )}
     </Pressable>
   );
 }
@@ -363,7 +370,8 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: spacing.xl,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
   },
   option: {
     flexDirection: 'row',

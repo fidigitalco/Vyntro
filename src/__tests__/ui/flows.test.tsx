@@ -6,6 +6,8 @@ import AddFood from '../../app/food/add';
 import EditFood from '../../app/food/edit';
 import ActiveWorkout from '../../app/workout/index';
 import ExerciseLibrary from '../../app/exercises/index';
+import NewExercise from '../../app/exercises/new';
+import { exerciseRepository } from '../../repositories/exerciseRepository';
 import { clearDeviceData, resetDevice } from '../../lib/resetDevice';
 import { checkDeviceOwner, ACCOUNT_OWNER_KEY } from '../../state/authStore';
 import { settingsRepository } from '../../repositories/settingsRepository';
@@ -220,6 +222,30 @@ describe('nutrition: amounts and unknown values', () => {
     await pickRow(/^Mystery bar\. nutrition unknown/);
     expect(await screen.findByText('Enter nutrition values')).toBeTruthy();
     expect(screen.getByLabelText('Add to diary').props.accessibilityState?.disabled).toBe(true);
+    db.close();
+  });
+});
+
+describe('exercise library: write your own', () => {
+  it('the top button opens the form with the typed name', async () => {
+    const db = await freshDb();
+    await render(<ExerciseLibrary />);
+    await fireEvent.changeText(screen.getByLabelText('Search'), 'Sled push');
+    await fireEvent.press(screen.getByLabelText('+ Write a new exercise'));
+    expect(router.push).toHaveBeenCalledWith({ pathname: '/exercises/new', params: { name: 'Sled push' } });
+    db.close();
+  });
+
+  it('saving a written exercise adds it under its muscle group', async () => {
+    const db = await freshDb();
+    setParams({ name: 'Sled push' });
+    await render(<NewExercise />);
+    expect(screen.getByLabelText('Name').props.value).toBe('Sled push');
+    await fireEvent.press(screen.getAllByLabelText('Quads')[0]); // main muscle (the second row is secondary muscles)
+    await fireEvent.press(screen.getByLabelText('Save exercise'));
+    await waitFor(() => expect(router.back).toHaveBeenCalled());
+    const quads = await exerciseRepository.list(db, { muscle: 'quads' });
+    expect(quads.find((e) => e.name === 'Sled push')).toMatchObject({ isCustom: true, primaryMuscle: 'quads' });
     db.close();
   });
 });

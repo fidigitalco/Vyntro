@@ -8,6 +8,7 @@ import { AppText, Button, Card, Field, ProgressBar, Row, Screen, SectionHeader }
 import { ML_PER_FL_OZ } from '../components/WaterCard';
 import { proteinIdeas, type GuideTip, type GuideTone } from '../domain/dailyGuide';
 import { equipmentLabel, experienceLabel, focusSummary, goalLabel } from '../domain/labels';
+import { goalUsesPace } from '../domain/nutritionTargets';
 import { formatLength, formatSignedWeight, formatWeight } from '../domain/units';
 import { formatDate, formatDay, useLang, useT, type TFunction } from '../i18n';
 import { summaryText } from '../lib/summaryText';
@@ -25,12 +26,34 @@ const TONE: Record<GuideTone, { icon: IconName; color: string }> = {
   attention: { icon: 'alert-circle-outline', color: colors.warning },
 };
 
-function Info({ label, value }: { label: string; value: string }) {
-  return (
+type EditStep = 'goal' | 'body' | 'experience' | 'setup' | 'focus' | 'targets';
+
+/** Opens the profile editor on just the screen that changes this value. */
+const editAt = (step: EditStep) => router.push({ pathname: '/onboarding', params: { edit: '1', step } });
+
+/** One fact about you. With `edit`, tapping it opens the editor for exactly that value. */
+function Info({ label, value, edit }: { label: string; value: string; edit?: EditStep }) {
+  const t = useT();
+  const row = (
     <Row style={{ justifyContent: 'space-between', paddingVertical: spacing.xs, gap: spacing.md }}>
       <AppText color={colors.textSecondary}>{label}</AppText>
-      <AppText style={{ flexShrink: 1, textAlign: 'right' }}>{value}</AppText>
+      <Row style={{ flexShrink: 1, gap: spacing.xs }}>
+        <AppText style={{ flexShrink: 1, textAlign: 'right' }}>{value}</AppText>
+        {edit ? <Ionicons name="chevron-forward" size={16} color={colors.muted} /> : null}
+      </Row>
     </Row>
+  );
+  if (!edit) return row;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityHint={t('me.tapToEdit')}
+      onPress={() => editAt(edit)}
+      style={({ pressed }) => ({ opacity: pressed ? 0.6 : 1 })}
+    >
+      {row}
+    </Pressable>
   );
 }
 
@@ -160,7 +183,7 @@ export default function MySummary() {
           accessibilityRole="button"
           accessibilityLabel={t('me.editProfile')}
           hitSlop={12}
-          onPress={() => router.push({ pathname: '/onboarding', params: { edit: '1' } })}
+          onPress={() => editAt('body')}
         >
           <Ionicons name="create-outline" size={24} color={colors.textSecondary} />
         </Pressable>
@@ -283,26 +306,39 @@ export default function MySummary() {
           {/* About */}
           <SectionHeader title={t('me.about')} />
           <Card>
-            <Info label={t('me.name')} value={name ?? dash} />
-            <Info label={t('me.age')} value={p!.age !== null ? String(p!.age) : dash} />
-            <Info label={t('me.sex')} value={p!.sex ? t(`common.sex.${p!.sex}`) : dash} />
-            <Info label={t('me.height')} value={p!.heightCm ? formatLength(p!.heightCm, u) : dash} />
+            <Info label={t('me.name')} value={name ?? dash} edit="body" />
+            <Info label={t('me.age')} value={p!.age !== null ? String(p!.age) : dash} edit="body" />
+            <Info label={t('me.sex')} value={p!.sex ? t(`common.sex.${p!.sex}`) : dash} edit="body" />
+            <Info label={t('me.height')} value={p!.heightCm ? formatLength(p!.heightCm, u) : dash} edit="body" />
             <Info
               label={t('me.weight')}
               value={p!.weightKg && p!.weightOn ? t('me.weightOn', { weight: formatWeight(p!.weightKg, u), date: formatDay(p!.weightOn) }) : dash}
+              edit="body"
             />
-            <Info label={t('me.targetWeight')} value={p!.targetWeightKg ? formatWeight(p!.targetWeightKg, u) : dash} />
+            <Info label={t('me.targetWeight')} value={p!.targetWeightKg ? formatWeight(p!.targetWeightKg, u) : dash} edit="body" />
             <Info label={t('me.weightChange30d')} value={p!.weightChange30dKg !== null ? formatSignedWeight(p!.weightChange30dKg, u) : dash} />
           </Card>
 
           {/* Training */}
           <SectionHeader title={t('me.training')} />
           <Card>
-            <Info label={t('me.goal')} value={goalLabel(tr!.goal)} />
-            <Info label={t('me.level')} value={experienceLabel(tr!.experience)} />
-            <Info label={t('me.equipment')} value={equipmentLabel(tr!.equipment)} />
+            <Info label={t('me.goal')} value={goalLabel(profile.goal)} edit="goal" />
+            {goalUsesPace(profile.goal) ? <Info label={t('profile.pace')} value={t(`onboarding.pace.${profile.goalPace}`)} edit="goal" /> : null}
+            <Info label={t('me.level')} value={experienceLabel(profile.experience)} edit="experience" />
+            <Info
+              label={t('profile.limitations')}
+              value={profile.limitations.length ? profile.limitations.map((l) => t(`onboarding.limitations.${l}`)).join(', ') : t('onboarding.limitations.none')}
+              edit="experience"
+            />
+            <Info label={t('profile.trainingDays')} value={t('profile.perWeek', { count: profile.daysPerWeek })} edit="setup" />
+            <Info label={t('me.equipment')} value={equipmentLabel(profile.equipment)} edit="setup" />
+            <Info
+              label={t('profile.sessionLength')}
+              value={profile.sessionMinutes ? t('onboarding.setup.minutes', { count: profile.sessionMinutes }) : t('onboarding.setup.noLimit')}
+              edit="setup"
+            />
+            <Info label={t('me.focus')} value={focusSummary(profile.focusAreas)} edit="focus" />
             <Info label={t('me.plan')} value={tr!.planName ?? dash} />
-            <Info label={t('me.focus')} value={focusSummary(tr!.focusAreas)} />
             <Info label={t('me.thisWeek')} value={t('me.thisWeekValue', { done: tr!.workoutsThisWeek, target: tr!.daysPerWeek })} />
             <Info label={t('me.last4Weeks')} value={t('me.workoutsCount', { count: tr!.workoutsLast4Weeks })} />
             <Info

@@ -5,6 +5,7 @@ export const me = {
   openSubtitle: 'Your data, today’s food and personal tips',
   noName: 'Add your name',
   editProfile: 'Edit profile',
+  tapToEdit: 'Tap to change',
   about: 'About you',
   name: 'Name',
   age: 'Age',

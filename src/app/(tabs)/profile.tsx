@@ -10,10 +10,7 @@ import { LanguagePicker } from '../../components/LanguagePicker';
 import { ListRow, Pill, Stepper } from '../../components/common';
 import { ML_PER_FL_OZ } from '../../components/WaterCard';
 import { AppText, Button, Card, Chip, Divider, Row, Screen, SectionHeader, SegmentedControl, tapHaptic } from '../../components/ui';
-import { equipmentLabel, experienceLabel, focusSummary, goalLabel } from '../../domain/labels';
 import type { UnitSystem } from '../../domain/models';
-import { goalUsesPace, ageFromBirthYear } from '../../domain/nutritionTargets';
-import { cmToIn, toDisplayWeight, weightUnit } from '../../domain/units';
 import { errorText, useT } from '../../i18n';
 import type { WeekStart } from '../../lib/dates';
 import { waterRepository } from '../../repositories/waterRepository';
@@ -26,15 +23,6 @@ import { colors, spacing } from '../../theme';
 
 const CONTACT_EMAIL = 'info@fabo-soft.com';
 const REST_OPTIONS: (number | null)[] = [null, 60, 90, 120, 180];
-
-function InfoRow({ label, value }: { label: string; value: string }) {
-  return (
-    <Row style={{ justifyContent: 'space-between', paddingVertical: spacing.xs, gap: spacing.md }}>
-      <AppText color={colors.textSecondary}>{label}</AppText>
-      <AppText style={{ flexShrink: 1, textAlign: 'right' }}>{value}</AppText>
-    </Row>
-  );
-}
 
 function ToggleRow({ title, hint, value, onChange }: { title: string; hint?: string; value: boolean; onChange: (v: boolean) => void }) {
   return (
@@ -75,7 +63,7 @@ function Labeled({ label, children }: { label: string; children: ReactNode }) {
 export default function ProfileTab() {
   const db = useSQLiteContext();
   const t = useT();
-  const { profile, latestWeight, update } = useProfileStore();
+  const { profile, update } = useProfileStore();
   const { isPro, tier, devOverride, setDevOverride } = useProStore();
   const prefs = usePrefsStore();
   // Without an account there is nothing to log out of or delete; "Delete all data" lives in Data & backup.
@@ -94,18 +82,10 @@ export default function ProfileTab() {
 
   if (!profile) return null;
   const u = profile.unitSystem;
-  const dash = '—';
 
   const safe = (p: Promise<unknown>) => p.catch((e) => Alert.alert(t('common.status.couldNotSave'), errorText(e, t)));
-  const editAt = (step: 'goal' | 'body' | 'focus' | 'targets') => router.push({ pathname: '/onboarding', params: { edit: '1', step } });
+  const editAt = (step: 'targets') => router.push({ pathname: '/onboarding', params: { edit: '1', step } });
 
-  const age = ageFromBirthYear(profile.birthYear);
-  const height = profile.heightCm
-    ? u === 'metric'
-      ? `${Math.round(profile.heightCm)} ${t('common.units.cm')}`
-      : `${Math.floor(cmToIn(profile.heightCm) / 12)} ${t('common.units.ft')} ${Math.round(cmToIn(profile.heightCm) % 12)} ${t('common.units.in')}`
-    : dash;
-  const w = (kg: number | null | undefined) => (kg ? `${toDisplayWeight(kg, u)} ${weightUnit(u)}` : dash);
   const imperialWater = u === 'imperial';
   const waterText = (ml: number) => (imperialWater ? `${Math.round(ml / ML_PER_FL_OZ)} ${t('water.flOz')}` : `${ml} ${t('water.ml')}`);
 
@@ -167,37 +147,6 @@ export default function ProfileTab() {
       </Card>
 
       <AccountCard />
-
-      {/* 2. My body */}
-      <SectionHeader title={t('profile.myBody')} />
-      <Card>
-        <InfoRow label={t('profile.sex')} value={profile.sex ? t(`common.sex.${profile.sex}`) : dash} />
-        <InfoRow label={t('profile.age')} value={age ? `${age}` : dash} />
-        <InfoRow label={t('profile.height')} value={height} />
-        <InfoRow label={t('profile.currentWeight')} value={w(latestWeight?.weightKg)} />
-        <InfoRow label={t('profile.targetWeight')} value={w(profile.targetWeightKg)} />
-        <Button label={t('profile.editBody')} variant="secondary" onPress={() => editAt('body')} style={{ marginTop: spacing.md }} />
-      </Card>
-
-      {/* 3–4. Goal and training */}
-      <SectionHeader title={t('profile.goalTraining')} />
-      <Card>
-        <InfoRow label={t('profile.goal')} value={goalLabel(profile.goal)} />
-        {goalUsesPace(profile.goal) ? <InfoRow label={t('profile.pace')} value={t(`onboarding.pace.${profile.goalPace}`)} /> : null}
-        <InfoRow label={t('profile.experience')} value={experienceLabel(profile.experience)} />
-        <InfoRow label={t('profile.trainingDays')} value={t('profile.perWeek', { count: profile.daysPerWeek })} />
-        <InfoRow label={t('profile.equipment')} value={equipmentLabel(profile.equipment)} />
-        <InfoRow
-          label={t('profile.sessionLength')}
-          value={profile.sessionMinutes ? t('onboarding.setup.minutes', { count: profile.sessionMinutes }) : t('onboarding.setup.noLimit')}
-        />
-        <InfoRow
-          label={t('profile.limitations')}
-          value={profile.limitations.length ? profile.limitations.map((l) => t(`onboarding.limitations.${l}`)).join(', ') : t('onboarding.limitations.none')}
-        />
-        <InfoRow label={t('profile.focusAreas')} value={focusSummary(profile.focusAreas)} />
-        <Button label={t('profile.editGoal')} variant="secondary" onPress={() => editAt('goal')} style={{ marginTop: spacing.md }} />
-      </Card>
 
       {/* 5. Nutrition targets */}
       <SectionHeader title={t('profile.dailyTargets')} subtitle={t('profile.dailyTargetsSubtitle')} />

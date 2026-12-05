@@ -11,7 +11,7 @@ export const exercises = {
     customName: '{{name}} (custom)',
     rowSubtitle: '{{muscle}} · {{equipment}} · {{mechanic}}',
     noMatch: 'No exercises match. Try another search or create a custom exercise.',
-    createCustom: 'Create custom exercise',
+    createCustom: '+ Write a new exercise',
     createNamed: 'Add “{{name}}” as a new exercise',
     createNamedHint: 'Choose its category (muscle group) on the next screen; it is then listed there.',
   },

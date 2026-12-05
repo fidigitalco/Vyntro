@@ -13,7 +13,7 @@ export const exercises: Translation['exercises'] = {
     customName: '{{name}} (fərdi)',
     rowSubtitle: '{{muscle}} · {{equipment}} · {{mechanic}}',
     noMatch: 'Uyğun hərəkət tapılmadı. Başqa axtarış edin və ya fərdi hərəkət yaradın.',
-    createCustom: 'Fərdi hərəkət yarat',
+    createCustom: '+ Yeni hərəkət yaz',
     createNamed: '“{{name}}” yeni hərəkət kimi əlavə et',
     createNamedHint: 'Növbəti ekranda kateqoriyasını (əzələ qrupunu) seçin, hərəkət siyahıda həmin qrupda görünəcək.',
   },

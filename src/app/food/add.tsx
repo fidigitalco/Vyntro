@@ -540,7 +540,7 @@ function ScanButton({
       })}
     >
       {busy ? <ActivityIndicator color={colors.primary} /> : <Ionicons name={icon} size={26} color={colors.primary} />}
-      <AppText variant="caption" style={{ textAlign: 'center' }}>
+      <AppText variant="caption" numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.8} style={{ textAlign: 'center', paddingHorizontal: spacing.xs }}>
         {label}
       </AppText>
     </Pressable>

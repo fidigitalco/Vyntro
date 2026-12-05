@@ -1,9 +1,10 @@
 import { router } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useState } from 'react';
-import { Alert } from 'react-native';
+import { ActionSheetIOS, Alert, Platform, Pressable } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { ListRow, ScreenHeader } from '../../components/common';
-import { AppText, Button, Card, Divider, Screen, SectionHeader, SegmentedControl } from '../../components/ui';
+import { AppText, Button, Card, Divider, Row, Screen, SectionHeader } from '../../components/ui';
 import { errorText, formatDateTime, useT } from '../../i18n';
 import { clearDeviceData } from '../../lib/resetDevice';
 import { backupSummary, type BackupFile, bodyWeightCsv, nutritionCsv, restoreBackup, workoutsCsv } from '../../services/backupCore';
@@ -17,6 +18,54 @@ import { colors, spacing } from '../../theme';
 /** An async task (declared as a call signature to keep `=> Promise<…>` out of the raw-text scan). */
 interface Job<T> {
   (): Promise<T>;
+}
+
+const FREQUENCIES: BackupFrequency[] = ['off', 'daily', 'weekly', 'monthly'];
+
+/** A compact dropdown row: "Automatic backup · Weekly ⌄". Tapping opens the choices. */
+function FrequencySelect({
+  value,
+  onChange,
+  accessibilityLabel,
+}: {
+  value: BackupFrequency;
+  onChange: (f: BackupFrequency) => void;
+  accessibilityLabel: string;
+}) {
+  const t = useT();
+  const label = (f: BackupFrequency) => t(`data.icloud.${f}`);
+  const open = () => {
+    const title = t('data.icloud.frequency');
+    if (Platform.OS === 'ios') {
+      ActionSheetIOS.showActionSheetWithOptions(
+        { title, options: [...FREQUENCIES.map(label), t('common.actions.cancel')], cancelButtonIndex: FREQUENCIES.length },
+        (i) => {
+          if (i < FREQUENCIES.length) onChange(FREQUENCIES[i]);
+        },
+      );
+    } else {
+      Alert.alert(title, undefined, [
+        ...FREQUENCIES.map((f) => ({ text: label(f), onPress: () => onChange(f) })),
+        { text: t('common.actions.cancel'), style: 'cancel' as const },
+      ]);
+    }
+  };
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`${accessibilityLabel}: ${label(value)}`}
+      onPress={open}
+      style={({ pressed }) => ({ opacity: pressed ? 0.6 : 1 })}
+    >
+      <Row style={{ justifyContent: 'space-between', gap: spacing.md, minHeight: 44 }}>
+        <AppText>{t('data.icloud.frequency')}</AppText>
+        <Row style={{ gap: spacing.xs }}>
+          <AppText color={colors.primary}>{label(value)}</AppText>
+          <Ionicons name="chevron-down" size={18} color={colors.primary} />
+        </Row>
+      </Row>
+    </Pressable>
+  );
 }
 
 export default function DataSettings() {
@@ -200,20 +249,7 @@ export default function DataSettings() {
           <Card style={{ gap: spacing.md }}>
             {cloudOk ? (
               <>
-                <AppText variant="label" color={colors.textSecondary}>
-                  {t('data.icloud.frequency')}
-                </AppText>
-                <SegmentedControl<BackupFrequency>
-                  accessibilityLabel={t('data.icloud.frequency')}
-                  value={cloud.frequency}
-                  onChange={setFrequency}
-                  options={[
-                    { value: 'off', label: t('data.icloud.off') },
-                    { value: 'daily', label: t('data.icloud.daily') },
-                    { value: 'weekly', label: t('data.icloud.weekly') },
-                    { value: 'monthly', label: t('data.icloud.monthly') },
-                  ]}
-                />
+                <FrequencySelect value={cloud.frequency} onChange={setFrequency} accessibilityLabel={t('data.icloud.frequency')} />
                 <AppText variant="caption" color={colors.textSecondary}>
                   {cloud.lastAt
                     ? t('data.icloud.lastBackup', { date: formatDateTime(cloud.lastAt, { dateStyle: 'medium', timeStyle: 'short' }) })
@@ -245,20 +281,7 @@ export default function DataSettings() {
                 <AppText variant="caption" color={colors.textSecondary}>
                   {gEmail ? t('data.gdrive.connectedAs', { email: gEmail }) : t('data.gdrive.connected')}
                 </AppText>
-                <AppText variant="label" color={colors.textSecondary}>
-                  {t('data.icloud.frequency')}
-                </AppText>
-                <SegmentedControl<BackupFrequency>
-                  accessibilityLabel={t('data.gdrive.section')}
-                  value={gdrive.frequency}
-                  onChange={setGoogleFrequency}
-                  options={[
-                    { value: 'off', label: t('data.icloud.off') },
-                    { value: 'daily', label: t('data.icloud.daily') },
-                    { value: 'weekly', label: t('data.icloud.weekly') },
-                    { value: 'monthly', label: t('data.icloud.monthly') },
-                  ]}
-                />
+                <FrequencySelect value={gdrive.frequency} onChange={setGoogleFrequency} accessibilityLabel={t('data.gdrive.section')} />
                 <AppText variant="caption" color={colors.textSecondary}>
                   {gdrive.lastAt
                     ? t('data.icloud.lastBackup', { date: formatDateTime(gdrive.lastAt, { dateStyle: 'medium', timeStyle: 'short' }) })

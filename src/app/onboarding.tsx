@@ -70,10 +70,22 @@ export default function Onboarding() {
   const { profile, latestWeight, save } = useProfileStore();
   // New users: 5 short steps (goal → body → experience → days & equipment → targets).
   // Focus muscles are optional and set later from Profile (edit mode).
-  const steps: Step[] = isEdit ? ['goal', 'body', 'experience', 'setup', 'focus', 'targets'] : ['goal', 'body', 'experience', 'setup', 'targets'];
+  // Editing one thing (opened from a row in "My summary"): show only that step. A new goal also
+  // recalculates the targets (and its pace lives there), so the goal is followed by targets.
+  const EDIT_ONLY: Partial<Record<Step, Step[]>> = {
+    goal: ['goal', 'targets'],
+    body: ['body'],
+    experience: ['experience'],
+    setup: ['setup'],
+    focus: ['focus'],
+    targets: ['targets'],
+  };
+  const steps: Step[] = isEdit
+    ? ((startStep && EDIT_ONLY[startStep]) ?? ['goal', 'body', 'experience', 'setup', 'focus', 'targets'])
+    : ['goal', 'body', 'experience', 'setup', 'targets'];
 
   // Profile can open a specific section ("My body", "Nutrition targets").
-  const [stepIndex, setStepIndex] = useState(() => (isEdit && startStep && steps.includes(startStep) ? steps.indexOf(startStep) : 0));
+  const [stepIndex, setStepIndex] = useState(0);
   const step = steps[stepIndex];
   const [saving, setSaving] = useState(false);
 
@@ -117,7 +129,8 @@ export default function Onboarding() {
   const [proteinText, setProteinText] = useState(numText(p?.proteinTargetG));
   const [carbsText, setCarbsText] = useState(numText(p?.carbsTargetG));
   const [fatText, setFatText] = useState(numText(p?.fatTargetG));
-  const [targetsTouched, setTargetsTouched] = useState(isEdit);
+  // A changed goal gets fresh targets; otherwise the saved ones are kept.
+  const [targetsTouched, setTargetsTouched] = useState(isEdit && startStep !== 'goal');
 
   // ----- parsing + validation for the body step -----
   const body = useMemo(() => {
@@ -317,11 +330,13 @@ export default function Onboarding() {
                   <Ionicons name={stepIndex === 0 ? 'close' : 'chevron-back'} size={26} color={colors.text} />
                 </Pressable>
               ) : null}
-              <AppText variant="label" color={colors.textSecondary} style={{ marginLeft: 'auto' }}>
-                {t(isEdit ? 'onboarding.stepOfEdit' : 'onboarding.stepOf', { current: stepIndex + 1, total: steps.length })}
-              </AppText>
+              {steps.length > 1 ? (
+                <AppText variant="label" color={colors.textSecondary} style={{ marginLeft: 'auto' }}>
+                  {t(isEdit ? 'onboarding.stepOfEdit' : 'onboarding.stepOf', { current: stepIndex + 1, total: steps.length })}
+                </AppText>
+              ) : null}
             </View>
-            <ProgressBar value={stepIndex + 1} max={steps.length} label={t('onboarding.progressLabel')} />
+            {steps.length > 1 ? <ProgressBar value={stepIndex + 1} max={steps.length} label={t('onboarding.progressLabel')} /> : null}
           </View>
         ) : null}
 
