@@ -14,6 +14,9 @@ export interface DayMark {
   missed?: boolean;
 }
 
+/** Cells are wider than tall so a 6-week month fits on screen without scrolling. */
+const CELL_RATIO = 1.45;
+
 const pad = (n: number) => String(n).padStart(2, '0');
 export const dayKey = (y: number, m: number, d: number) => `${y}-${pad(m + 1)}-${pad(d)}`;
 
@@ -54,10 +57,10 @@ export function MonthCalendar({
   const title = formatDate(new Date(year, month, 1), { month: 'long', year: 'numeric' });
 
   return (
-    <View style={{ gap: spacing.sm }}>
+    <View style={{ gap: spacing.xs }}>
       <Row style={{ justifyContent: 'space-between' }}>
         <IconButton icon="chevron-back" label={t('calendar.prevMonth')} onPress={() => shift(-1)} />
-        <AppText variant="heading" style={{ textTransform: 'capitalize' }}>
+        <AppText variant="bodyStrong" style={{ textTransform: 'capitalize' }}>
           {title}
         </AppText>
         <IconButton icon="chevron-forward" label={t('calendar.nextMonth')} onPress={() => shift(1)} />
@@ -73,7 +76,7 @@ export function MonthCalendar({
 
       <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
         {cells.map((d, i) => {
-          if (d === null) return <View key={`e${i}`} style={{ width: `${100 / 7}%`, aspectRatio: 1 }} />;
+          if (d === null) return <View key={`e${i}`} style={{ width: `${100 / 7}%`, aspectRatio: CELL_RATIO }} />;
           const key = dayKey(year, month, d);
           const mark = marks[key] ?? {};
           const isSel = key === selected;
@@ -88,7 +91,7 @@ export function MonthCalendar({
                 ? t('calendar.statusPlanned')
                 : t('calendar.statusEmpty');
           return (
-            <View key={key} style={{ width: `${100 / 7}%`, aspectRatio: 1, padding: 2 }}>
+            <View key={key} style={{ width: `${100 / 7}%`, aspectRatio: CELL_RATIO, padding: 1.5 }}>
               <Pressable
                 accessibilityRole="button"
                 accessibilityState={{ selected: isSel }}
@@ -102,17 +105,17 @@ export function MonthCalendar({
                   borderRadius: radius.md,
                   alignItems: 'center',
                   justifyContent: 'center',
-                  gap: 3,
+                  gap: 2,
                   backgroundColor: isSel ? colors.primary : mark.done ? colors.primaryTint : 'transparent',
                   borderWidth: isToday && !isSel ? 1 : 0,
                   borderColor: colors.primary,
                   opacity: pressed ? 0.7 : 1,
                 })}
               >
-                <AppText variant="bodyStrong" color={isSel ? colors.onPrimary : key < today && !mark.done ? colors.muted : colors.text}>
+                <AppText variant="label" color={isSel ? colors.onPrimary : key < today && !mark.done ? colors.muted : colors.text}>
                   {d}
                 </AppText>
-                <View style={{ height: 5, flexDirection: 'row', gap: 3 }}>
+                <View style={{ height: 4, flexDirection: 'row', gap: 3 }}>
                   {mark.done ? <Dot filled color={isSel ? colors.onPrimary : colors.primary} /> : null}
                   {!mark.done && mark.missed ? <Dot filled color={isSel ? colors.onPrimary : colors.warning} /> : null}
                   {!mark.done && !mark.missed && mark.planned ? <Dot color={isSel ? colors.onPrimary : colors.primary} /> : null}

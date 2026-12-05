@@ -4,27 +4,68 @@ import { az } from './az';
 import { en, type Translation, type TKey } from './en';
 import { ru } from './ru';
 import { tr } from './tr';
+import { es } from './es';
+import { pt } from './pt';
+import { fr } from './fr';
+import { it } from './it';
+import { de } from './de';
+import { pl } from './pl';
+import { uk } from './uk';
+import { id } from './id';
+import { zh } from './zh';
+import { ja } from './ja';
+import { ko } from './ko';
+import { hi } from './hi';
 import type { Params, Plural } from './types';
 
 export type { TKey, Translation };
 
-export type Lang = 'en' | 'ru' | 'az' | 'tr';
+export type Lang = 'en' | 'ru' | 'az' | 'tr' | 'es' | 'pt' | 'fr' | 'it' | 'de' | 'pl' | 'uk' | 'id' | 'zh' | 'ja' | 'ko' | 'hi';
 
 /** Language names are always shown in their own language. */
 export const LANGUAGES: { code: Lang; label: string }[] = [
   { code: 'en', label: 'English' },
-  { code: 'ru', label: 'Русский' },
-  { code: 'az', label: 'Azərbaycanca' },
+  { code: 'es', label: 'Español' },
+  { code: 'pt', label: 'Português' },
+  { code: 'fr', label: 'Français' },
+  { code: 'de', label: 'Deutsch' },
+  { code: 'it', label: 'Italiano' },
+  { code: 'pl', label: 'Polski' },
   { code: 'tr', label: 'Türkçe' },
+  { code: 'az', label: 'Azərbaycanca' },
+  { code: 'ru', label: 'Русский' },
+  { code: 'uk', label: 'Українська' },
+  { code: 'id', label: 'Bahasa Indonesia' },
+  { code: 'hi', label: 'हिन्दी' },
+  { code: 'zh', label: '简体中文' },
+  { code: 'ja', label: '日本語' },
+  { code: 'ko', label: '한국어' },
 ];
 
-const DICTS: Record<Lang, Translation> = { en, ru, az, tr };
+const DICTS: Record<Lang, Translation> = { en, ru, az, tr, es, pt, fr, it, de, pl, uk, id, zh, ja, ko, hi };
 
 /** BCP-47 locales for dates and numbers. */
-export const INTL_LOCALE: Record<Lang, string> = { en: 'en-US', ru: 'ru-RU', az: 'az-Latn-AZ', tr: 'tr-TR' };
+export const INTL_LOCALE: Record<Lang, string> = {
+  en: 'en-US',
+  ru: 'ru-RU',
+  az: 'az-Latn-AZ',
+  tr: 'tr-TR',
+  es: 'es-ES',
+  pt: 'pt-BR',
+  fr: 'fr-FR',
+  it: 'it-IT',
+  de: 'de-DE',
+  pl: 'pl-PL',
+  uk: 'uk-UA',
+  id: 'id-ID',
+  zh: 'zh-Hans-CN',
+  ja: 'ja-JP',
+  ko: 'ko-KR',
+  hi: 'hi-IN',
+};
 
 export function isLang(v: unknown): v is Lang {
-  return v === 'en' || v === 'ru' || v === 'az' || v === 'tr';
+  return typeof v === 'string' && v in DICTS;
 }
 
 export function deviceLanguage(): Lang {
@@ -36,17 +77,35 @@ export function deviceLanguage(): Lang {
   return 'en';
 }
 
+/** Slavic one/few/many (ru, uk; pl has no "one" for 21, 31…). */
+function slavic(n: number, pl: boolean): keyof Plural {
+  if (!Number.isInteger(n)) return 'other';
+  const m10 = n % 10;
+  const m100 = n % 100;
+  if (pl ? n === 1 : m10 === 1 && m100 !== 11) return 'one';
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return 'few';
+  return 'many';
+}
+
 export function pluralCategory(lang: Lang, n: number): keyof Plural {
-  if (lang === 'en') return n === 1 ? 'one' : 'other';
-  if (lang === 'ru') {
-    if (!Number.isInteger(n)) return 'other';
-    const m10 = n % 10;
-    const m100 = n % 100;
-    if (m10 === 1 && m100 !== 11) return 'one';
-    if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return 'few';
-    return 'many';
+  switch (lang) {
+    case 'ru':
+    case 'uk':
+      return slavic(n, false);
+    case 'pl':
+      return slavic(n, true);
+    case 'en':
+    case 'de':
+    case 'it':
+    case 'es':
+      return n === 1 ? 'one' : 'other';
+    case 'fr':
+    case 'pt':
+    case 'hi':
+      return n >= 0 && n < 2 ? 'one' : 'other';
+    default:
+      return 'other'; // az, tr, id, zh, ja, ko: nouns don't inflect after numerals
   }
-  return 'other'; // az, tr: nouns don't inflect after numerals
 }
 
 function lookup(dict: Translation, key: string): string | Plural | undefined {

@@ -7,7 +7,7 @@
  * database, and only after the user explicitly uses the feature.
  */
 
-export type ApiLang = 'en' | 'ru' | 'az' | 'tr';
+export type ApiLang = import('../../i18n').Lang;
 
 // ---------- AI food scan ----------
 export interface FoodScanRequest {

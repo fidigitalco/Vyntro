@@ -1,6 +1,6 @@
 # Translations (i18n)
 
-Languages: **en** (source of truth), **ru**, **az**, **tr**.
+Languages: **en** (source of truth), **ru**, **az**, **tr**, **es**, **pt** (Brazil), **fr**, **it**, **de**, **pl**, **uk**, **id**, **zh** (Simplified), **ja**, **ko**, **hi**. Adding one: a folder like `az/`, `exercises/<code>.ts`, `src/data/foodNames/<code>.ts`, `locales/ios/<code>.json`, `src/data/privacy/<code>.json`, then wire it in `src/i18n/index.ts` (incl. `pluralCategory`).
 
 ## Rules
 - **No user-visible English in components.** Every string a user can see or hear (text, button labels,
@@ -22,8 +22,8 @@ formatDate(date, { month: 'short', day: 'numeric' })              // never toLoc
 ```
 Outside components use `translate(key)` from `src/i18n`.
 
-- Plurals: `{ one: '{{count}} set', other: '{{count}} sets' }`. In `ru` provide `one/few/many/other`;
-  in `az`/`tr` set `one` and `other` (usually identical — nouns don't inflect after numbers).
+- Plurals: `{ one: '{{count}} set', other: '{{count}} sets' }`. Provide every form `pluralCategory` returns for the language: ru/uk/pl `one/few/many/other`; en, de, es, it, fr, pt, hi `one/other`;
+  az, tr, id, zh, ja, ko set `one` and `other` (identical — nouns don't inflect after numbers).
 - Shared words (Cancel, Delete, units, weekdays, muscles, meals, goals…) are in `common` — reuse them.
 - Labels for enums: `src/domain/labels.ts` (`muscleLabel`, `weekdayShort`, `mealLabel`, …).
 - Exercise names/instructions: `exerciseText(e)` / `exerciseName(e)` from `src/i18n/exercises`.

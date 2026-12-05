@@ -1,0 +1,184 @@
+{
+  "title": "Política de Privacidade do Vyntro",
+  "effectiveDate": "3 de dezembro de 2026",
+  "effectiveLabel": "Vigente desde",
+  "developerName": "Fabo Soft",
+  "contactEmail": "info@fabo-soft.com",
+  "intro": "O Vyntro é um app de acompanhamento de condicionamento físico que funciona offline e guarda suas informações no seu dispositivo. Esta política explica quais informações o app trata, onde elas ficam e quais escolhas você tem. Em resumo: você precisa de uma conta para usar o app, mas seus dados de treino, corpo e nutrição ficam no seu dispositivo e não são enviados para ela. Somente quando você usa o treinador de IA ou o scanner de comida com IA é enviado um breve resumo ou uma foto para responder ao seu pedido (seção 9); não há publicidade nem rastreamento. Seus dados de treino, corpo e nutrição ficam no seu dispositivo, a menos que você decida exportá-los ou compartilhá-los.",
+  "sections": [
+    {
+      "heading": "1. Quem somos",
+      "paragraphs": [
+        "O Vyntro é desenvolvido por {developerName} (“nós”). Você pode entrar em contato conosco em {contactEmail}."
+      ]
+    },
+    {
+      "heading": "2. Informações armazenadas no seu dispositivo",
+      "paragraphs": [
+        "Quando você usa o Vyntro, as seguintes informações são armazenadas localmente no armazenamento privado do app no seu dispositivo:"
+      ],
+      "bullets": [
+        "Perfil e objetivos: objetivo de treino, nível de experiência, dias de treino, equipamento, unidades preferidas e — somente se você os informar — idade (armazenada como ano de nascimento), altura, sexo para a fórmula de calorias, peso corporal atual e desejado e grupos musculares de foco.",
+        "Dados de treino: planos de treino, treinos registrados, séries, pesos, repetições, avaliações de esforço opcionais (RPE) e exercícios personalizados.",
+        "Dados corporais: registros de peso corporal e medidas corporais que você registra.",
+        "Fotos de progresso: as fotos que você escolhe adicionar são copiadas para o armazenamento privado do app.",
+        "Dados de nutrição: metas diárias, alimentos que você cria e seu diário alimentar.",
+        "Ajustes do app: como lembretes, unidades e preferências de exibição."
+      ],
+      "after": [
+        "Essas informações não são enviadas a nós nem a nenhum servidor operado por nós ou em nosso nome, mesmo que você esteja conectado a uma conta. Não conseguimos vê-las e não as vendemos, alugamos nem usamos para publicidade. A única exceção são o treinador de IA e o scanner de comida com IA: quando você os usa, as informações descritas na seção 9 são enviadas para responder ao seu pedido."
+      ]
+    },
+    {
+      "heading": "3. Sua conta",
+      "paragraphs": [
+        "Para usar o Vyntro, você precisa de uma conta. Na primeira abertura, após um breve tour de apresentação, você se cadastra ou entra com a Apple (“Iniciar sessão com a Apple”), o Google ou um endereço de e-mail e senha.",
+        "As contas são armazenadas no próprio servidor do Vyntro, que nós mesmos operamos. Lá ficam armazenados:"
+      ],
+      "bullets": [
+        "o endereço de e-mail da sua conta (com “Iniciar sessão com a Apple”, pode ser um endereço de retransmissão privado fornecido pela Apple);",
+        "um identificador de usuário e o método de login que você usou;",
+        "seu nome, somente se você entrar com a Apple ou o Google e o provedor o compartilhar;",
+        "no login por e-mail, sua senha — armazenada apenas como hash. Nunca vemos sua senha."
+      ],
+      "after": [
+        "Seus dados de treino, corpo e nutrição e suas fotos de progresso não são enviados para a sua conta; eles ficam no seu dispositivo. Se você ativar o backup no iCloud (seção 4), uma cópia fica no seu próprio armazenamento privado do iCloud — nunca em nossos servidores.",
+        "Nosso servidor também processa seu endereço IP e informações básicas das solicitações para manter o serviço seguro, por exemplo, para bloquear tentativas de login malsucedidas repetidas. Esses registros técnicos são mantidos apenas por pouco tempo.",
+        "Se você entrar com a Apple ou o Google, essa empresa processa o login de acordo com a própria política de privacidade (Apple: https://www.apple.com/legal/privacy/, Google: https://policies.google.com/privacy).",
+        "Sair (Sair da conta) nunca exclui os dados do seu dispositivo. Se outra conta entrar no mesmo dispositivo, o app primeiro pede que você exclua os dados da conta anterior no dispositivo antes de continuar, para que uma conta nunca veja os dados de outra. Você pode excluir sua conta no app em Perfil → Conta → Excluir conta; isso exclui o registro da sua conta em nosso servidor e todos os dados do Vyntro no seu dispositivo. Se você quiser apenas remover os dados do dispositivo, use Perfil → Dados e backup → Excluir todos os dados."
+      ]
+    },
+    {
+      "heading": "4. Backup no iCloud e no Google Drive (opcional, iPhone)",
+      "paragraphs": [
+        "No iPhone, você pode ativar backups automáticos no iCloud Drive (diários, semanais ou mensais) em Perfil → Dados e backup. Isso vem desativado por padrão.",
+        "Quando ativado, o Vyntro salva um arquivo de backup do seu perfil, planos, treinos, peso corporal, medidas, registros de alimentação e água e ajustes do app no seu próprio iCloud Drive (Arquivos → iCloud Drive → Vyntro). Os 10 backups mais recentes são mantidos. As fotos de progresso e os dados do Apple Saúde não são incluídos.",
+        "Esses arquivos ficam na sua própria conta do iCloud e contam no seu armazenamento do iCloud. Não conseguimos vê-los, e eles nunca são enviados aos nossos servidores. Política de privacidade da Apple: https://www.apple.com/legal/privacy/.",
+        "Você pode desativar os backups automáticos a qualquer momento. Os arquivos de backup existentes ficam no iCloud Drive até você excluí-los no app Arquivos ou em Ajustes → [seu nome] → iCloud → Gerenciar Armazenamento → Vyntro. “Excluir conta” não os remove.",
+        "No iPhone, você também pode conectar seu próprio Google Drive em Perfil → Dados e backup e ativar backups automáticos lá (diários, semanais ou mensais). Isso fica desativado até você conectá-lo.",
+        "O Google pede sua permissão primeiro. O Vyntro recebe acesso apenas aos arquivos que ele mesmo cria (a pasta “Vyntro”), não ao restante do seu Drive, além do seu endereço de e-mail do Google para que o app possa mostrar qual conta está conectada. O token de acesso fica guardado nas Chaves seguras deste dispositivo. O arquivo de backup contém os mesmos dados do backup no iCloud acima, vai direto do seu dispositivo para o Google e nunca passa pelos nossos servidores. Política de privacidade do Google: https://policies.google.com/privacy.",
+        "“Desconectar” interrompe os backups e retira o acesso do Vyntro no Google. Os arquivos que já estão no Drive ficam lá até você excluí-los; você também pode remover o acesso do Vyntro em https://myaccount.google.com/permissions."
+      ]
+    },
+    {
+      "heading": "5. Apple Saúde (opcional)",
+      "paragraphs": [
+        "No iPhone, você pode escolher conectar o Vyntro ao Apple Saúde. Isso vem desativado por padrão, e você decide quais permissões conceder na tela de permissões do sistema. Se ativado, o Vyntro pode:"
+      ],
+      "bullets": [
+        "gravar treinos concluídos (como Treino de Força, com horário de início e fim) no Apple Saúde;",
+        "gravar no Apple Saúde os registros de peso corporal que você faz no Vyntro;",
+        "ler amostras de peso corporal do Apple Saúde e salvá-las no armazenamento local do Vyntro (no máximo uma por dia), para que sua tendência de peso fique completa."
+      ],
+      "after": [
+        "Os dados obtidos do Apple Saúde ficam no seu dispositivo. Eles nunca são enviados a um servidor, nunca são compartilhados com terceiros e nunca são usados para publicidade, marketing ou mineração de dados. Você pode desativar a conexão no Vyntro e alterar ou revogar as permissões a qualquer momento no app Saúde (Perfil → Apps → Vyntro). Os dados já gravados no Apple Saúde permanecem lá até você excluí-los no app Saúde."
+      ]
+    },
+    {
+      "heading": "6. Câmera e fototeca",
+      "paragraphs": [
+        "O Vyntro pede acesso à câmera ou à fototeca somente quando você usa um recurso que precisa disso.",
+        "Fotos de progresso: somente as fotos que você seleciona são copiadas para o app. Elas nunca são enviadas.",
+        "Fotos de refeições (scanner de comida com IA): a foto que você tira ou escolhe é enviada ao nosso servidor para uma estimativa nutricional, conforme descrito na seção 9. Ela não é armazenada.",
+        "Leitor de código de barras: a câmera lê o código de barras no próprio dispositivo; nenhuma imagem sai do seu celular. Apenas o número do código de barras é enviado ao Open Food Facts (world.openfoodfacts.org), um banco de dados de alimentos aberto e gratuito, para consultar a nutrição do produto. Nenhuma conta ou dado pessoal é enviado junto. Política de privacidade do Open Food Facts: https://world.openfoodfacts.org/privacy. Um produto que você adiciona é salvo nos seus alimentos neste dispositivo, então lê-lo de novo funciona offline."
+      ]
+    },
+    {
+      "heading": "7. Notificações",
+      "paragraphs": [
+        "Os lembretes (dias de treino, pesagens, registro de alimentação) e o alerta do timer de descanso são notificações locais agendadas no seu dispositivo. Eles são opcionais e vêm desativados por padrão. Nenhum serviço de notificações push é usado."
+      ]
+    },
+    {
+      "heading": "8. Compras (Vyntro Pro)",
+      "paragraphs": [
+        "Os pagamentos do Vyntro Pro são processados pela Apple (App Store) ou pelo Google (Google Play). Nunca recebemos os dados do seu cartão de pagamento.",
+        "Para verificar e restaurar compras, usamos o RevenueCat, um serviço de gerenciamento de assinaturas. Quando você vê as opções de compra, compra ou restaura o Pro, o RevenueCat recebe o identificador da sua conta (um ID aleatório, não seu nome nem seu e-mail, para que seu acesso Pro acompanhe sua conta), informações de compra e transação da loja e informações técnicas básicas, como tipo de dispositivo, sistema operacional, versão do app, país/região e endereço IP. Essas informações são usadas apenas para fornecer e verificar seu acesso Pro. Nosso servidor consulta o RevenueCat para saber se sua conta tem Pro, para aplicar os limites mensais de IA (seção 9). O RevenueCat não recebe seus treinos, dados corporais, fotos, dados de saúde nem diário alimentar. Veja a política de privacidade do RevenueCat em https://www.revenuecat.com/privacy, a da Apple em https://www.apple.com/legal/privacy/ e a do Google em https://policies.google.com/privacy.",
+        "Os limites da versão gratuita nunca excluem seus dados. Tudo o que passar de um limite continua no seu dispositivo — por exemplo, treinos com mais de 30 dias ficam ocultos na versão gratuita e voltam a aparecer com o Pro."
+      ]
+    },
+    {
+      "heading": "9. Treinador de IA e scanner de comida com IA (opcionais)",
+      "paragraphs": [
+        "O treinador de IA responde a perguntas sobre seu treino e sua nutrição, e o scanner de comida com IA estima os alimentos e nutrientes de uma foto de refeição. Ambos são opcionais e funcionam somente quando você faz uma pergunta ou escolhe uma foto para analisar. Nada é enviado em segundo plano.",
+        "Quando você faz uma pergunta ao treinador de IA, o app envia ao nosso servidor sua pergunta e um breve resumo montado no seu dispositivo:"
+      ],
+      "bullets": [
+        "seu objetivo, nível de experiência e dias de treino por semana;",
+        "o número de treinos nas últimas 4 semanas, as séries semanais por grupo muscular e até 5 exercícios com a variação de força em porcentagem;",
+        "sua ingestão média de proteína e sua meta de proteína, a variação do seu peso corporal em 30 dias e as calorias, macronutrientes e água de hoje em comparação com suas metas;",
+        "idade, sexo, altura e peso corporal atual e desejado, se você os informou (o peso corporal pode incluir registros importados do Apple Saúde);",
+        "dicas que o app já mostrou a você (como códigos curtos)."
+      ],
+      "after": [
+        "O resumo nunca contém seu nome, endereço de e-mail, data de nascimento, os registros do seu diário de treinos ou de alimentação nem suas fotos. Quando você usa o scanner de comida com IA, o app envia a foto da refeição que você escolheu.",
+        "Nosso servidor envia a solicitação à Anthropic (Claude API), a provedora de IA que atua como nossa prestadora de serviços (operadora), e devolve a resposta ao app. Pelos seus termos comerciais, a Anthropic não usa esses dados para treinar seus modelos. Veja a política de privacidade da Anthropic em https://www.anthropic.com/legal/privacy.",
+        "Não armazenamos suas perguntas, resumos, fotos nem as respostas em nosso servidor. Guardamos apenas quantas solicitações de IA sua conta fez em cada mês, para aplicar os limites mensais do seu plano. As respostas da IA são estimativas e informações gerais, não aconselhamento médico ou nutricional (seção 17)."
+      ]
+    },
+    {
+      "heading": "10. Códigos de convite (indicações)",
+      "paragraphs": [
+        "Se você convidar amigos ou resgatar o código de convite de um amigo, nosso servidor armazena um identificador aleatório criado para esta instalação do app, seu código de convite, qual código foi resgatado em qual instalação e os códigos de oferta da loja concedidos por isso. Isso não precisa da sua conta, nome ou endereço de e-mail. O app também informa ao nosso servidor se ele roda no iOS ou no Android, para que o código de oferta funcione na sua loja. Os códigos de oferta são resgatados na App Store ou no Google Play de acordo com os termos da Apple ou do Google."
+      ]
+    },
+    {
+      "heading": "11. Loja (links de afiliados)",
+      "paragraphs": [
+        "A lista de produtos é carregada do nosso servidor; para mostrar os produtos certos, o app envia apenas seu idioma e sua região. Os produtos levam a sites de parceiros. São links de afiliados: se você comprar algo depois de abrir um deles, o parceiro pode nos pagar uma comissão e pode saber que você veio do Vyntro. No site do parceiro, vale a política de privacidade dele. Não compartilhamos seus dados pessoais com parceiros."
+      ]
+    },
+    {
+      "heading": "12. Backups e exportações",
+      "paragraphs": [
+        "Você pode exportar um arquivo de backup (JSON) ou arquivos de planilha (CSV). Esses arquivos contêm seus dados pessoais, incluindo informações corporais e nutricionais. Eles só são criados quando você pede, e você escolhe onde salvá-los ou para onde enviá-los (por exemplo, Arquivos, iCloud Drive, Google Drive ou e-mail). Depois de exportado, o arquivo é tratado pelo serviço que você escolheu, e vale a política de privacidade desse serviço. As fotos de progresso não são incluídas nos backups.",
+        "O próprio sistema de backup do seu dispositivo (por exemplo, Backup do iCloud ou backup do Google) pode incluir os dados do app Vyntro, dependendo dos ajustes do seu dispositivo."
+      ]
+    },
+    {
+      "heading": "13. O que não fazemos",
+      "bullets": [
+        "Não enviamos seus dados de treino, corpo ou nutrição nem suas fotos para a sua conta — ela guarda apenas seus dados de login. Um resumo ou uma foto é enviado somente quando você usa os recursos de IA, e não é armazenado (seção 9).",
+        "Nenhum SDK de análise, relatório de falhas ou publicidade.",
+        "Nenhum rastreamento entre apps ou sites e nenhum corretor de dados.",
+        "Nenhuma venda ou compartilhamento dos seus dados pessoais."
+      ]
+    },
+    {
+      "heading": "14. Retenção e exclusão",
+      "paragraphs": [
+        "Seus dados ficam no seu dispositivo até você excluí-los. Você pode excluir registros individuais no app, excluir tudo em Perfil → Dados e backup → Excluir todos os dados ou desinstalar o app, o que remove os dados locais. O registro da sua conta é mantido em nosso servidor até você excluir a conta no app (Perfil → Conta → Excluir conta), o que também exclui todos os dados do Vyntro no seu dispositivo. Como não mantemos cópias dos seus dados de treino, corpo ou nutrição em servidores, não conseguimos recuperar dados excluídos para você — exporte um backup se quiser guardá-los. As contagens de solicitações de IA são mantidas por mês e excluídas junto com sua conta. Os registros de códigos de convite são mantidos enquanto o programa de convites estiver ativo; você pode nos pedir para excluí-los em {contactEmail}."
+      ]
+    },
+    {
+      "heading": "15. Suas escolhas e direitos",
+      "paragraphs": [
+        "Você pode ver, corrigir, exportar e excluir seus dados diretamente no app a qualquer momento. É necessária uma conta para usar o app. Os recursos opcionais — Apple Saúde, lembretes, fotos de progresso, compras e os recursos de IA — só são usados se você os ativar. Você pode excluir sua conta a qualquer momento em Perfil → Conta → Excluir conta. Dependendo de onde você mora (por exemplo, sob a LGPD, o GDPR ou a CCPA), você pode ter direito a acessar, corrigir, excluir ou transferir seus dados pessoais. Como esses dados ficam no seu dispositivo, você pode exercer esses direitos no app; para dúvidas sobre os dados da conta mantidos em nosso servidor ou os dados de compra mantidos pelo RevenueCat ou pelas lojas de apps, fale conosco em {contactEmail}."
+      ]
+    },
+    {
+      "heading": "16. Crianças",
+      "paragraphs": [
+        "O Vyntro não é direcionado a crianças menores de 13 anos e não se destina a ser usado por elas."
+      ]
+    },
+    {
+      "heading": "17. Aviso sobre informações de saúde",
+      "paragraphs": [
+        "O Vyntro serve para acompanhamento geral de condicionamento físico. Ele não é um dispositivo médico e não oferece aconselhamento médico. Os valores de calorias e macros são estimativas."
+      ]
+    },
+    {
+      "heading": "18. Alterações desta política",
+      "paragraphs": [
+        "Se mudarmos a forma como o Vyntro trata as informações, atualizaremos esta política e sua data de vigência e descreveremos as mudanças significativas nas notas de versão do app."
+      ]
+    },
+    {
+      "heading": "19. Contato",
+      "paragraphs": [
+        "Dúvidas ou solicitações: {contactEmail}."
+      ]
+    }
+  ]
+}

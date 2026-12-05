@@ -16,7 +16,7 @@ router = APIRouter(prefix="/v1/shop", tags=["shop"])
 @router.get("/catalog")
 def catalog(
     response: Response,
-    lang: Literal["en", "ru", "az", "tr"] = "en",
+    lang: Literal["en", "ru", "az", "tr", "es", "pt", "fr", "de", "it", "pl", "uk", "id", "zh", "ja", "ko", "hi"] = "en",
     region: str | None = Query(default=None, max_length=8),
     db: Session = Depends(get_db),
 ) -> dict[str, Any]:

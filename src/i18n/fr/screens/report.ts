@@ -1,0 +1,25 @@
+import type { Translation } from '../../en';
+
+export const report: Translation['report'] = {
+  title: "Bilan hebdo",
+  prevWeek: "Semaine précédente",
+  nextWeek: "Semaine suivante",
+  weekOf: "Semaine du {{date}}",
+  workouts: "Séances",
+  trainingTime: "Temps d’entraînement",
+  duration: "{{h}} h {{m}} min",
+  workingSets: "Séries effectives",
+  muscles: "Groupes musculaires travaillés",
+  avgProtein: "Protéines moyennes",
+  avgProteinValue: "{{value}} g / jour · {{days}} jours notés",
+  noFood: "Aucun repas noté cette semaine.",
+  weight: "Évolution du poids",
+  notEnoughWeight: "Pas assez de pesées cette semaine.",
+  prs: "Records personnels",
+  improved: "Meilleurs résultats",
+  focus: "Pour la semaine prochaine",
+  noFocus: "Rien de particulier — continue ton programme.",
+  none: "Aucun pour l’instant",
+  detailedTitle: "Bilan hebdo détaillé",
+  detailedBody: "Vois les groupes musculaires travaillés, tes meilleurs résultats et les points à travailler la semaine prochaine.",
+};

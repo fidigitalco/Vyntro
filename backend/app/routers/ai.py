@@ -21,7 +21,7 @@ from ..store import client_ip, limit
 
 router = APIRouter(prefix="/v1/ai", tags=["ai"])
 
-Lang = Literal["en", "ru", "az", "tr"]
+Lang = Literal["en", "ru", "az", "tr", "es", "pt", "fr", "de", "it", "pl", "uk", "id", "zh", "ja", "ko", "hi"]
 
 
 def _reserve(db: Session, user_id: str, feature: str) -> tuple[str, int]:

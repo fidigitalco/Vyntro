@@ -1,0 +1,184 @@
+{
+  "title": "Vyntro Datenschutzerklärung",
+  "effectiveDate": "3. Dezember 2026",
+  "effectiveLabel": "Gültig ab",
+  "developerName": "Fabo Soft",
+  "contactEmail": "info@fabo-soft.com",
+  "intro": "Vyntro ist eine Fitness-Tracking-App, die offline funktioniert und deine Informationen auf deinem Gerät speichert. Diese Erklärung beschreibt, welche Informationen die App verarbeitet, wo sie gespeichert werden und welche Wahlmöglichkeiten du hast. Kurz gesagt: Du brauchst ein Konto, um die App zu nutzen, aber deine Trainings-, Körper- und Ernährungsdaten bleiben auf deinem Gerät und werden nicht in das Konto hochgeladen. Nur wenn du den KI-Coach oder den KI-Essensscanner nutzt, wird eine kurze Zusammenfassung oder ein Foto gesendet, um deine Anfrage zu beantworten (Abschnitt 9); es gibt keine Werbung und kein Tracking. Deine Trainings-, Körper- und Ernährungsdaten bleiben auf deinem Gerät, sofern du sie nicht selbst exportierst oder teilst.",
+  "sections": [
+    {
+      "heading": "1. Wer wir sind",
+      "paragraphs": [
+        "Vyntro wird von {developerName} („wir“, „uns“) entwickelt. Du erreichst uns unter {contactEmail}."
+      ]
+    },
+    {
+      "heading": "2. Auf deinem Gerät gespeicherte Informationen",
+      "paragraphs": [
+        "Wenn du Vyntro nutzt, werden die folgenden Informationen lokal im privaten Speicher der App auf deinem Gerät gespeichert:"
+      ],
+      "bullets": [
+        "Profil und Ziele: Trainingsziel, Erfahrungsstufe, Trainingstage, Ausrüstung, bevorzugte Einheiten und – nur wenn du sie eingibst – Alter (als Geburtsjahr gespeichert), Größe, Geschlecht für die Kalorienformel, aktuelles und Zielkörpergewicht sowie Fokus-Muskelgruppen.",
+        "Trainingsdaten: Trainingspläne, erfasste Trainings, Sätze, Gewichte, Wiederholungen, optionale Belastungsbewertungen (RPE) und eigene Übungen.",
+        "Körperdaten: von dir erfasste Körpergewichtseinträge und Körpermaße.",
+        "Fortschrittsfotos: Fotos, die du hinzufügst, werden in den privaten Speicher der App kopiert.",
+        "Ernährungsdaten: Tagesziele, von dir erstellte Lebensmittel und dein Ernährungstagebuch.",
+        "App-Einstellungen: zum Beispiel Erinnerungen, Einheiten und Anzeigeoptionen."
+      ],
+      "after": [
+        "Diese Informationen werden weder an uns noch an einen Server gesendet, den wir oder andere in unserem Auftrag betreiben, auch wenn du in einem Konto angemeldet bist. Wir können sie nicht sehen, und wir verkaufen, vermieten oder nutzen sie nicht für Werbung. Die einzige Ausnahme sind der KI-Coach und der KI-Essensscanner: Wenn du sie nutzt, werden die in Abschnitt 9 beschriebenen Informationen gesendet, um deine Anfrage zu beantworten."
+      ]
+    },
+    {
+      "heading": "3. Dein Konto",
+      "paragraphs": [
+        "Um Vyntro zu nutzen, brauchst du ein Konto. Beim ersten Start registrierst du dich nach einer kurzen Einführung oder meldest dich an – mit Apple („Mit Apple anmelden“), Google oder einer E-Mail-Adresse und einem Passwort.",
+        "Konten werden auf dem eigenen Server von Vyntro gespeichert, den wir selbst betreiben. Dort wird Folgendes gespeichert:"
+      ],
+      "bullets": [
+        "die E-Mail-Adresse deines Kontos (bei „Mit Apple anmelden“ kann das eine private Weiterleitungsadresse von Apple sein);",
+        "eine Benutzerkennung und die verwendete Anmeldemethode;",
+        "dein Name, nur wenn du dich mit Apple oder Google anmeldest und der Anbieter ihn teilt;",
+        "bei der E-Mail-Anmeldung dein Passwort – nur als Hash gespeichert. Wir sehen dein Passwort nie."
+      ],
+      "after": [
+        "Deine Trainings-, Körper- und Ernährungsdaten und deine Fortschrittsfotos werden nicht in dein Konto hochgeladen; sie bleiben auf deinem Gerät. Wenn du die iCloud-Sicherung aktivierst (Abschnitt 4), wird eine Kopie in deinem eigenen privaten iCloud-Speicher abgelegt – niemals auf unseren Servern.",
+        "Unser Server verarbeitet außerdem deine IP-Adresse und grundlegende Anfrageinformationen, um den Dienst sicher zu halten, zum Beispiel um wiederholte fehlgeschlagene Anmeldeversuche zu blockieren. Diese technischen Protokolle werden nur kurz aufbewahrt.",
+        "Wenn du dich mit Apple oder Google anmeldest, verarbeitet das jeweilige Unternehmen die Anmeldung nach seiner eigenen Datenschutzerklärung (Apple: https://www.apple.com/legal/privacy/, Google: https://policies.google.com/privacy).",
+        "Das Abmelden löscht niemals die Daten auf deinem Gerät. Wenn sich auf demselben Gerät ein anderes Konto anmeldet, fordert dich die App zuerst auf, die Daten des vorherigen Kontos auf dem Gerät zu löschen, damit ein Konto nie die Daten eines anderen sieht. Du kannst dein Konto in der App unter Profil → Konto → Konto löschen löschen; dadurch werden dein Kontoeintrag auf unserem Server und alle Vyntro-Daten auf deinem Gerät gelöscht. Wenn du nur die Daten auf deinem Gerät entfernen möchtest, nutze Profil → Daten & Sicherung → Alle Daten löschen."
+      ]
+    },
+    {
+      "heading": "4. iCloud- und Google-Drive-Sicherung (optional, iPhone)",
+      "paragraphs": [
+        "Auf dem iPhone kannst du unter Profil → Daten & Sicherung automatische Sicherungen in iCloud Drive aktivieren (täglich, wöchentlich oder monatlich). Standardmäßig ist das ausgeschaltet.",
+        "Wenn es aktiviert ist, speichert Vyntro eine Sicherungsdatei mit deinem Profil, deinen Plänen, Trainings, deinem Körpergewicht, deinen Maßen, deinem Ernährungs- und Wasserprotokoll und deinen App-Einstellungen in deinem eigenen iCloud Drive (Dateien → iCloud Drive → Vyntro). Die neuesten 10 Sicherungen werden aufbewahrt. Fortschrittsfotos und Apple-Health-Daten sind nicht enthalten.",
+        "Diese Dateien liegen in deinem eigenen iCloud-Konto und zählen zu deinem iCloud-Speicher. Wir können sie nicht sehen, und sie werden nie an unsere Server gesendet. Apples Datenschutzerklärung: https://www.apple.com/legal/privacy/.",
+        "Du kannst automatische Sicherungen jederzeit ausschalten. Vorhandene Sicherungsdateien bleiben in iCloud Drive, bis du sie in der Dateien-App oder unter Einstellungen → [dein Name] → iCloud → Speicher verwalten → Vyntro löschst. „Konto löschen“ entfernt sie nicht.",
+        "Auf dem iPhone kannst du unter Profil → Daten & Sicherung auch dein eigenes Google Drive verbinden und dort automatische Sicherungen aktivieren (täglich, wöchentlich oder monatlich). Das ist ausgeschaltet, bis du es verbindest.",
+        "Google fragt zuerst nach deiner Erlaubnis. Vyntro erhält nur Zugriff auf die Dateien, die es selbst erstellt (den Ordner „Vyntro“), nicht auf den Rest deines Drive, sowie auf deine Google-E-Mail-Adresse, damit die App anzeigen kann, welches Konto verbunden ist. Das Zugriffstoken wird im sicheren Schlüsselbund dieses Geräts gespeichert. Die Sicherungsdatei enthält dieselben Daten wie die iCloud-Sicherung oben, geht direkt von deinem Gerät zu Google und läuft nie über unsere Server. Googles Datenschutzerklärung: https://policies.google.com/privacy.",
+        "„Trennen“ beendet die Sicherungen und entzieht Vyntro den Zugriff bei Google. Bereits in Drive vorhandene Dateien bleiben, bis du sie löschst; du kannst den Zugriff von Vyntro auch unter https://myaccount.google.com/permissions entfernen."
+      ]
+    },
+    {
+      "heading": "5. Apple Health (optional)",
+      "paragraphs": [
+        "Auf dem iPhone kannst du Vyntro mit Apple Health verbinden. Standardmäßig ist das ausgeschaltet, und du entscheidest im Berechtigungsdialog des Systems, welche Berechtigungen du erteilst. Wenn aktiviert, kann Vyntro:"
+      ],
+      "bullets": [
+        "abgeschlossene Trainings (als Krafttraining, mit Start- und Endzeit) in Apple Health speichern;",
+        "in Vyntro erfasste Körpergewichtseinträge in Apple Health speichern;",
+        "Körpergewichtswerte aus Apple Health lesen und im lokalen Speicher von Vyntro ablegen (höchstens einen pro Tag), damit dein Gewichtsverlauf vollständig ist."
+      ],
+      "after": [
+        "Aus Apple Health bezogene Daten bleiben auf deinem Gerät. Sie werden nie auf einen Server hochgeladen, nie an Dritte weitergegeben und nie für Werbung, Marketing oder Data-Mining verwendet. Du kannst die Verbindung in Vyntro ausschalten und Berechtigungen jederzeit in der Health-App ändern oder widerrufen (Profil → Apps → Vyntro). Bereits in Apple Health gespeicherte Daten bleiben dort, bis du sie in der Health-App löschst."
+      ]
+    },
+    {
+      "heading": "6. Kamera und Fotomediathek",
+      "paragraphs": [
+        "Vyntro fragt nur dann nach Zugriff auf Kamera oder Fotomediathek, wenn du eine Funktion nutzt, die ihn benötigt.",
+        "Fortschrittsfotos: Nur die von dir ausgewählten Fotos werden in die App kopiert. Sie werden nie hochgeladen.",
+        "Mahlzeitenfotos (KI-Essensscanner): Das Foto, das du aufnimmst oder auswählst, wird für eine Nährwertschätzung an unseren Server gesendet, wie in Abschnitt 9 beschrieben. Es wird nicht gespeichert.",
+        "Barcode-Scanner: Die Kamera liest den Barcode auf dem Gerät; kein Bild verlässt dein Telefon. Nur die Barcode-Nummer wird an Open Food Facts (world.openfoodfacts.org) gesendet, eine freie, offene Lebensmitteldatenbank, um die Nährwerte des Produkts nachzuschlagen. Dabei werden weder Konto noch persönliche Daten mitgesendet. Datenschutzerklärung von Open Food Facts: https://world.openfoodfacts.org/privacy. Ein hinzugefügtes Produkt wird in deinen Lebensmitteln auf diesem Gerät gespeichert, sodass ein erneuter Scan auch offline funktioniert."
+      ]
+    },
+    {
+      "heading": "7. Benachrichtigungen",
+      "paragraphs": [
+        "Erinnerungen (Trainingstage, Wiegen, Essen erfassen) und der Pausen-Timer-Hinweis sind lokale Benachrichtigungen, die auf deinem Gerät geplant werden. Sie sind optional und standardmäßig ausgeschaltet. Es wird kein Push-Benachrichtigungsdienst verwendet."
+      ]
+    },
+    {
+      "heading": "8. Käufe (Vyntro Pro)",
+      "paragraphs": [
+        "Zahlungen für Vyntro Pro werden von Apple (App Store) oder Google (Google Play) abgewickelt. Wir erhalten nie deine Kartendaten.",
+        "Um Käufe zu prüfen und wiederherzustellen, nutzen wir RevenueCat, einen Dienst zur Abo-Verwaltung. Wenn du Kaufoptionen ansiehst, Pro kaufst oder wiederherstellst, erhält RevenueCat die Kennung deines Kontos (eine zufällige ID, nicht deinen Namen oder deine E-Mail-Adresse, damit dein Pro-Zugang deinem Konto folgt), Kauf- und Transaktionsinformationen vom Store sowie grundlegende technische Informationen wie Gerätetyp, Betriebssystem, App-Version, Land/Region und IP-Adresse. Diese Informationen werden nur verwendet, um deinen Pro-Zugang bereitzustellen und zu prüfen. Unser Server fragt RevenueCat, ob dein Konto Pro hat, um die monatlichen KI-Limits anzuwenden (Abschnitt 9). RevenueCat erhält weder deine Trainings, Körperdaten, Fotos, Gesundheitsdaten noch dein Ernährungstagebuch. Siehe die Datenschutzerklärung von RevenueCat unter https://www.revenuecat.com/privacy, die von Apple unter https://www.apple.com/legal/privacy/ und die von Google unter https://policies.google.com/privacy.",
+        "Limits der kostenlosen Version löschen nie deine Daten. Alles über einem Limit bleibt auf deinem Gerät – zum Beispiel werden Trainings, die älter als 30 Tage sind, in der kostenlosen Version ausgeblendet und mit Pro wieder angezeigt."
+      ]
+    },
+    {
+      "heading": "9. KI-Coach und KI-Essensscanner (optional)",
+      "paragraphs": [
+        "Der KI-Coach beantwortet Fragen zu deinem Training und deiner Ernährung, und der KI-Essensscanner schätzt die Lebensmittel und Nährstoffe auf einem Mahlzeitenfoto. Beide sind optional und laufen nur, wenn du eine Frage stellst oder ein Foto zum Scannen auswählst. Im Hintergrund wird nichts gesendet.",
+        "Wenn du dem KI-Coach eine Frage stellst, sendet die App deine Frage und eine kurze Zusammenfassung, die sie auf deinem Gerät erstellt, an unseren Server:"
+      ],
+      "bullets": [
+        "dein Ziel, deine Erfahrungsstufe und deine Trainingstage pro Woche;",
+        "die Anzahl der Trainings in den letzten 4 Wochen, die wöchentlichen Sätze pro Muskelgruppe und bis zu 5 Übungen mit ihrer Kraftveränderung in Prozent;",
+        "deine durchschnittliche Proteinzufuhr und dein Proteinziel, deine Körpergewichtsveränderung über 30 Tage sowie die heutigen Kalorien, Makronährstoffe und das Wasser im Vergleich zu deinen Zielen;",
+        "Alter, Geschlecht, Größe sowie aktuelles und Zielkörpergewicht, falls du sie eingegeben hast (das Körpergewicht kann aus Apple Health importierte Einträge enthalten);",
+        "Tipps, die die App dir bereits gezeigt hat (als kurze Codes)."
+      ],
+      "after": [
+        "Die Zusammenfassung enthält nie deinen Namen, deine E-Mail-Adresse, dein Geburtsdatum, deine Trainings- oder Ernährungstagebucheinträge oder deine Fotos. Wenn du den KI-Essensscanner nutzt, sendet die App das von dir ausgewählte Mahlzeitenfoto.",
+        "Unser Server sendet die Anfrage an Anthropic (Claude API), den KI-Anbieter, der als unser Dienstleister (Auftragsverarbeiter) handelt, und gibt die Antwort an die App zurück. Gemäß seinen kommerziellen Bedingungen verwendet Anthropic diese Daten nicht zum Training seiner Modelle. Siehe die Datenschutzerklärung von Anthropic unter https://www.anthropic.com/legal/privacy.",
+        "Wir speichern deine Fragen, Zusammenfassungen, Fotos oder die Antworten nicht auf unserem Server. Wir speichern nur, wie viele KI-Anfragen dein Konto pro Monat gestellt hat, um die monatlichen Limits deines Tarifs anzuwenden. KI-Antworten sind Schätzungen und allgemeine Informationen, keine medizinische oder Ernährungsberatung (Abschnitt 17)."
+      ]
+    },
+    {
+      "heading": "10. Einladungscodes (Empfehlungen)",
+      "paragraphs": [
+        "Wenn du Freunde einlädst oder den Einladungscode eines Freundes einlöst, speichert unser Server eine zufällige Kennung, die für diese Installation der App erstellt wurde, deinen Einladungscode, welcher Code auf welcher Installation eingelöst wurde, und die dafür ausgegebenen Store-Angebotscodes. Dafür werden weder dein Konto noch dein Name oder deine E-Mail-Adresse benötigt. Die App teilt unserem Server außerdem mit, ob sie unter iOS oder Android läuft, damit der Angebotscode in deinem Store funktioniert. Angebotscodes werden im App Store oder bei Google Play nach den Bedingungen von Apple bzw. Google eingelöst."
+      ]
+    },
+    {
+      "heading": "11. Shop (Affiliate-Links)",
+      "paragraphs": [
+        "Die Produktliste wird von unserem Server geladen; um die passenden Produkte anzuzeigen, sendet die App nur deine Sprache und Region. Produkte verlinken auf Partner-Websites. Das sind Affiliate-Links: Wenn du nach dem Öffnen eines Links etwas kaufst, kann der Partner uns eine Provision zahlen und erfahren, dass du von Vyntro kamst. Auf der Website des Partners gilt dessen eigene Datenschutzerklärung. Wir geben keine persönlichen Daten an Partner weiter."
+      ]
+    },
+    {
+      "heading": "12. Sicherungen und Exporte",
+      "paragraphs": [
+        "Du kannst eine Sicherungsdatei (JSON) oder Tabellendateien (CSV) exportieren. Diese Dateien enthalten deine persönlichen Daten, einschließlich Körper- und Ernährungsinformationen. Sie werden nur auf deinen Wunsch erstellt, und du entscheidest, wo du sie speicherst oder wohin du sie sendest (zum Beispiel Dateien, iCloud Drive, Google Drive oder E-Mail). Nach dem Export wird die Datei vom gewählten Dienst verarbeitet, und es gilt dessen Datenschutzerklärung. Fortschrittsfotos sind in Sicherungen nicht enthalten.",
+        "Das eigene Sicherungssystem deines Geräts (zum Beispiel iCloud-Backup oder Google-Sicherung) kann je nach Geräteeinstellungen die App-Daten von Vyntro einschließen."
+      ]
+    },
+    {
+      "heading": "13. Was wir nicht tun",
+      "bullets": [
+        "Kein Hochladen deiner Trainings-, Körper- oder Ernährungsdaten oder Fotos in dein Konto – es enthält nur deine Anmeldedaten. Eine Zusammenfassung oder ein Foto wird nur gesendet, wenn du die KI-Funktionen nutzt, und wird nicht gespeichert (Abschnitt 9).",
+        "Keine Analyse-, Absturzbericht- oder Werbe-SDKs.",
+        "Kein Tracking über Apps oder Websites hinweg und keine Datenhändler.",
+        "Kein Verkauf und keine Weitergabe deiner persönlichen Daten."
+      ]
+    },
+    {
+      "heading": "14. Aufbewahrung und Löschung",
+      "paragraphs": [
+        "Deine Daten bleiben auf deinem Gerät, bis du sie löschst. Du kannst einzelne Einträge in der App löschen, alles unter Profil → Daten & Sicherung → Alle Daten löschen entfernen oder die App deinstallieren, wodurch ihre lokalen Daten entfernt werden. Dein Kontoeintrag bleibt auf unserem Server, bis du das Konto in der App löschst (Profil → Konto → Konto löschen); dabei werden auch alle Vyntro-Daten auf deinem Gerät gelöscht. Da wir keine Kopien deiner Trainings-, Körper- oder Ernährungsdaten auf Servern speichern, können wir gelöschte Daten nicht für dich wiederherstellen – exportiere eine Sicherung, wenn du sie behalten möchtest. Die Anzahl der KI-Anfragen wird pro Monat gespeichert und mit deinem Konto gelöscht. Einträge zu Einladungscodes werden aufbewahrt, solange das Einladungsprogramm läuft; du kannst ihre Löschung unter {contactEmail} beantragen."
+      ]
+    },
+    {
+      "heading": "15. Deine Wahlmöglichkeiten und Rechte",
+      "paragraphs": [
+        "Du kannst deine Daten jederzeit direkt in der App ansehen, korrigieren, exportieren und löschen. Für die Nutzung der App ist ein Konto erforderlich. Optionale Funktionen – Apple Health, Erinnerungen, Fortschrittsfotos, Käufe und die KI-Funktionen – werden nur verwendet, wenn du sie aktivierst. Du kannst dein Konto jederzeit unter Profil → Konto → Konto löschen löschen. Je nach deinem Wohnort (zum Beispiel nach DSGVO oder CCPA) hast du möglicherweise das Recht auf Auskunft, Berichtigung, Löschung oder Übertragbarkeit deiner personenbezogenen Daten. Da diese Daten auf deinem Gerät liegen, kannst du diese Rechte in der App ausüben; bei Fragen zu Kontodaten auf unserem Server oder zu Kaufdaten bei RevenueCat oder den App-Stores kontaktiere uns unter {contactEmail}."
+      ]
+    },
+    {
+      "heading": "16. Kinder",
+      "paragraphs": [
+        "Vyntro richtet sich nicht an Kinder unter 13 Jahren und ist nicht für deren Nutzung bestimmt."
+      ]
+    },
+    {
+      "heading": "17. Hinweis zu Gesundheitsinformationen",
+      "paragraphs": [
+        "Vyntro dient dem allgemeinen Fitness-Tracking. Es ist kein Medizinprodukt und bietet keine medizinische Beratung. Kalorien- und Makrowerte sind Schätzungen."
+      ]
+    },
+    {
+      "heading": "18. Änderungen dieser Erklärung",
+      "paragraphs": [
+        "Wenn wir ändern, wie Vyntro mit Informationen umgeht, aktualisieren wir diese Erklärung und ihr Gültigkeitsdatum und beschreiben wesentliche Änderungen in den Versionshinweisen der App."
+      ]
+    },
+    {
+      "heading": "19. Kontakt",
+      "paragraphs": [
+        "Fragen oder Anliegen: {contactEmail}."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+import type { Translation } from '../../en';
+
+export const report: Translation['report'] = {
+  title: 'Тижневий звіт',
+  prevWeek: 'Попередній тиждень',
+  nextWeek: 'Наступний тиждень',
+  weekOf: 'Тиждень з {{date}}',
+  workouts: 'Тренування',
+  trainingTime: 'Час тренувань',
+  duration: '{{h}} год {{m}} хв',
+  workingSets: 'Робочі підходи',
+  muscles: 'Треновані групи мʼязів',
+  avgProtein: 'Середній білок',
+  avgProteinValue: '{{value}} г / день · записаних днів: {{days}}',
+  noFood: 'Цього тижня їжу не записано.',
+  weight: 'Зміна ваги тіла',
+  notEnoughWeight: 'Цього тижня замало зважувань.',
+  prs: 'Особисті рекорди',
+  improved: 'Найкращі результати',
+  focus: 'На наступний тиждень',
+  noFocus: 'Нічого особливого — продовжуйте за планом.',
+  none: 'Поки немає',
+  detailedTitle: 'Детальний тижневий звіт',
+  detailedBody: 'Дивіться, які групи мʼязів ви тренували, найкращі результати й на чому зосередитися наступного тижня.',
+};

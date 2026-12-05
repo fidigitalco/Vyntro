@@ -1,0 +1,25 @@
+import type { Translation } from '../../en';
+
+export const report: Translation['report'] = {
+  title: '週間レポート',
+  prevWeek: '前の週',
+  nextWeek: '次の週',
+  weekOf: '{{date}}の週',
+  workouts: 'ワークアウト',
+  trainingTime: 'トレーニング時間',
+  duration: '{{h}}時間{{m}}分',
+  workingSets: '本セット',
+  muscles: '鍛えた筋群',
+  avgProtein: '平均タンパク質',
+  avgProteinValue: '1日{{value}} g · 記録{{days}}日',
+  noFood: '今週は食事の記録がありません。',
+  weight: '体重の変化',
+  notEnoughWeight: '今週は体重の記録が足りません。',
+  prs: '自己ベスト',
+  improved: 'ベスト記録',
+  focus: '来週に向けて',
+  noFocus: '特に目立つ点はありません。このままプランを続けましょう。',
+  none: 'まだありません',
+  detailedTitle: '詳細な週間レポート',
+  detailedBody: '鍛えた筋群、ベスト記録、来週の重点ポイントを確認できます。',
+};

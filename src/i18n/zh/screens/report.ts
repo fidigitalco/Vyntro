@@ -1,0 +1,25 @@
+import type { Translation } from '../../en';
+
+export const report: Translation['report'] = {
+  title: '周报',
+  prevWeek: '上一周',
+  nextWeek: '下一周',
+  weekOf: '{{date}} 当周',
+  workouts: '训练',
+  trainingTime: '训练时间',
+  duration: '{{h}} 小时 {{m}} 分钟',
+  workingSets: '正式组',
+  muscles: '训练的肌群',
+  avgProtein: '平均蛋白质',
+  avgProteinValue: '{{value}} g / 天 · {{days}} 个记录日',
+  noFood: '本周没有饮食记录。',
+  weight: '体重变化',
+  notEnoughWeight: '本周称重记录不足。',
+  prs: '个人纪录',
+  improved: '最佳成绩',
+  focus: '下周重点',
+  noFocus: '没有特别需要注意的，继续按计划训练。',
+  none: '暂无',
+  detailedTitle: '详细周报',
+  detailedBody: '查看你训练的肌群、最佳成绩和下周重点。',
+};

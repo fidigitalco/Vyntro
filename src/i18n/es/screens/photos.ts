@@ -1,0 +1,27 @@
+import type { Translation } from '../../en';
+
+export const photos: Translation['photos'] = {
+  title: 'Fotos de progreso',
+  subtitle: 'Privadas — guardadas solo en este dispositivo',
+  permissionTitle: 'Se necesita permiso',
+  permissionCamera: 'Permite el acceso a la cámara en Ajustes para añadir fotos de progreso.',
+  permissionLibrary: 'Permite el acceso a la fototeca en Ajustes para añadir fotos de progreso.',
+  couldNotAdd: 'No se pudo añadir la foto',
+  deleteTitle: '¿Eliminar foto?',
+  deleteBody: 'Se quitará de este dispositivo.',
+  take: 'Tomar foto',
+  fromLibrary: 'De la galería',
+  privacyNote: 'Las fotos se copian al almacenamiento privado de la app y nunca se suben. Una luz y pose similares hacen que las comparaciones sean más justas.',
+  all: 'Todas las fotos',
+  longPressHint: 'Mantén pulsadas dos fotos para compararlas',
+  empty: 'Aún no hay fotos.',
+  photoA11y: 'Foto de progreso {{date}} {{pose}}',
+  sideBySide: 'Lado a lado',
+  gateTitle: 'Comparación de fotos',
+  gateDescription: 'Compara dos fotos de progreso lado a lado.',
+  compareHint: 'Mantén pulsadas dos fotos de arriba para compararlas.',
+  count: '{{count}} / {{limit}} fotos',
+  limitTitle: 'Límite de fotos alcanzado',
+  limitBody: 'La versión gratuita incluye {{limit}} fotos de progreso. Elimina una foto o pasa a Pro para tener más.',
+  limitProBody: 'Llegaste a {{limit}} fotos. Elimina fotos antiguas para añadir nuevas.',
+};

@@ -1,0 +1,25 @@
+import type { Translation } from '../../en';
+
+export const report: Translation['report'] = {
+  title: 'Wochenbericht',
+  prevWeek: 'Vorherige Woche',
+  nextWeek: 'Nächste Woche',
+  weekOf: 'Woche vom {{date}}',
+  workouts: 'Trainings',
+  trainingTime: 'Trainingszeit',
+  duration: '{{h}} Std. {{m}} Min.',
+  workingSets: 'Arbeitssätze',
+  muscles: 'Trainierte Muskelgruppen',
+  avgProtein: 'Durchschnittliches Protein',
+  avgProteinValue: '{{value}} g / Tag · {{days}} erfasste Tage',
+  noFood: 'Diese Woche kein Essen eingetragen.',
+  weight: 'Gewichtsveränderung',
+  notEnoughWeight: 'Diese Woche nicht genug Wiegungen.',
+  prs: 'Persönliche Rekorde',
+  improved: 'Beste Ergebnisse',
+  focus: 'Für nächste Woche',
+  noFocus: 'Nichts Auffälliges – bleib einfach bei deinem Plan.',
+  none: 'Noch keine',
+  detailedTitle: 'Ausführlicher Wochenbericht',
+  detailedBody: 'Sieh, welche Muskelgruppen du trainiert hast, deine besten Ergebnisse und Schwerpunkte für nächste Woche.',
+};

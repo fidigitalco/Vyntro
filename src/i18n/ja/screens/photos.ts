@@ -1,0 +1,27 @@
+import type { Translation } from '../../en';
+
+export const photos: Translation['photos'] = {
+  title: '進捗写真',
+  subtitle: '非公開・このデバイスにのみ保存',
+  permissionTitle: '許可が必要です',
+  permissionCamera: '進捗写真を追加するには、設定でカメラへのアクセスを許可してください。',
+  permissionLibrary: '進捗写真を追加するには、設定で写真ライブラリへのアクセスを許可してください。',
+  couldNotAdd: '写真を追加できませんでした',
+  deleteTitle: '写真を削除しますか？',
+  deleteBody: 'このデバイスから削除されます。',
+  take: '写真を撮る',
+  fromLibrary: 'ライブラリから',
+  privacyNote: '写真はアプリ専用の保存領域にコピーされ、アップロードされることはありません。同じ照明とポーズで撮ると比較しやすくなります。',
+  all: 'すべての写真',
+  longPressHint: '2枚の写真を長押しして比較',
+  empty: 'まだ写真がありません。',
+  photoA11y: '進捗写真 {{date}} {{pose}}',
+  sideBySide: '並べて比較',
+  gateTitle: '写真の比較',
+  gateDescription: '2枚の進捗写真を並べて比較できます。',
+  compareHint: '上の写真を2枚長押しすると比較できます。',
+  count: '{{count}} / {{limit}}枚',
+  limitTitle: '写真の上限に達しました',
+  limitBody: '無料版では進捗写真を{{limit}}枚まで保存できます。写真を削除するか、Proにアップグレードしてください。',
+  limitProBody: '写真が{{limit}}枚に達しました。新しい写真を追加するには古い写真を削除してください。',
+};

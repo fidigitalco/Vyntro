@@ -1,0 +1,27 @@
+import type { Translation } from '../../en';
+
+export const photos: Translation['photos'] = {
+  title: '进度照片',
+  subtitle: '私密，只保存在此设备上',
+  permissionTitle: '需要权限',
+  permissionCamera: '请在设置中允许访问相机，以添加进度照片。',
+  permissionLibrary: '请在设置中允许访问照片图库，以添加进度照片。',
+  couldNotAdd: '无法添加照片',
+  deleteTitle: '删除照片？',
+  deleteBody: '它将从此设备中移除。',
+  take: '拍照',
+  fromLibrary: '从图库选择',
+  privacyNote: '照片会复制到应用的私有存储中，绝不会上传。相似的光线和姿势能让对比更准确。',
+  all: '所有照片',
+  longPressHint: '长按两张照片进行对比',
+  empty: '还没有照片。',
+  photoA11y: '进度照片 {{date}} {{pose}}',
+  sideBySide: '并排对比',
+  gateTitle: '照片对比',
+  gateDescription: '并排对比两张进度照片。',
+  compareHint: '长按上方两张照片进行对比。',
+  count: '{{count}} / {{limit}} 张照片',
+  limitTitle: '已达照片上限',
+  limitBody: '免费版包含 {{limit}} 张进度照片。删除一张照片或升级 Pro 以添加更多。',
+  limitProBody: '你已达到 {{limit}} 张照片。删除较旧的照片以添加新照片。',
+};

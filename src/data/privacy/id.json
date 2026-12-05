@@ -1,0 +1,184 @@
+{
+  "title": "Kebijakan Privasi Vyntro",
+  "effectiveDate": "December 3, 2026",
+  "effectiveLabel": "Berlaku sejak",
+  "developerName": "Fabo Soft",
+  "contactEmail": "info@fabo-soft.com",
+  "intro": "Vyntro adalah aplikasi pencatat kebugaran yang bekerja offline dan menyimpan informasi Anda di perangkat. Kebijakan ini menjelaskan informasi apa yang ditangani aplikasi, di mana disimpan, dan pilihan yang Anda miliki. Singkatnya: Anda perlu akun untuk memakai aplikasi, tetapi data latihan, tubuh, dan nutrisi tetap di perangkat Anda dan tidak diunggah ke akun tersebut. Hanya saat Anda memakai pelatih AI atau pemindai makanan AI, ringkasan singkat atau foto dikirim untuk menjawab permintaan Anda (bagian 9); tidak ada iklan dan tidak ada pelacakan. Data latihan, tubuh, dan nutrisi tetap di perangkat Anda kecuali Anda memilih untuk mengekspor atau membagikannya.",
+  "sections": [
+    {
+      "heading": "1. Siapa kami",
+      "paragraphs": [
+        "Vyntro dikembangkan oleh {developerName} (“kami”). Anda bisa menghubungi kami di {contactEmail}."
+      ]
+    },
+    {
+      "heading": "2. Informasi yang disimpan di perangkat Anda",
+      "paragraphs": [
+        "Saat Anda memakai Vyntro, informasi berikut disimpan secara lokal di penyimpanan pribadi aplikasi di perangkat Anda:"
+      ],
+      "bullets": [
+        "Profil dan tujuan: tujuan latihan, tingkat pengalaman, hari latihan, alat, satuan pilihan, dan — hanya jika Anda mengisinya — usia (disimpan sebagai tahun lahir), tinggi, jenis kelamin untuk rumus kalori, berat badan saat ini dan target, serta kelompok otot fokus.",
+        "Data latihan: program latihan, latihan yang dicatat, set, beban, repetisi, penilaian usaha opsional (RPE), dan latihan kustom.",
+        "Data tubuh: catatan berat badan dan ukuran tubuh yang Anda catat.",
+        "Foto progres: foto yang Anda pilih untuk ditambahkan disalin ke penyimpanan pribadi aplikasi.",
+        "Data nutrisi: target harian, makanan yang Anda buat, dan catatan makanan Anda.",
+        "Pengaturan aplikasi: seperti pengingat, satuan, dan preferensi tampilan."
+      ],
+      "after": [
+        "Informasi ini tidak dikirim kepada kami atau ke server mana pun yang kami operasikan atau dioperasikan atas nama kami, meskipun Anda masuk ke akun. Kami tidak bisa melihatnya, dan kami tidak menjual, menyewakan, atau memakainya untuk iklan. Satu-satunya pengecualian adalah pelatih AI dan pemindai makanan AI: saat Anda memakainya, informasi yang dijelaskan di bagian 9 dikirim untuk menjawab permintaan Anda."
+      ]
+    },
+    {
+      "heading": "3. Akun Anda",
+      "paragraphs": [
+        "Untuk memakai Vyntro Anda perlu akun. Saat pertama kali dibuka, setelah tur pengenalan singkat, Anda mendaftar atau masuk dengan Apple (“Masuk dengan Apple”), Google, atau alamat email dan kata sandi.",
+        "Akun disimpan di server milik Vyntro sendiri, yang kami operasikan sendiri. Yang disimpan di sana:"
+      ],
+      "bullets": [
+        "alamat email akun Anda (dengan Masuk dengan Apple, ini bisa berupa alamat relay pribadi dari Apple);",
+        "pengenal pengguna dan metode masuk yang Anda pakai;",
+        "nama Anda, hanya jika Anda masuk dengan Apple atau Google dan penyedia membagikannya;",
+        "untuk masuk dengan email, kata sandi Anda — hanya disimpan sebagai hash. Kami tidak pernah melihat kata sandi Anda."
+      ],
+      "after": [
+        "Data latihan, tubuh, dan nutrisi serta foto progres Anda tidak diunggah ke akun; semuanya tetap di perangkat Anda. Jika Anda mengaktifkan cadangan iCloud (bagian 4), salinannya disimpan di penyimpanan iCloud pribadi Anda sendiri — tidak pernah di server kami.",
+        "Server kami juga memproses alamat IP dan informasi dasar permintaan untuk menjaga keamanan layanan, misalnya untuk memblokir percobaan masuk gagal yang berulang. Log teknis ini hanya disimpan sebentar.",
+        "Jika Anda masuk dengan Apple atau Google, perusahaan tersebut memproses proses masuk berdasarkan kebijakan privasinya sendiri (Apple: https://www.apple.com/legal/privacy/, Google: https://policies.google.com/privacy).",
+        "Keluar (Log out) tidak pernah menghapus data di perangkat Anda. Jika akun lain masuk di perangkat yang sama, aplikasi lebih dulu meminta Anda menghapus data akun sebelumnya di perangkat sebelum melanjutkan, sehingga satu akun tidak pernah melihat data akun lain. Anda bisa menghapus akun di aplikasi melalui Profil → Akun → Hapus akun; ini menghapus catatan akun Anda di server kami dan semua data Vyntro di perangkat Anda. Jika Anda hanya ingin menghapus data di perangkat, pakai Profil → Data & cadangan → Hapus semua data."
+      ]
+    },
+    {
+      "heading": "4. Cadangan iCloud dan Google Drive (opsional, iPhone)",
+      "paragraphs": [
+        "Di iPhone Anda bisa mengaktifkan cadangan otomatis ke iCloud Drive (harian, mingguan, atau bulanan) di Profil → Data & cadangan. Fitur ini mati secara default.",
+        "Saat aktif, Vyntro menyimpan file cadangan berisi profil, program, latihan, berat badan, ukuran tubuh, catatan makanan dan air, serta pengaturan aplikasi di iCloud Drive Anda sendiri (Files → iCloud Drive → Vyntro). 10 cadangan terbaru disimpan. Foto progres dan data Apple Health tidak termasuk.",
+        "File ini disimpan di akun iCloud Anda sendiri dan dihitung dalam kuota penyimpanan iCloud Anda. Kami tidak bisa melihatnya, dan file tersebut tidak pernah dikirim ke server kami. Kebijakan privasi Apple: https://www.apple.com/legal/privacy/.",
+        "Anda bisa mematikan cadangan otomatis kapan saja. File cadangan yang ada tetap di iCloud Drive sampai Anda menghapusnya di app Files atau di Pengaturan → [nama Anda] → iCloud → Kelola Penyimpanan → Vyntro. “Hapus akun” tidak menghapusnya.",
+        "Di iPhone Anda juga bisa menghubungkan Google Drive Anda sendiri di Profil → Data & cadangan dan mengaktifkan cadangan otomatis di sana (harian, mingguan, atau bulanan). Fitur ini mati sampai Anda menghubungkannya.",
+        "Google meminta izin Anda terlebih dahulu. Vyntro hanya mendapat akses ke file yang dibuatnya sendiri (folder “Vyntro”), bukan ke isi Drive lainnya, ditambah alamat email Google Anda agar aplikasi bisa menunjukkan akun mana yang terhubung. Token akses disimpan di Keychain aman perangkat ini. File cadangan berisi data yang sama dengan cadangan iCloud di atas, dikirim langsung dari perangkat Anda ke Google dan tidak pernah melewati server kami. Kebijakan privasi Google: https://policies.google.com/privacy.",
+        "“Putuskan” menghentikan pencadangan dan mencabut akses Vyntro di Google. File yang sudah ada di Drive tetap ada sampai Anda menghapusnya; Anda juga bisa mencabut akses Vyntro di https://myaccount.google.com/permissions."
+      ]
+    },
+    {
+      "heading": "5. Apple Health (opsional)",
+      "paragraphs": [
+        "Di iPhone Anda bisa memilih untuk menghubungkan Vyntro ke Apple Health. Fitur ini mati secara default dan Anda menentukan izin mana yang diberikan di layar izin sistem. Jika diaktifkan, Vyntro dapat:"
+      ],
+      "bullets": [
+        "menulis latihan yang selesai (sebagai Latihan Kekuatan, dengan waktu mulai dan selesai) ke Apple Health;",
+        "menulis catatan berat badan yang Anda catat di Vyntro ke Apple Health;",
+        "membaca sampel berat badan dari Apple Health dan menyimpannya di penyimpanan lokal Vyntro (maksimal satu per hari) agar tren berat badan Anda lengkap."
+      ],
+      "after": [
+        "Data yang diperoleh dari Apple Health tetap di perangkat Anda. Data tidak pernah diunggah ke server, tidak pernah dibagikan kepada pihak ketiga, dan tidak pernah dipakai untuk iklan, pemasaran, atau penambangan data. Anda bisa mematikan koneksi di Vyntro, dan mengubah atau mencabut izin kapan saja di app Kesehatan (Profil → App → Vyntro). Data yang sudah ditulis ke Apple Health tetap ada sampai Anda menghapusnya di app Kesehatan."
+      ]
+    },
+    {
+      "heading": "6. Kamera dan galeri foto",
+      "paragraphs": [
+        "Vyntro meminta akses kamera atau galeri foto hanya saat Anda memakai fitur yang membutuhkannya.",
+        "Foto progres: hanya foto yang Anda pilih yang disalin ke aplikasi. Foto tidak pernah diunggah.",
+        "Foto makanan (pemindai makanan AI): foto yang Anda ambil atau pilih dikirim ke server kami untuk perkiraan nutrisi, seperti dijelaskan di bagian 9. Foto tidak disimpan.",
+        "Pemindai barcode: kamera membaca barcode di perangkat; tidak ada gambar yang keluar dari ponsel Anda. Hanya nomor barcode yang dikirim ke Open Food Facts (world.openfoodfacts.org), database makanan terbuka dan gratis, untuk mencari nilai gizi produk. Tidak ada akun atau data pribadi yang ikut dikirim. Kebijakan privasi Open Food Facts: https://world.openfoodfacts.org/privacy. Produk yang Anda tambahkan disimpan di makanan Anda di perangkat ini, sehingga memindainya lagi bisa dilakukan offline."
+      ]
+    },
+    {
+      "heading": "7. Notifikasi",
+      "paragraphs": [
+        "Pengingat (hari latihan, timbang badan, catatan makanan) dan peringatan timer istirahat adalah notifikasi lokal yang dijadwalkan di perangkat Anda. Semuanya opsional dan mati secara default. Tidak ada layanan notifikasi push yang dipakai."
+      ]
+    },
+    {
+      "heading": "8. Pembelian (Vyntro Pro)",
+      "paragraphs": [
+        "Pembayaran untuk Vyntro Pro diproses oleh Apple (App Store) atau Google (Google Play). Kami tidak pernah menerima detail kartu pembayaran Anda.",
+        "Untuk memverifikasi dan memulihkan pembelian, kami memakai RevenueCat, layanan pengelolaan langganan. Saat Anda melihat opsi pembelian, membeli, atau memulihkan Pro, RevenueCat menerima pengenal akun Anda (ID acak, bukan nama atau alamat email Anda, agar akses Pro mengikuti akun Anda), informasi pembelian dan transaksi dari toko, serta informasi teknis dasar seperti jenis perangkat, sistem operasi, versi aplikasi, negara/wilayah, dan alamat IP. Informasi ini hanya dipakai untuk menyediakan dan memverifikasi akses Pro Anda. Server kami menanyakan ke RevenueCat apakah akun Anda memiliki Pro, untuk menerapkan batas AI bulanan (bagian 9). RevenueCat tidak menerima latihan, data tubuh, foto, data kesehatan, atau catatan makanan Anda. Lihat kebijakan privasi RevenueCat di https://www.revenuecat.com/privacy, Apple di https://www.apple.com/legal/privacy/, dan Google di https://policies.google.com/privacy.",
+        "Batas versi gratis tidak pernah menghapus data Anda. Apa pun yang melebihi batas tetap di perangkat Anda — misalnya, latihan yang lebih lama dari 30 hari disembunyikan di versi gratis dan ditampilkan lagi dengan Pro."
+      ]
+    },
+    {
+      "heading": "9. Pelatih AI dan pemindai makanan AI (opsional)",
+      "paragraphs": [
+        "Pelatih AI menjawab pertanyaan tentang latihan dan nutrisi Anda, dan pemindai makanan AI memperkirakan makanan dan zat gizi dalam foto makanan. Keduanya opsional dan hanya berjalan saat Anda mengajukan pertanyaan atau memilih foto untuk dipindai. Tidak ada yang dikirim di latar belakang.",
+        "Saat Anda bertanya kepada pelatih AI, aplikasi mengirim ke server kami pertanyaan Anda dan ringkasan singkat yang dibuat di perangkat Anda:"
+      ],
+      "bullets": [
+        "tujuan, tingkat pengalaman, dan hari latihan per minggu Anda;",
+        "jumlah latihan dalam 4 minggu terakhir, set mingguan per kelompok otot, dan hingga 5 gerakan beserta perubahan kekuatannya dalam persen;",
+        "rata-rata asupan protein dan target protein, perubahan berat badan selama 30 hari, serta kalori, makronutrien, dan air hari ini dibandingkan target Anda;",
+        "usia, jenis kelamin, tinggi, serta berat badan saat ini dan target, jika Anda mengisinya (berat badan bisa mencakup catatan yang diimpor dari Apple Health);",
+        "tips yang sudah ditampilkan aplikasi kepada Anda (sebagai kode singkat)."
+      ],
+      "after": [
+        "Ringkasan tidak pernah berisi nama, alamat email, tanggal lahir, catatan latihan atau makanan, maupun foto Anda. Saat Anda memakai pemindai makanan AI, aplikasi mengirim foto makanan yang Anda pilih.",
+        "Server kami mengirim permintaan ke Anthropic (Claude API), penyedia AI yang bertindak sebagai penyedia layanan (pemroses) kami, dan mengembalikan jawabannya ke aplikasi. Berdasarkan ketentuan komersialnya, Anthropic tidak memakai data ini untuk melatih modelnya. Lihat kebijakan privasi Anthropic di https://www.anthropic.com/legal/privacy.",
+        "Kami tidak menyimpan pertanyaan, ringkasan, foto, atau jawaban Anda di server kami. Kami hanya menyimpan berapa banyak permintaan AI yang dibuat akun Anda setiap bulan, untuk menerapkan batas bulanan paket Anda. Jawaban AI adalah perkiraan dan informasi umum, bukan nasihat medis atau gizi (bagian 17)."
+      ]
+    },
+    {
+      "heading": "10. Kode undangan (referral)",
+      "paragraphs": [
+        "Jika Anda mengundang teman atau menukarkan kode undangan teman, server kami menyimpan pengenal acak yang dibuat untuk instalasi aplikasi ini, kode undangan Anda, kode mana yang ditukarkan di instalasi mana, dan kode penawaran toko yang diberikan untuknya. Ini tidak membutuhkan akun, nama, atau alamat email Anda. Aplikasi juga memberi tahu server kami apakah berjalan di iOS atau Android, agar kode penawaran berfungsi di toko Anda. Kode penawaran ditukarkan di App Store atau Google Play berdasarkan ketentuan Apple atau Google."
+      ]
+    },
+    {
+      "heading": "11. Toko (tautan afiliasi)",
+      "paragraphs": [
+        "Daftar produk dimuat dari server kami; untuk menampilkan produk yang tepat, aplikasi hanya mengirim bahasa dan wilayah Anda. Produk menautkan ke situs web mitra. Ini adalah tautan afiliasi: jika Anda membeli sesuatu setelah membukanya, mitra dapat membayar komisi kepada kami dan dapat mengetahui bahwa Anda datang dari Vyntro. Kebijakan privasi mitra sendiri berlaku di situs webnya. Kami tidak membagikan data pribadi Anda kepada mitra."
+      ]
+    },
+    {
+      "heading": "12. Cadangan dan ekspor",
+      "paragraphs": [
+        "Anda bisa mengekspor file cadangan (JSON) atau file spreadsheet (CSV). File ini berisi data pribadi Anda, termasuk informasi tubuh dan nutrisi. File hanya dibuat saat Anda memintanya, dan Anda yang memilih tempat menyimpan atau mengirimnya (misalnya Files, iCloud Drive, Google Drive, atau email). Setelah diekspor, file ditangani oleh layanan yang Anda pilih dan kebijakan privasi layanan tersebut yang berlaku. Foto progres tidak termasuk dalam cadangan.",
+        "Sistem cadangan bawaan perangkat Anda (misalnya Cadangan iCloud atau cadangan Google) dapat mencakup data aplikasi Vyntro, tergantung pengaturan perangkat Anda."
+      ]
+    },
+    {
+      "heading": "13. Yang tidak kami lakukan",
+      "bullets": [
+        "Tidak mengunggah data latihan, tubuh, nutrisi, atau foto Anda ke akun — akun hanya menyimpan detail masuk Anda. Ringkasan atau foto hanya dikirim saat Anda memakai fitur AI, dan tidak disimpan (bagian 9).",
+        "Tidak ada SDK analitik, pelaporan crash, atau iklan.",
+        "Tidak ada pelacakan lintas aplikasi atau situs web, dan tidak ada pialang data.",
+        "Tidak menjual atau membagikan data pribadi Anda."
+      ]
+    },
+    {
+      "heading": "14. Penyimpanan dan penghapusan",
+      "paragraphs": [
+        "Data Anda tetap di perangkat sampai Anda menghapusnya. Anda bisa menghapus catatan satu per satu di aplikasi, menghapus semuanya di Profil → Data & cadangan → Hapus semua data, atau mencopot aplikasi, yang menghapus data lokalnya. Catatan akun Anda disimpan di server kami sampai Anda menghapus akun di aplikasi (Profil → Akun → Hapus akun), yang juga menghapus semua data Vyntro di perangkat Anda. Karena kami tidak menyimpan salinan data latihan, tubuh, atau nutrisi Anda di server, kami tidak bisa memulihkan data yang terhapus — ekspor cadangan jika ingin menyimpannya. Jumlah permintaan AI disimpan per bulan dan dihapus bersama akun Anda. Catatan kode undangan disimpan selama program undangan berjalan; Anda bisa meminta kami menghapusnya di {contactEmail}."
+      ]
+    },
+    {
+      "heading": "15. Pilihan dan hak Anda",
+      "paragraphs": [
+        "Anda bisa melihat, memperbaiki, mengekspor, dan menghapus data langsung di aplikasi kapan saja. Akun diperlukan untuk memakai aplikasi. Fitur opsional — Apple Health, pengingat, foto progres, pembelian, dan fitur AI — hanya dipakai jika Anda mengaktifkannya. Anda bisa menghapus akun kapan saja di Profil → Akun → Hapus akun. Tergantung tempat tinggal Anda (misalnya berdasarkan GDPR atau CCPA), Anda mungkin berhak mengakses, memperbaiki, menghapus, atau memindahkan data pribadi Anda. Karena data ini disimpan di perangkat Anda, Anda bisa menggunakan hak tersebut di aplikasi; untuk pertanyaan tentang data akun di server kami atau data pembelian yang disimpan oleh RevenueCat atau toko aplikasi, hubungi kami di {contactEmail}."
+      ]
+    },
+    {
+      "heading": "16. Anak-anak",
+      "paragraphs": [
+        "Vyntro tidak ditujukan untuk anak di bawah 13 tahun dan tidak dimaksudkan untuk dipakai oleh mereka."
+      ]
+    },
+    {
+      "heading": "17. Penafian informasi kesehatan",
+      "paragraphs": [
+        "Vyntro untuk pencatatan kebugaran umum. Aplikasi ini bukan perangkat medis dan tidak memberikan nasihat medis. Angka kalori dan makro adalah perkiraan."
+      ]
+    },
+    {
+      "heading": "18. Perubahan kebijakan ini",
+      "paragraphs": [
+        "Jika kami mengubah cara Vyntro menangani informasi, kami akan memperbarui kebijakan ini beserta tanggal berlakunya, dan menjelaskan perubahan penting di catatan rilis aplikasi."
+      ]
+    },
+    {
+      "heading": "19. Kontak",
+      "paragraphs": [
+        "Pertanyaan atau permintaan: {contactEmail}."
+      ]
+    }
+  ]
+}

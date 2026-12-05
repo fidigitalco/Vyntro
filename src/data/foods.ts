@@ -8,6 +8,8 @@
  * IDs are stable snake_case strings: never rename an existing id, only add new
  * ones, because logged entries may reference them.
  */
+import type { Lang } from '../i18n';
+import { EXTRA_FOOD_ALIASES, EXTRA_FOOD_NAMES, type ExtraFoodLang } from './foodNames';
 
 export type PortionKey =
   | 'piece'
@@ -24,7 +26,8 @@ export type PortionKey =
 
 export interface GenericFood {
   id: string; // stable snake_case, e.g. 'chicken_breast_cooked'
-  names: { en: string; ru: string; az: string; tr: string };
+  /** Display name in every app language. */
+  names: Record<Lang, string>;
   /** Extra search terms (all languages, lowercase), e.g. ['toyuq','tavuk','курица','chicken'] */
   aliases: string[];
   per100g: { kcal: number; protein: number; carbs: number; fat: number };
@@ -67,9 +70,15 @@ function food(
     const p = plain(n);
     if (p !== n.toLowerCase()) all.add(p);
   }
+  // The other app languages: translated names, and the words people type for this food.
+  const names = { en, ru, az, tr } as Record<Lang, string>;
+  for (const l of Object.keys(EXTRA_FOOD_NAMES) as ExtraFoodLang[]) {
+    names[l] = EXTRA_FOOD_NAMES[l][id] ?? en;
+    for (const a of EXTRA_FOOD_ALIASES[l][id] ?? []) all.add(a.toLowerCase());
+  }
   return {
     id,
-    names: { en, ru, az, tr },
+    names,
     aliases: [...all],
     per100g: { kcal, protein, carbs, fat },
     portions: portions.map(([key, grams]) => ({ key, grams })),

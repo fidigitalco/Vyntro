@@ -1,0 +1,25 @@
+import type { Translation } from '../../en';
+
+export const report: Translation['report'] = {
+  title: 'साप्ताहिक रिपोर्ट',
+  prevWeek: 'पिछला हफ़्ता',
+  nextWeek: 'अगला हफ़्ता',
+  weekOf: '{{date}} का हफ़्ता',
+  workouts: 'वर्कआउट',
+  trainingTime: 'ट्रेनिंग का समय',
+  duration: '{{h}} घं. {{m}} मि.',
+  workingSets: 'वर्किंग सेट',
+  muscles: 'ट्रेन किए गए मसल ग्रुप',
+  avgProtein: 'औसत प्रोटीन',
+  avgProteinValue: '{{value}} g / दिन · {{days}} दर्ज दिन',
+  noFood: 'इस हफ़्ते कोई खाना दर्ज नहीं।',
+  weight: 'शरीर के वज़न में बदलाव',
+  notEnoughWeight: 'इस हफ़्ते पर्याप्त वज़न एंट्री नहीं।',
+  prs: 'पर्सनल रिकॉर्ड',
+  improved: 'सबसे अच्छे नतीजे',
+  focus: 'अगले हफ़्ते के लिए',
+  noFocus: 'कुछ खास नहीं — अपने प्लान पर चलते रहें।',
+  none: 'अभी कोई नहीं',
+  detailedTitle: 'विस्तृत साप्ताहिक रिपोर्ट',
+  detailedBody: 'ट्रेन किए गए मसल ग्रुप, आपके सबसे अच्छे नतीजे और अगले हफ़्ते के फ़ोकस पॉइंट देखें।',
+};

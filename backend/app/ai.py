@@ -13,7 +13,11 @@ from .errors import ApiProblem
 
 log = logging.getLogger("vyntro.ai")
 
-LANG_NAMES = {"en": "English", "ru": "Russian", "az": "Azerbaijani", "tr": "Turkish"}
+LANG_NAMES = {
+    "en": "English", "ru": "Russian", "az": "Azerbaijani", "tr": "Turkish", "es": "Spanish", "pt": "Brazilian Portuguese",
+    "fr": "French", "de": "German", "it": "Italian", "pl": "Polish", "uk": "Ukrainian", "id": "Indonesian",
+    "zh": "Simplified Chinese", "ja": "Japanese", "ko": "Korean", "hi": "Hindi",
+}
 
 
 @lru_cache

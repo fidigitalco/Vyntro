@@ -3,11 +3,39 @@ import { currentLang, type Lang } from '../index';
 import { exercisesAz } from './az';
 import { exercisesRu } from './ru';
 import { exercisesTr } from './tr';
+import { exercisesEs } from './es';
+import { exercisesPt } from './pt';
+import { exercisesFr } from './fr';
+import { exercisesIt } from './it';
+import { exercisesDe } from './de';
+import { exercisesPl } from './pl';
+import { exercisesUk } from './uk';
+import { exercisesId } from './id';
+import { exercisesZh } from './zh';
+import { exercisesJa } from './ja';
+import { exercisesKo } from './ko';
+import { exercisesHi } from './hi';
 import type { ExerciseText, ExerciseTextMap } from './types';
 
 export type { ExerciseText };
 
-const MAPS: Record<Exclude<Lang, 'en'>, ExerciseTextMap> = { ru: exercisesRu, az: exercisesAz, tr: exercisesTr };
+const MAPS: Record<Exclude<Lang, 'en'>, ExerciseTextMap> = {
+  ru: exercisesRu,
+  az: exercisesAz,
+  tr: exercisesTr,
+  es: exercisesEs,
+  pt: exercisesPt,
+  fr: exercisesFr,
+  it: exercisesIt,
+  de: exercisesDe,
+  pl: exercisesPl,
+  uk: exercisesUk,
+  id: exercisesId,
+  zh: exercisesZh,
+  ja: exercisesJa,
+  ko: exercisesKo,
+  hi: exercisesHi,
+};
 
 /**
  * Name, instructions and safety notes of an exercise in the current language.

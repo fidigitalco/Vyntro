@@ -1,0 +1,25 @@
+import type { Translation } from '../../en';
+
+export const report: Translation['report'] = {
+  title: 'Laporan mingguan',
+  prevWeek: 'Minggu sebelumnya',
+  nextWeek: 'Minggu berikutnya',
+  weekOf: 'Minggu {{date}}',
+  workouts: 'Latihan',
+  trainingTime: 'Waktu latihan',
+  duration: '{{h}} j {{m}} mnt',
+  workingSets: 'Set kerja',
+  muscles: 'Kelompok otot yang dilatih',
+  avgProtein: 'Rata-rata protein',
+  avgProteinValue: '{{value}} g / hari · {{days}} hari tercatat',
+  noFood: 'Tidak ada makanan tercatat minggu ini.',
+  weight: 'Perubahan berat badan',
+  notEnoughWeight: 'Penimbangan minggu ini belum cukup.',
+  prs: 'Rekor pribadi',
+  improved: 'Hasil terbaik',
+  focus: 'Untuk minggu depan',
+  noFocus: 'Tidak ada yang menonjol — lanjutkan program Anda.',
+  none: 'Belum ada',
+  detailedTitle: 'Laporan mingguan detail',
+  detailedBody: 'Lihat kelompok otot yang dilatih, hasil terbaik, dan poin fokus untuk minggu depan.',
+};

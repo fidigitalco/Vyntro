@@ -2,7 +2,19 @@ import { en } from '../../i18n/en';
 import { az } from '../../i18n/az';
 import { ru } from '../../i18n/ru';
 import { tr } from '../../i18n/tr';
-import { pluralCategory, translateFor } from '../../i18n';
+import { es } from '../../i18n/es';
+import { pt } from '../../i18n/pt';
+import { fr } from '../../i18n/fr';
+import { it as itDict } from '../../i18n/it';
+import { de } from '../../i18n/de';
+import { pl } from '../../i18n/pl';
+import { uk } from '../../i18n/uk';
+import { id } from '../../i18n/id';
+import { zh } from '../../i18n/zh';
+import { ja } from '../../i18n/ja';
+import { ko } from '../../i18n/ko';
+import { hi } from '../../i18n/hi';
+import { pluralCategory, translateFor, type Lang } from '../../i18n';
 
 type Node = string | { [k: string]: Node };
 
@@ -40,6 +52,10 @@ const SAME_AS_EN_OK = new Set([
   'water.ml',
   'water.ofTarget',
   'water.add',
+  // Spelled the same in some languages: "in 5 min" (it), "Name (optional)", "Pro · Lifetime" (de).
+  'summary.inMinutes',
+  'account.name',
+  'profile.tier.lifetime',
 ]);
 const isFormattingOnly = (s: string) => !/[A-Za-z]{3,}/.test(s.replace(/\{\{\w+\}\}/g, ''));
 /** Single words can legitimately be the same in another language (Protein, Plan, Kettlebell); whole phrases can't. */
@@ -52,6 +68,18 @@ describe.each([
   ['ru', ru],
   ['az', az],
   ['tr', tr],
+  ['es', es],
+  ['pt', pt],
+  ['fr', fr],
+  ['it', itDict],
+  ['de', de],
+  ['pl', pl],
+  ['uk', uk],
+  ['id', id],
+  ['zh', zh],
+  ['ja', ja],
+  ['ko', ko],
+  ['hi', hi],
 ] as const)('%s translation', (lang, dict) => {
   const entries = leaves(dict as unknown as Node);
 
@@ -77,7 +105,8 @@ describe.each([
     const bad: string[] = [];
     for (const [k, v] of entries) {
       if (typeof v === 'string') continue;
-      const forms = lang === 'ru' ? ['one', 'few', 'many'] : ['other'];
+      // Every category this language's rule can pick, for whole and fractional counts.
+      const forms = [...new Set([0, 1, 2, 3, 5, 11, 21, 22, 25, 101, 1.5].map((n) => pluralCategory(lang as Lang, n)))];
       for (const f of forms) if (typeof (v as Record<string, string>)[f] !== 'string' || !(v as Record<string, string>)[f].trim()) bad.push(`${k}.${f}`);
     }
     expect(bad).toEqual([]);

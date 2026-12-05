@@ -1,0 +1,35 @@
+import type { Translation } from '../../en';
+
+export const measurements: Translation['measurements'] = {
+  title: 'Pomiary',
+  subtitle: 'Pomiary centymetrem, które robisz sam',
+  logToday: 'Zapisz dziś',
+  fillHint: 'Wypełnij te, które zmierzyłeś. Mierz w tym samym miejscu i o tej samej porze, by wyniki były porównywalne.',
+  save: 'Zapisz pomiary',
+  history: 'Historia',
+  historyCount: {
+    one: '{{count}} dzień pomiarów',
+    few: '{{count}} dni pomiarów',
+    many: '{{count}} dni pomiarów',
+    other: '{{count}} dnia pomiarów',
+  },
+  empty: 'Brak pomiarów.',
+  deleteDay: 'Usuń {{date}}',
+  deleteConfirm: 'Usunąć pomiary z {{date}}?',
+  siteValue: '{{site}} {{value}}',
+  compareTitle: 'Porównanie i trendy',
+  gateTitle: 'Porównanie pomiarów',
+  gateDescription: 'Porównaj dowolne dwie daty obok siebie i zobacz trend dla każdego miejsca.',
+  needTwo: 'Zapisz co najmniej dwa dni, by porównać.',
+  from: 'Od',
+  to: 'Do',
+  trend: '{{site}} — trend',
+  freeCount: {
+    one: '{{count}} z {{limit}} dni pomiarów w wersji darmowej',
+    few: '{{count}} z {{limit}} dni pomiarów w wersji darmowej',
+    many: '{{count}} z {{limit}} dni pomiarów w wersji darmowej',
+    other: '{{count}} z {{limit}} dni pomiarów w wersji darmowej',
+  },
+  limitTitle: 'Osiągnięto limit pomiarów',
+  limitBody: 'Wersja darmowa obejmuje {{limit}} dni pomiarów. Zapisane pomiary zostają. Przejdź na Pro, by mieć nielimitowane pomiary, lub usuń stary dzień.',
+};

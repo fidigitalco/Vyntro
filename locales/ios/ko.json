@@ -1,0 +1,7 @@
+{
+  "CFBundleDisplayName": "Vyntro",
+  "NSCameraUsageDescription": "Vyntro는 진행 사진을 찍거나, 영양 정보 추정을 위해 식사 사진을 찍거나, 식품 바코드를 스캔할 때 카메라를 사용해요. 진행 사진은 이 기기에만 저장돼요.",
+  "NSPhotoLibraryUsageDescription": "Vyntro는 진행 사진이나 식사 사진을 고를 때 사진 보관함을 열어요. 진행 사진은 이 기기에만 저장돼요.",
+  "NSHealthShareUsageDescription": "Vyntro는 체중 추세를 최신으로 유지하기 위해 Apple 건강 앱에서 체중을 읽어요. 이 기능을 켠 경우에만 해당돼요.",
+  "NSHealthUpdateUsageDescription": "Vyntro는 완료한 근력 운동과 기록한 체중을 Apple 건강 앱에 저장해요. 이 기능을 켠 경우에만 해당돼요."
+}

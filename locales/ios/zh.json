@@ -1,0 +1,7 @@
+{
+  "CFBundleDisplayName": "Vyntro",
+  "NSCameraUsageDescription": "当你拍摄进度照片、拍摄餐食以估算营养或扫描食品条形码时，Vyntro 会使用相机。进度照片保留在此设备上。",
+  "NSPhotoLibraryUsageDescription": "当你选择进度照片或餐食照片时，Vyntro 会打开你的照片图库。进度照片保留在此设备上。",
+  "NSHealthShareUsageDescription": "Vyntro 从 Apple 健康读取你的体重，使体重趋势保持最新。仅在你开启此功能时。",
+  "NSHealthUpdateUsageDescription": "Vyntro 将你完成的力量训练和记录的体重保存到 Apple 健康。仅在你开启此功能时。"
+}

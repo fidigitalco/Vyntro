@@ -1,0 +1,27 @@
+import type { Translation } from '../../en';
+
+export const photos: Translation['photos'] = {
+  title: '진행 사진',
+  subtitle: '비공개 — 이 기기에만 저장',
+  permissionTitle: '권한 필요',
+  permissionCamera: '진행 사진을 추가하려면 설정에서 카메라 접근을 허용하세요.',
+  permissionLibrary: '진행 사진을 추가하려면 설정에서 사진 보관함 접근을 허용하세요.',
+  couldNotAdd: '사진을 추가할 수 없어요',
+  deleteTitle: '사진을 삭제할까요?',
+  deleteBody: '이 기기에서 삭제돼요.',
+  take: '사진 찍기',
+  fromLibrary: '보관함에서',
+  privacyNote: '사진은 앱의 비공개 저장소에 복사되며 절대 업로드되지 않아요. 비슷한 조명과 자세로 찍으면 더 정확하게 비교할 수 있어요.',
+  all: '모든 사진',
+  longPressHint: '두 사진을 길게 눌러 비교하세요',
+  empty: '아직 사진이 없어요.',
+  photoA11y: '진행 사진 {{date}} {{pose}}',
+  sideBySide: '나란히 보기',
+  gateTitle: '사진 비교',
+  gateDescription: '두 진행 사진을 나란히 비교하세요.',
+  compareHint: '위의 두 사진을 길게 눌러 비교하세요.',
+  count: '사진 {{count}} / {{limit}}',
+  limitTitle: '사진 한도 도달',
+  limitBody: '무료 버전은 진행 사진 {{limit}}장까지 포함해요. 사진을 삭제하거나 Pro로 업그레이드하세요.',
+  limitProBody: '사진 {{limit}}장에 도달했어요. 새 사진을 추가하려면 이전 사진을 삭제하세요.',
+};

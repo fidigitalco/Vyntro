@@ -17,7 +17,19 @@
           "en",
           "ru",
           "az",
-          "tr"
+          "tr",
+          "es",
+          "pt",
+          "fr",
+          "it",
+          "de",
+          "pl",
+          "uk",
+          "id",
+          "zh",
+          "ja",
+          "ko",
+          "hi"
         ],
         "NSUbiquitousContainers": {
           "iCloud.com.fidigital.vyntro": {
@@ -102,7 +114,19 @@
       "en": "./locales/ios/en.json",
       "ru": "./locales/ios/ru.json",
       "az": "./locales/ios/az.json",
-      "tr": "./locales/ios/tr.json"
+      "tr": "./locales/ios/tr.json",
+      "es": "./locales/ios/es.json",
+      "pt": "./locales/ios/pt.json",
+      "fr": "./locales/ios/fr.json",
+      "it": "./locales/ios/it.json",
+      "de": "./locales/ios/de.json",
+      "pl": "./locales/ios/pl.json",
+      "uk": "./locales/ios/uk.json",
+      "id": "./locales/ios/id.json",
+      "zh": "./locales/ios/zh.json",
+      "ja": "./locales/ios/ja.json",
+      "ko": "./locales/ios/ko.json",
+      "hi": "./locales/ios/hi.json"
     },
     "extra": {
       "router": {

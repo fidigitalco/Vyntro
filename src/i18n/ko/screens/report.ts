@@ -1,0 +1,25 @@
+import type { Translation } from '../../en';
+
+export const report: Translation['report'] = {
+  title: '주간 리포트',
+  prevWeek: '이전 주',
+  nextWeek: '다음 주',
+  weekOf: '{{date}} 주',
+  workouts: '운동',
+  trainingTime: '운동 시간',
+  duration: '{{h}}시간 {{m}}분',
+  workingSets: '본 세트',
+  muscles: '운동한 근육 부위',
+  avgProtein: '평균 단백질',
+  avgProteinValue: '하루 {{value}} g · 기록한 날 {{days}}일',
+  noFood: '이번 주에 기록한 음식이 없어요.',
+  weight: '체중 변화',
+  notEnoughWeight: '이번 주 체중 기록이 부족해요.',
+  prs: '개인 기록',
+  improved: '최고 결과',
+  focus: '다음 주를 위해',
+  noFocus: '특별한 점은 없어요 — 플랜을 계속 따라가세요.',
+  none: '아직 없음',
+  detailedTitle: '상세 주간 리포트',
+  detailedBody: '운동한 근육 부위, 최고 결과, 다음 주 집중 포인트를 확인하세요.',
+};

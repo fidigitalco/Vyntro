@@ -48,7 +48,7 @@ VERIFY_HOURS = 48
 RESET_HOURS = 2
 AUTH_CODE_MINUTES = 5
 
-Lang = Literal["en", "ru", "az", "tr"]
+Lang = Literal["en", "ru", "az", "tr", "es", "pt", "fr", "de", "it", "pl", "uk", "id", "zh", "ja", "ko", "hi"]
 
 
 def _email(raw: str) -> str:

@@ -1,0 +1,27 @@
+import type { Translation } from '../../en';
+
+export const photos: Translation['photos'] = {
+  title: 'Foto progres',
+  subtitle: 'Pribadi — hanya tersimpan di perangkat ini',
+  permissionTitle: 'Perlu izin',
+  permissionCamera: 'Izinkan akses kamera di Pengaturan untuk menambah foto progres.',
+  permissionLibrary: 'Izinkan akses galeri foto di Pengaturan untuk menambah foto progres.',
+  couldNotAdd: 'Gagal menambah foto',
+  deleteTitle: 'Hapus foto?',
+  deleteBody: 'Foto akan dihapus dari perangkat ini.',
+  take: 'Ambil foto',
+  fromLibrary: 'Dari galeri',
+  privacyNote: 'Foto disalin ke penyimpanan pribadi aplikasi dan tidak pernah diunggah. Pencahayaan dan pose yang mirip membuat perbandingan lebih adil.',
+  all: 'Semua foto',
+  longPressHint: 'Tekan lama dua foto untuk membandingkan',
+  empty: 'Belum ada foto.',
+  photoA11y: 'Foto progres {{date}} {{pose}}',
+  sideBySide: 'Berdampingan',
+  gateTitle: 'Perbandingan foto',
+  gateDescription: 'Bandingkan dua foto progres secara berdampingan.',
+  compareHint: 'Tekan lama dua foto di atas untuk membandingkannya.',
+  count: '{{count}} / {{limit}} foto',
+  limitTitle: 'Batas foto tercapai',
+  limitBody: 'Versi gratis mencakup {{limit}} foto progres. Hapus foto atau upgrade ke Pro untuk lebih banyak.',
+  limitProBody: 'Anda sudah mencapai {{limit}} foto. Hapus foto lama untuk menambah yang baru.',
+};
