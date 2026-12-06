@@ -283,6 +283,11 @@ export default function Today() {
         <WaterCard units={profile.unitSystem} />
       </View>
 
+      {/* AI coach: one tap to ask a question about your training or food. */}
+      <Card style={{ marginTop: spacing.md }}>
+        <ListRow icon="sparkles-outline" title={tr('me.ai.title')} subtitle={tr('today.aiSubtitle')} onPress={() => router.push('/coach')} />
+      </Card>
+
       {latestWeight ? (
         <AppText variant="caption" color={colors.muted} style={{ marginTop: spacing.sm }}>
           {tr('today.bodyWeight', {

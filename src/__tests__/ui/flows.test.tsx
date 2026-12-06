@@ -94,7 +94,7 @@ describe('workout logging', () => {
       expect(w!.exercises[0].sets[0]).toMatchObject({ weightKg: 100, reps: 8, rpe: 8, completed: true });
     });
     // Rest timer started after completing a working set.
-    expect(await screen.findByText('Rest')).toBeTruthy();
+    expect(await screen.findByText('Rest until the next set')).toBeTruthy();
 
     autoPressAlert('Finish');
     await fireEvent.press(screen.getByLabelText('Finish'));
@@ -102,6 +102,36 @@ describe('workout logging', () => {
     const done = await workoutRepository.get(db, wid);
     expect(done!.workout.status).toBe('completed');
     expect(done!.exercises).toHaveLength(1);
+    db.close();
+  });
+
+  it('saves only the sets you did: 2 of 3 done → 2 sets; an unwanted set can be removed before finishing', async () => {
+    const db = await freshDb();
+    const profile = await profileRepository.save(db, baseProfile);
+    useProfileStore.setState({ profile });
+    const wid = await workoutRepository.start(db, { name: 'Quick' });
+    await workoutRepository.addExercise(db, wid, 'bench_press');
+    const w0 = await workoutRepository.get(db, wid);
+    while ((await workoutRepository.get(db, wid))!.exercises[0].sets.length < 3) await workoutRepository.addSet(db, w0!.exercises[0].id);
+
+    await render(<ActiveWorkout />);
+    await screen.findByText('Barbell Bench Press');
+    for (const n of [1, 2]) {
+      await fireEvent.changeText(screen.getAllByLabelText(`Set ${n} weight in kg`)[0], '60');
+      await fireEvent.changeText(screen.getAllByLabelText(`Set ${n} reps`)[0], '8');
+      await fireEvent.press(screen.getAllByLabelText(`Mark set ${n} done`)[0]);
+    }
+    await waitFor(async () => expect((await workoutRepository.get(db, wid))!.exercises[0].sets.filter((x) => x.completed)).toHaveLength(2));
+
+    // The third set wasn't done: remove it.
+    await fireEvent.press(screen.getByLabelText('− Remove set'));
+    await waitFor(async () => expect((await workoutRepository.get(db, wid))!.exercises[0].sets).toHaveLength(2));
+
+    autoPressAlert('Finish');
+    await fireEvent.press(screen.getByLabelText('Finish'));
+    await waitFor(() => expect(router.replace).toHaveBeenCalled());
+    const done = await workoutRepository.get(db, wid);
+    expect(done!.exercises[0].sets).toHaveLength(2);
     db.close();
   });
 

@@ -2,6 +2,7 @@ import type { Translation } from '../../en';
 
 export const today: Translation['today'] = {
   noPlanTitle: '아직 운동 플랜이 없어요',
+  aiSubtitle: '운동과 식단에 대해 물어보세요',
   noPlanBody: '내 일주일에 맞는 플랜을 고르세요 — 1분이면 돼요.',
   choosePlan: '플랜 선택',
   firstWeekTitle: '시작해 볼까요',

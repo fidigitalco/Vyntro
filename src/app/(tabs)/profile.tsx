@@ -7,7 +7,7 @@ import { useCallback, useState, type ReactNode } from 'react';
 import { Alert, Linking, Switch, View } from 'react-native';
 import { AccountCard, LogoutCard } from '../../components/AccountCard';
 import { LanguagePicker } from '../../components/LanguagePicker';
-import { ListRow, Pill, Stepper } from '../../components/common';
+import { ListRow, Pill } from '../../components/common';
 import { ML_PER_FL_OZ } from '../../components/WaterCard';
 import { AppText, Button, Card, Chip, Divider, Row, Screen, SectionHeader, SegmentedControl, tapHaptic } from '../../components/ui';
 import type { UnitSystem } from '../../domain/models';
@@ -160,19 +160,14 @@ export default function ProfileTab() {
         ) : (
           <AppText color={colors.textSecondary}>{t('profile.noTargets')}</AppText>
         )}
+        {/* Changed with the other targets (Edit targets), where the amount can be typed. */}
         {waterTarget !== null ? (
-          <Stepper
-            label={t('water.target')}
-            value={waterTarget}
-            min={500}
-            max={6000}
-            step={imperialWater ? Math.round(8 * ML_PER_FL_OZ) : 250}
-            format={waterText}
-            onChange={(v) => {
-              setWaterTarget(v);
-              safe(waterRepository.setTarget(db, v));
-            }}
-          />
+          <Row style={{ justifyContent: 'space-between' }}>
+            <AppText color={colors.textSecondary}>{t('water.target')}</AppText>
+            <AppText variant="bodyStrong" color={colors.water}>
+              {waterText(waterTarget)}
+            </AppText>
+          </Row>
         ) : null}
         <Button label={t('profile.editTargets')} variant="secondary" onPress={() => editAt('targets')} />
       </Card>

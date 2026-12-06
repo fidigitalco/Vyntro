@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Alert, KeyboardAvoidingView, Platform, Pressable, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
@@ -52,6 +52,8 @@ import {
   weightUnit,
 } from '../domain/units';
 import { MAX_BODY_WEIGHT_KG, MIN_BODY_WEIGHT_KG } from '../repositories/bodyWeightRepository';
+import { recommendedWaterMl, waterRepository } from '../repositories/waterRepository';
+import { ML_PER_FL_OZ } from '../components/WaterCard';
 import { MAX_NAME_LENGTH } from '../repositories/profileRepository';
 import { useProfileStore } from '../state/profileStore';
 import { colors, spacing } from '../theme';
@@ -127,6 +129,21 @@ export default function Onboarding() {
   };
   const [calText, setCalText] = useState(numText(p?.calorieTarget));
   const [proteinText, setProteinText] = useState(numText(p?.proteinTargetG));
+  // Daily water: empty = follow the recommendation for your body weight.
+  const [waterText, setWaterText] = useState('');
+  useEffect(() => {
+    if (!isEdit) return;
+    waterRepository
+      .hasCustomTarget(db)
+      .then(async (custom) => {
+        if (!custom) return;
+        const ml = await waterRepository.target(db);
+        setWaterText(String(p?.unitSystem === 'imperial' ? Math.round(ml / ML_PER_FL_OZ) : ml));
+      })
+      .catch(() => {});
+    // Only on open.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [carbsText, setCarbsText] = useState(numText(p?.carbsTargetG));
   const [fatText, setFatText] = useState(numText(p?.fatTargetG));
   // A changed goal gets fresh targets; otherwise the saved ones are kept.
@@ -221,6 +238,13 @@ export default function Onboarding() {
     };
   }, [calText, proteinText, carbsText, fatText, t]);
 
+  // Water target typed in ml (fl oz for imperial); null = recommended.
+  const waterRecommended = recommendedWaterMl(body.weightKg ?? latestWeight?.weightKg ?? null, sex === 'skip' ? null : sex);
+  const waterTyped = parseDecimal(waterText, units === 'imperial' ? { min: 17, max: 203 } : { min: 500, max: 6000 });
+  const waterMl = waterText.trim() && waterTyped !== null ? Math.round(units === 'imperial' ? waterTyped * ML_PER_FL_OZ : waterTyped) : null;
+  const waterError = waterText.trim() !== '' && waterTyped === null;
+  const waterShow = (ml: number) => (units === 'imperial' ? `${Math.round(ml / ML_PER_FL_OZ)} ${t('water.flOz')}` : `${ml} ${t('water.ml')}`);
+
   const canContinue = (() => {
     switch (step) {
       case 'goal':
@@ -235,7 +259,7 @@ export default function Onboarding() {
       case 'focus':
         return focusMode !== 'unset';
       case 'targets':
-        return Object.keys(targets.errors).length === 0;
+        return Object.keys(targets.errors).length === 0 && !waterError;
       default:
         return true;
     }
@@ -297,6 +321,8 @@ export default function Onboarding() {
         },
         weightChanged && body.weightKg ? round(body.weightKg, 2) : null,
       );
+      if (waterMl !== null) await waterRepository.setTarget(db, waterMl);
+      else await waterRepository.clearTarget(db);
       if (isEdit) router.back();
       else router.replace('/today');
     } catch (e) {
@@ -624,6 +650,16 @@ export default function Onboarding() {
                 <Field label={t('onboarding.targets.carbs')} value={carbsText} onChangeText={(v) => { setTargetsTouched(true); setCarbsText(v); }} keyboardType="number-pad" suffix={t('common.units.g')} error={targets.errors.carbs} style={{ flex: 1 }} />
                 <Field label={t('onboarding.targets.fat')} value={fatText} onChangeText={(v) => { setTargetsTouched(true); setFatText(v); }} keyboardType="number-pad" suffix={t('common.units.g')} error={targets.errors.fat} style={{ flex: 1 }} />
               </View>
+              <Field
+                label={t('water.target')}
+                value={waterText}
+                onChangeText={setWaterText}
+                keyboardType="number-pad"
+                placeholder={String(units === 'imperial' ? Math.round(waterRecommended / ML_PER_FL_OZ) : waterRecommended)}
+                suffix={units === 'imperial' ? t('water.flOz') : t('water.ml')}
+                error={waterError ? t('errors.waterTarget') : null}
+                hint={t('water.recommendedHint', { amount: waterShow(waterRecommended) })}
+              />
               {isEdit &&
               estimate.proteinG !== null &&
               (targets.protein !== estimate.proteinG || (estimate.calories !== null && targets.calories !== estimate.calories)) ? (

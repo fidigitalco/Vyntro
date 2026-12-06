@@ -15,7 +15,7 @@ export const tour = {
       body: "Today's session, your next progression target, protein, water and insights calculated from your own data.",
     },
     train: {
-      title: "Train: plans and workouts",
+      title: "Exercise: plans and workouts",
       body: "Pick a starter plan or build your own, then start a session. The exercise library and your workout history are here too.",
     },
     workout: {
@@ -36,7 +36,7 @@ export const tour = {
     },
     done: {
       title: "You're all set",
-      body: "Start by choosing a plan in Train. Your data stays private on this device.",
+      body: "Start by choosing a plan in Exercise. Your data stays private on this device.",
     },
   },
 };

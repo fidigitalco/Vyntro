@@ -4,6 +4,7 @@ import { useCallback, useState } from 'react';
 import { Alert, View } from 'react-native';
 import { LineChart } from '../../components/charts';
 import { Pill, ProGate, ScreenHeader } from '../../components/common';
+import { MuscleMap } from '../../components/MuscleMap';
 import { AppText, Button, Card, Divider, Row, Screen, SectionHeader, SegmentedControl } from '../../components/ui';
 import { exerciseEquipmentLabel, loadTypeLabel, mechanicLabel, muscleLabel } from '../../domain/labels';
 import type { Exercise } from '../../domain/models';
@@ -73,6 +74,10 @@ export default function ExerciseDetail() {
     <Screen>
       <ScreenHeader title={text.name} subtitle={muscleLabel(exercise.primaryMuscle)} />
       <Card style={{ gap: spacing.sm }}>
+        {/* Front and back: the main muscle bright, the helping muscles lighter. */}
+        <View style={{ alignItems: 'center', paddingVertical: spacing.sm }}>
+          <MuscleMap primary={exercise.primaryMuscle} secondary={exercise.secondaryMuscles} height={200} />
+        </View>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs }}>
           <Pill label={exerciseEquipmentLabel(exercise.equipment)} />
           <Pill label={mechanicLabel(exercise.mechanic)} />

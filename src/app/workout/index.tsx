@@ -17,6 +17,7 @@ import { onWorkoutCompleted } from '../../services/healthSync';
 import { useProfileStore } from '../../state/profileStore';
 import { usePrefsStore } from '../../state/prefsStore';
 import { useRestTimer } from '../../state/restTimer';
+import { MuscleMap } from '../../components/MuscleMap';
 import { colors, radius, spacing, TOUCH_TARGET } from '../../theme';
 import { errorText, useT } from '../../i18n';
 import { exerciseName } from '../../i18n/exercises';
@@ -292,7 +293,8 @@ function ExerciseCard({
 
   return (
     <Card style={{ gap: spacing.md }}>
-      <Row style={{ alignItems: 'flex-start' }}>
+      <Row style={{ alignItems: 'flex-start', gap: spacing.md }}>
+        <MuscleMap primary={we.exercise.primaryMuscle} secondary={we.exercise.secondaryMuscles} sides="best" height={64} />
         <View style={{ flex: 1, gap: 2 }}>
           <AppText variant="heading">{name}</AppText>
           <AppText variant="caption" color={colors.textSecondary}>
@@ -377,6 +379,13 @@ function ExerciseCard({
 
       <Row style={{ gap: spacing.sm }}>
         <Button label={t('workout.addSet')} variant="secondary" onPress={() => act(() => workoutRepository.addSet(db, we.id))} style={{ flex: 1, minHeight: 44 }} />
+        {/* A set you won't do: remove the last unchecked one. */}
+        {(() => {
+          const open = [...we.sets].reverse().find((x) => !x.completed);
+          return open && we.sets.length > 1 ? (
+            <Button label={t('workout.removeSet')} variant="ghost" onPress={() => act(() => workoutRepository.deleteSet(db, open.id))} style={{ flex: 1, minHeight: 44 }} />
+          ) : null;
+        })()}
         {!showLoad ? (
           <Button
             label={t('workout.addLoad', { unit: u })}
@@ -625,24 +634,37 @@ function RestTimerBar() {
         marginBottom: spacing.xs,
         backgroundColor: colors.elevated,
         borderRadius: radius.md,
-        borderWidth: 1,
+        borderWidth: 1.5,
         borderColor: colors.primary,
         overflow: 'hidden',
       }}
       accessibilityLiveRegion="polite"
     >
-      <View style={{ height: 3, backgroundColor: colors.divider }}>
+      <View style={{ height: 5, backgroundColor: colors.divider }}>
         <View style={{ width: `${pct * 100}%`, height: '100%', backgroundColor: colors.primary }} />
       </View>
-      <Row style={{ justifyContent: 'space-between', paddingLeft: spacing.md, paddingRight: spacing.xs, minHeight: 48 }}>
-        <Row style={{ gap: spacing.sm }}>
-          <Ionicons name="timer-outline" size={18} color={colors.primary} />
-          <AppText variant="label" color={colors.textSecondary}>
-            {remaining === 0 ? t('workout.restFinished') : t('workout.rest')}
-          </AppText>
-          <AppText variant="bodyStrong" color={colors.primary} style={{ fontSize: 20, fontVariant: ['tabular-nums'] }} accessibilityLabel={t('workout.restLeft', { minutes: mm, seconds: ss })}>
-            {mm}:{ss}
-          </AppText>
+      <Row style={{ justifyContent: 'space-between', paddingLeft: spacing.md, paddingRight: spacing.xs, minHeight: 60 }}>
+        <Row style={{ gap: spacing.sm, flexShrink: 1 }}>
+          <Ionicons name="timer-outline" size={24} color={colors.primary} />
+          <View style={{ flexShrink: 1 }}>
+            <AppText variant="caption" color={colors.textSecondary} numberOfLines={1}>
+              {remaining === 0 ? t('workout.restFinished') : t('workout.restUntilNext')}
+            </AppText>
+            <Row style={{ gap: 6, alignItems: 'baseline' }}>
+              <AppText
+                variant="bodyStrong"
+                color={colors.primary}
+                style={{ fontSize: 28, lineHeight: 32, fontVariant: ['tabular-nums'] }}
+                accessibilityLabel={t('workout.restLeft', { minutes: mm, seconds: ss })}
+              >
+                {mm}:{ss}
+              </AppText>
+              {/* The full rest for this exercise, so it's clear how long the break is. */}
+              <AppText variant="caption" color={colors.muted} style={{ fontVariant: ['tabular-nums'] }}>
+                / {Math.floor(total / 60)}:{String(Math.round(total) % 60).padStart(2, '0')}
+              </AppText>
+            </Row>
+          </View>
         </Row>
         <Row style={{ gap: 0 }}>
           <IconButton icon="remove-circle-outline" label={t('workout.restLess')} onPress={() => adjust(-15)} />

@@ -1,5 +1,6 @@
 export const today = {
   noPlanTitle: "No training plan yet",
+  aiSubtitle: 'Ask about your training and food',
   noPlanBody: "Pick a plan that fits your week — it takes a minute.",
   choosePlan: "Choose a plan",
   firstWeekTitle: "Let’s get started",

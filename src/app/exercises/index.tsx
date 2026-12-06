@@ -5,6 +5,7 @@ import { useCallback, useMemo, useState } from 'react';
 import { Alert, ScrollView, SectionList, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ListRow, ScreenHeader } from '../../components/common';
+import { MuscleMap } from '../../components/MuscleMap';
 import { AppText, Button, Chip, Field } from '../../components/ui';
 import { exerciseEquipmentLabel, mechanicLabel, muscleLabel } from '../../domain/labels';
 import { MUSCLE_GROUPS, type Exercise, type MuscleGroup } from '../../domain/models';
@@ -134,6 +135,7 @@ export default function ExerciseLibrary() {
               mechanic: mechanicLabel(item.mechanic),
             })}
             onPress={() => choose(item)}
+            left={<MuscleMap primary={item.primaryMuscle} secondary={item.secondaryMuscles} sides="best" height={56} />}
             icon={picking ? (selected.some((x) => x.id === item.id) ? 'checkmark-circle' : 'ellipse-outline') : undefined}
           />
         )}

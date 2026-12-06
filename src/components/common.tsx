@@ -94,6 +94,7 @@ export function ListRow({
   onPress,
   right,
   icon,
+  left,
   style,
 }: {
   title: string;
@@ -101,6 +102,8 @@ export function ListRow({
   onPress?: () => void;
   right?: ReactNode;
   icon?: IconName;
+  /** A picture before the text, e.g. an exercise's muscle figure. */
+  left?: ReactNode;
   style?: StyleProp<ViewStyle>;
 }) {
   return (
@@ -122,6 +125,7 @@ export function ListRow({
       ]}
     >
       {icon ? <Ionicons name={icon} size={22} color={colors.primary} /> : null}
+      {left}
       <View style={{ flex: 1, gap: 2 }}>
         <AppText variant="bodyStrong" numberOfLines={2}>
           {title}

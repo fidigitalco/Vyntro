@@ -1,5 +1,5 @@
 export const train = {
-  title: 'Train',
+  title: 'Exercise',
   inProgress: 'Workout in progress',
   savedAsYouGo: 'Your sets are saved as you go.',
   resume: 'Resume workout',

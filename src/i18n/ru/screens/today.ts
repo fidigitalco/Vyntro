@@ -2,6 +2,7 @@ import type { Translation } from '../../en';
 
 export const today: Translation['today'] = {
   noPlanTitle: "Плана тренировок пока нет",
+  aiSubtitle: 'Спросите о тренировках и питании',
   noPlanBody: "Выберите план под вашу неделю — это займёт минуту.",
   choosePlan: "Выбрать план",
   firstWeekTitle: "Давайте начнём",

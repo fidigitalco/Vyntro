@@ -9,6 +9,7 @@ export const water: Translation['water'] = {
   addA11y: '{{amount}} {{unit}} पानी जोड़ें',
   undo: 'पिछला हटाएँ',
   target: 'रोज़ का टारगेट',
+  recommendedHint: 'आपके लिए सुझाव: {{amount}} (शरीर के वज़न के हर kg पर लगभग 35 ml)। सुझाव मानने के लिए खाली छोड़ें।',
   remaining: '{{value}} {{unit}} बाकी',
   reached: 'रोज़ का टारगेट पूरा',
   progress: 'पानी की प्रगति',

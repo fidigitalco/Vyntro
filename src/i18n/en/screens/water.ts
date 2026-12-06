@@ -7,6 +7,7 @@ export const water = {
   addA11y: "Add {{amount}} {{unit}} of water",
   undo: "Undo last",
   target: "Daily target",
+  recommendedHint: 'Recommended for you: {{amount}} (about 35 ml per kg of body weight). Leave empty to follow it.',
   remaining: "{{value}} {{unit}} left",
   reached: "Daily target reached",
   progress: "Water progress",

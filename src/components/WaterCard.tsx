@@ -6,7 +6,7 @@ import { errorText, useT } from '../i18n';
 import { localDay } from '../lib/dates';
 import { waterRepository } from '../repositories/waterRepository';
 import { colors, spacing } from '../theme';
-import { Stepper } from './common';
+import { IconButton, Stepper } from './common';
 import { parseDecimal } from '../domain/units';
 import { AppText, Button, Card, Field, ProgressBar, Row, tapHaptic } from './ui';
 
@@ -103,6 +103,8 @@ export function WaterCard({ units, day = localDay(), editableTarget = false }: {
             }}
             style={{ minHeight: 48 }}
           />
+          {/* Close the custom amount without adding anything. */}
+          <IconButton icon="close" label={t('common.actions.cancel')} onPress={() => setCustom(null)} />
         </Row>
       ) : null}
       {total > 0 ? <Button label={t('water.undo')} variant="ghost" onPress={() => run(() => waterRepository.undoLast(db, day))} /> : null}

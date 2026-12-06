@@ -3,8 +3,9 @@ import { router, useFocusEffect } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useState } from 'react';
 import { ActivityIndicator, Pressable, Share, View } from 'react-native';
+import { AiCoach } from '../components/AiCoach';
 import { ScreenHeader, type IconName } from '../components/common';
-import { AppText, Button, Card, Field, ProgressBar, Row, Screen, SectionHeader } from '../components/ui';
+import { AppText, Button, Card, ProgressBar, Row, Screen, SectionHeader } from '../components/ui';
 import { ML_PER_FL_OZ } from '../components/WaterCard';
 import { proteinIdeas, type GuideTip, type GuideTone } from '../domain/dailyGuide';
 import { equipmentLabel, experienceLabel, focusSummary, goalLabel } from '../domain/labels';
@@ -12,12 +13,9 @@ import { goalUsesPace } from '../domain/nutritionTargets';
 import { formatLength, formatSignedWeight, formatWeight } from '../domain/units';
 import { formatDate, formatDay, useLang, useT, type TFunction } from '../i18n';
 import { summaryText } from '../lib/summaryText';
-import { api } from '../services/api/client';
-import { buildUserSnapshot, coachSummaryFrom, type UserSnapshot } from '../services/userSnapshot';
+import { buildUserSnapshot, type UserSnapshot } from '../services/userSnapshot';
 import { GENERIC_PREFIX } from '../data/foodSearch';
-import { usageRepository } from '../repositories/usageRepository';
 import { useProfileStore } from '../state/profileStore';
-import { useProStore } from '../state/proStore';
 import { colors, radius, spacing } from '../theme';
 
 const TONE: Record<GuideTone, { icon: IconName; color: string }> = {
@@ -92,23 +90,15 @@ export default function MySummary() {
   const lang = useLang();
   const profile = useProfileStore((s) => s.profile);
   const [s, setS] = useState<UserSnapshot | null>(null);
-  const [question, setQuestion] = useState('');
-  const [asking, setAsking] = useState(false);
-  const [answer, setAnswer] = useState<{ text: string; suggestions: string[] } | null>(null);
-  const [aiError, setAiError] = useState(false);
-  const aiLimit = useProStore((x) => x.limits.aiCoachPerMonth);
-  const isPro = useProStore((x) => x.isPro);
-  const [aiLeft, setAiLeft] = useState<number | null>(null);
 
   useFocusEffect(
     useCallback(() => {
       let alive = true;
       if (profile) buildUserSnapshot(db, profile).then((x) => alive && setS(x)).catch(() => {});
-      usageRepository.left(db, 'aiCoach', aiLimit).then((n) => alive && setAiLeft(n)).catch(() => {});
       return () => {
         alive = false;
       };
-    }, [db, profile, aiLimit]),
+    }, [db, profile]),
   );
 
   if (!profile) return null;
@@ -117,23 +107,6 @@ export default function MySummary() {
   const g = t('common.units.g');
   const kcal = t('common.units.kcal');
   const dash = '—';
-
-  const ask = async () => {
-    if (!s || !question.trim()) return;
-    if (aiLeft === 0) return router.push('/pro');
-    setAsking(true);
-    setAiError(false);
-    try {
-      const res = await api.coach({ summary: coachSummaryFrom(s), question: question.trim().slice(0, 500), lang });
-      setAnswer({ text: res.answer, suggestions: res.suggestions ?? [] });
-      const used = await usageRepository.record(db, 'aiCoach');
-      setAiLeft(Math.max(0, aiLimit - used));
-    } catch {
-      setAiError(true);
-    } finally {
-      setAsking(false);
-    }
-  };
 
   const share = () => {
     if (s) Share.share({ message: summaryText(s, u) }).catch(() => {});
@@ -261,47 +234,7 @@ export default function MySummary() {
           </Card>
 
           {/* AI coach */}
-          <SectionHeader title={api.available ? t('me.ai.title') : t('me.ai.soonTitle')} subtitle={api.available ? t('me.ai.subtitle') : undefined} />
-          <Card style={{ gap: spacing.md }}>
-            {api.available ? (
-              <>
-                <Field
-                  label={t('me.ai.title')}
-                  value={question}
-                  onChangeText={setQuestion}
-                  placeholder={t('me.ai.placeholder')}
-                  multiline
-                  maxLength={500}
-                />
-                {aiLeft !== null ? (
-                  <AppText variant="caption" color={aiLeft === 0 ? colors.warning : colors.textSecondary}>
-                    {t('me.ai.left', { count: aiLeft, limit: aiLimit })}
-                  </AppText>
-                ) : null}
-                {aiLeft === 0 ? (
-                  <Button label={isPro ? t('me.ai.limitReached') : t('me.ai.upgrade')} variant="secondary" onPress={() => router.push('/pro')} disabled={isPro} />
-                ) : (
-                  <Button label={asking ? t('me.ai.asking') : t('me.ai.ask')} onPress={ask} disabled={asking || !question.trim()} />
-                )}
-                {aiError ? <AppText color={colors.error}>{t('me.ai.error')}</AppText> : null}
-                {answer ? (
-                  <View style={{ gap: spacing.sm }}>
-                    <AppText>{answer.text}</AppText>
-                    {answer.suggestions.map((x, i) => (
-                      <AppText key={i} color={colors.textSecondary}>
-                        • {x}
-                      </AppText>
-                    ))}
-                  </View>
-                ) : null}
-                <AppText variant="caption" color={colors.muted}>
-                  {t('me.ai.disclaimer')}
-                </AppText>
-              </>
-            ) : (
-              <AppText color={colors.textSecondary}>{t('me.ai.soonBody')}</AppText>
-            )}
-          </Card>
+          <AiCoach snapshot={s} />
 
           {/* About */}
           <SectionHeader title={t('me.about')} />

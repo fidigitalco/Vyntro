@@ -1,6 +1,6 @@
 export const tabs = {
   today: 'Today',
-  train: 'Train',
+  train: 'Exercise',
   progress: 'Progress',
   nutrition: 'Nutrition',
   profile: 'Profile',

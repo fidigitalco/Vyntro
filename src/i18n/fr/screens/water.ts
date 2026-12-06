@@ -9,6 +9,7 @@ export const water: Translation['water'] = {
   addA11y: "Ajouter {{amount}} {{unit}} d’eau",
   undo: "Annuler le dernier",
   target: "Objectif quotidien",
+  recommendedHint: 'Recommandé pour toi : {{amount}} (environ 35 ml par kg de poids). Laisse vide pour suivre la recommandation.',
   remaining: "Encore {{value}} {{unit}}",
   reached: "Objectif quotidien atteint",
   progress: "Progression de l’eau",
