@@ -56,7 +56,7 @@ jest.mock('expo-notifications', () => ({
 
 jest.mock('expo-router', () => {
   const React = require('react');
-  const router = { push: jest.fn(), replace: jest.fn(), back: jest.fn(), dismiss: jest.fn() };
+  const router = { push: jest.fn(), replace: jest.fn(), back: jest.fn(), dismiss: jest.fn(), canGoBack: jest.fn(() => true) };
   return {
     router,
     useRouter: () => router,

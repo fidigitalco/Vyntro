@@ -119,7 +119,21 @@ export default function ActiveWorkout() {
   const { workout, exercises } = detail;
   const doneSets = exercises.reduce((n, e) => n + e.sets.filter((s) => s.completed).length, 0);
 
+  const cancelWorkout = async () => {
+    await workoutRepository.discard(db, workout.id);
+    stopRest();
+    if (router.canGoBack()) router.back();
+    else router.replace('/today');
+  };
+
   const finish = () => {
+    // Nothing checked off: there is nothing to save, so offer to cancel instead of an error.
+    if (doneSets === 0) {
+      return Alert.alert(t('workout.nothingDoneTitle'), t('workout.nothingDoneBody'), [
+        { text: t('workout.keepGoing'), style: 'cancel' },
+        { text: t('workout.cancelWorkout'), style: 'destructive', onPress: cancelWorkout },
+      ]);
+    }
     const pending = exercises.reduce((n, e) => n + e.sets.filter((s) => !s.completed).length, 0);
     Alert.alert(
       t('workout.finishTitle'),
@@ -151,13 +165,19 @@ export default function ActiveWorkout() {
       {
         text: t('workout.discard'),
         style: 'destructive',
-        onPress: async () => {
-          await workoutRepository.discard(db, workout.id);
-          stopRest();
-          router.back();
-        },
+        onPress: cancelWorkout,
       },
     ]);
+
+  /** Back: with no set done yet, ask whether to cancel the workout or keep it for later. */
+  const leave = () => {
+    if (doneSets > 0) return router.back();
+    Alert.alert(t('workout.leaveTitle'), t('workout.leaveBody'), [
+      { text: t('workout.keepGoing'), style: 'cancel' },
+      { text: t('workout.keepForLater'), onPress: () => router.back() },
+      { text: t('workout.cancelWorkout'), style: 'destructive', onPress: cancelWorkout },
+    ]);
+  };
 
   const applySuggestion = (we: WorkoutExerciseDetail, s: ProgressionSuggestion) =>
     act(async () => {
@@ -176,7 +196,7 @@ export default function ActiveWorkout() {
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.bg }} edges={['top', 'bottom']}>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
         <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: spacing.md, paddingVertical: spacing.sm, gap: spacing.sm }}>
-          <IconButton icon="chevron-back" label={t('workout.minimise')} onPress={() => router.back()} size={26} />
+          <IconButton icon="chevron-back" label={t('workout.minimise')} onPress={leave} size={26} />
           <View style={{ flex: 1 }}>
             <AppText variant="heading" numberOfLines={1}>
               {workout.name}

@@ -12,7 +12,7 @@ import { localDay } from '../../lib/dates';
 import { dayProgramRepository, weekdayOfDay, type ResolvedDay } from '../../repositories/dayProgramRepository';
 import { planRepository, type PlanDetail, type PlanSummary } from '../../repositories/planRepository';
 import { workoutRepository, type WorkoutHistoryItem } from '../../repositories/workoutRepository';
-import { startForDay } from '../../lib/workoutActions';
+import { confirmCancelWorkout, startForDay } from '../../lib/workoutActions';
 import { useProStore } from '../../state/proStore';
 import { colors, spacing } from '../../theme';
 import { formatDate, useT } from '../../i18n';
@@ -106,6 +106,7 @@ export default function Train() {
             {t('train.savedAsYouGo')}
           </AppText>
           <Button label={t('train.resume')} onPress={() => router.push('/workout')} />
+          <Button label={t('workout.cancelWorkout')} variant="ghost" onPress={() => confirmCancelWorkout(db, activeWorkoutId, () => setActiveWorkoutId(null))} />
         </Card>
       ) : null}
 

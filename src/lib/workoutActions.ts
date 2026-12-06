@@ -5,6 +5,7 @@ import type { ExerciseTargets } from '../repositories/planRepository';
 import { dayProgramRepository } from '../repositories/dayProgramRepository';
 import { workoutRepository } from '../repositories/workoutRepository';
 import { errorText, translate as t } from '../i18n';
+import { useRestTimer } from '../state/restTimer';
 
 type Program = { id?: string; planDayId?: string | null; name: string; exercises: (ExerciseTargets & { exerciseId: string })[] };
 
@@ -38,4 +39,24 @@ export async function startForDay(db: Db, day: string) {
     return startWorkout(db, null, { id: r.program.id, planDayId: r.program.planDayId, name: r.name, exercises: r.exercises });
   }
   return startWorkout(db, null);
+}
+
+/** Asks, then deletes an unfinished workout (nothing from it is kept). */
+export function confirmCancelWorkout(db: Db, workoutId: string, onDone: () => void) {
+  Alert.alert(t('workout.discardTitle'), t('workout.discardBody'), [
+    { text: t('workout.keepGoing'), style: 'cancel' },
+    {
+      text: t('workout.cancelWorkout'),
+      style: 'destructive',
+      onPress: async () => {
+        try {
+          await workoutRepository.discard(db, workoutId);
+          useRestTimer.getState().stop();
+          onDone();
+        } catch (e) {
+          Alert.alert(t('common.status.somethingWentWrong'), errorText(e, t));
+        }
+      },
+    },
+  ]);
 }

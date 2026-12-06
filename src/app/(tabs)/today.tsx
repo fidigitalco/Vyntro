@@ -15,7 +15,7 @@ import type { Exercise } from '../../domain/models';
 import { suggestNext, type ProgressionSuggestion } from '../../domain/progression';
 import { formatWeight, toDisplayWeight, weightUnit } from '../../domain/units';
 import { greetingFor, localDay, startOfWeek, weekdayIndex } from '../../lib/dates';
-import { startForDay } from '../../lib/workoutActions';
+import { confirmCancelWorkout, startForDay } from '../../lib/workoutActions';
 import { effectiveTargets } from '../../domain/nutritionTargets';
 import { dashboardRepository, type DayNutritionTotals, type WorkoutSummaryRow } from '../../repositories/dashboardRepository';
 import { dayProgramRepository, type ProgramExercise } from '../../repositories/dayProgramRepository';
@@ -162,6 +162,13 @@ export default function Today() {
           <>
             <AppText variant="bodyStrong">{tr('today.inProgress')}</AppText>
             <Button label={tr('today.resumeWorkout')} onPress={() => router.push('/workout')} />
+            <Button
+              label={tr('workout.cancelWorkout')}
+              variant="ghost"
+              onPress={() =>
+                confirmCancelWorkout(db, data.activeWorkoutId!, () => setData((d) => (d ? { ...d, activeWorkoutId: null } : d)))
+              }
+            />
           </>
         ) : data.todayDay ? (
           <>

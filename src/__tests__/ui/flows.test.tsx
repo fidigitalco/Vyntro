@@ -135,6 +135,32 @@ describe('workout logging', () => {
     db.close();
   });
 
+  it('with no set done, Finish and Back offer to cancel the workout instead of being stuck', async () => {
+    const db = await freshDb();
+    const profile = await profileRepository.save(db, baseProfile);
+    useProfileStore.setState({ profile });
+    const wid = await workoutRepository.start(db, { name: 'Quick' });
+    await workoutRepository.addExercise(db, wid, 'bench_press');
+    await render(<ActiveWorkout />);
+    await screen.findByText('Barbell Bench Press');
+
+    // Back → "Keep for later" leaves it in progress.
+    const keep = autoPressAlert('Keep for later');
+    await fireEvent.press(screen.getByLabelText('Minimise workout'));
+    expect(keep).toHaveBeenCalledWith('Leave the workout?', expect.any(String), expect.any(Array));
+    expect(router.back).toHaveBeenCalled();
+    expect(await workoutRepository.get(db, wid)).toBeTruthy();
+    keep.mockRestore();
+
+    // Finish → "Cancel workout" deletes it.
+    const cancel = autoPressAlert('Cancel workout');
+    await fireEvent.press(screen.getByLabelText('Finish'));
+    expect(cancel).toHaveBeenCalledWith('No sets done yet', expect.any(String), expect.any(Array));
+    await waitFor(async () => expect(await workoutRepository.get(db, wid)).toBeNull());
+    cancel.mockRestore();
+    db.close();
+  });
+
   it('will not mark a set done without reps', async () => {
     const db = await freshDb();
     const profile = await profileRepository.save(db, baseProfile);

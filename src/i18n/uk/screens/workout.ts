@@ -19,6 +19,12 @@ export const workout: Translation['workout'] = {
   addFirst: 'Додайте першу вправу, щоб почати запис.',
   addExercise: 'Додати вправу',
   discardWorkout: 'Скасувати тренування',
+  nothingDoneTitle: "Підходів ще немає",
+  nothingDoneBody: "Жоден підхід не позначено, зберігати нічого. Скасувати тренування? Воно не з'явиться в історії.",
+  leaveTitle: "Вийти з тренування?",
+  leaveBody: "Підходів ще немає. Скасуйте його або залиште, щоб продовжити пізніше.",
+  keepForLater: "Залишити на потім",
+  cancelWorkout: "Скасувати тренування",
   setsDone: {
     one: '{{time}} · {{count}} підхід виконано',
     few: '{{time}} · {{count}} підходи виконано',

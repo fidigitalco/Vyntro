@@ -19,6 +19,12 @@ export const workout: Translation['workout'] = {
   addFirst: 'Dodaj pierwsze ćwiczenie, by zacząć zapisywać.',
   addExercise: 'Dodaj ćwiczenie',
   discardWorkout: 'Odrzuć trening',
+  nothingDoneTitle: "Brak serii",
+  nothingDoneBody: "Żadna seria nie jest odhaczona, więc nie ma czego zapisać. Anulować trening? Nie pojawi się w historii.",
+  leaveTitle: "Wyjść z treningu?",
+  leaveBody: "Brak wykonanych serii. Anuluj go albo zostaw, by kontynuować później.",
+  keepForLater: "Zostaw na później",
+  cancelWorkout: "Anuluj trening",
   setsDone: {
     one: '{{time}} · {{count}} seria zrobiona',
     few: '{{time}} · {{count}} serie zrobione',

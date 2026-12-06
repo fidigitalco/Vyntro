@@ -72,19 +72,21 @@
       ],
       "expo-localization",
       [
-        "expo-image-picker",
-        {
-          "cameraPermission": "Vyntro uses the camera when you take a progress photo, photograph a meal for nutrition estimates, or scan a food barcode. Progress photos stay on this device.",
-          "photosPermission": "Vyntro opens your photo library when you choose a progress photo or a meal photo. Progress photos stay on this device.",
-          "microphonePermission": false
-        }
-      ],
-      [
         "expo-speech-recognition",
         {
           "microphonePermission": "Vyntro uses the microphone only while you dictate a question to the AI coach.",
           "speechRecognitionPermission": "Vyntro turns your spoken question to the AI coach into text.",
-          "androidSpeechServicePackages": ["com.google.android.googlequicksearchbox"]
+          "androidSpeechServicePackages": [
+            "com.google.android.googlequicksearchbox"
+          ]
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Vyntro uses the camera when you take a progress photo, photograph a meal for nutrition estimates, or scan a food barcode. Progress photos stay on this device.",
+          "photosPermission": "Vyntro opens your photo library when you choose a progress photo or a meal photo. Progress photos stay on this device.",
+          "microphonePermission": "Vyntro uses the microphone only while you dictate a question to the AI coach."
         }
       ],
       [
@@ -110,8 +112,8 @@
         "expo-camera",
         {
           "cameraPermission": "Vyntro uses the camera when you take a progress photo, photograph a meal for nutrition estimates, or scan a food barcode. Progress photos stay on this device.",
-          "microphonePermission": false,
-          "recordAudioAndroid": false,
+          "microphonePermission": "Vyntro uses the microphone only while you dictate a question to the AI coach.",
+          "recordAudioAndroid": true,
           "barcodeScannerEnabled": true
         }
       ]
