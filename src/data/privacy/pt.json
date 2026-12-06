@@ -80,7 +80,8 @@
         "O Vyntro pede acesso à câmera ou à fototeca somente quando você usa um recurso que precisa disso.",
         "Fotos de progresso: somente as fotos que você seleciona são copiadas para o app. Elas nunca são enviadas.",
         "Fotos de refeições (scanner de comida com IA): a foto que você tira ou escolhe é enviada ao nosso servidor para uma estimativa nutricional, conforme descrito na seção 9. Ela não é armazenada.",
-        "Leitor de código de barras: a câmera lê o código de barras no próprio dispositivo; nenhuma imagem sai do seu celular. Apenas o número do código de barras é enviado ao Open Food Facts (world.openfoodfacts.org), um banco de dados de alimentos aberto e gratuito, para consultar a nutrição do produto. Nenhuma conta ou dado pessoal é enviado junto. Política de privacidade do Open Food Facts: https://world.openfoodfacts.org/privacy. Um produto que você adiciona é salvo nos seus alimentos neste dispositivo, então lê-lo de novo funciona offline."
+        "Leitor de código de barras: a câmera lê o código de barras no próprio dispositivo; nenhuma imagem sai do seu celular. Apenas o número do código de barras é enviado ao Open Food Facts (world.openfoodfacts.org), um banco de dados de alimentos aberto e gratuito, para consultar a nutrição do produto. Nenhuma conta ou dado pessoal é enviado junto. Política de privacidade do Open Food Facts: https://world.openfoodfacts.org/privacy. Um produto que você adiciona é salvo nos seus alimentos neste dispositivo, então lê-lo de novo funciona offline.",
+        "Microfone (ditado ao coach de IA): o microfone é usado apenas enquanto você dita uma pergunta. O reconhecimento de fala do telefone (Apple no iPhone, Google no Android) transforma a fala em texto e pode processar o áudio em seus servidores. O Vyntro não grava nem guarda áudio. Seus chats com o coach de IA ficam salvos apenas neste aparelho; você pode excluí-los no histórico de chats."
       ]
     },
     {

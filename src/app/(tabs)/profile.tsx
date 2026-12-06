@@ -14,7 +14,6 @@ import type { UnitSystem } from '../../domain/models';
 import { errorText, useT } from '../../i18n';
 import type { WeekStart } from '../../lib/dates';
 import { waterRepository } from '../../repositories/waterRepository';
-import { useAuthStore } from '../../state/authStore';
 import { usePrefsStore } from '../../state/prefsStore';
 import { useProfileStore } from '../../state/profileStore';
 import { useProStore } from '../../state/proStore';
@@ -67,7 +66,6 @@ export default function ProfileTab() {
   const { isPro, tier, devOverride, setDevOverride } = useProStore();
   const prefs = usePrefsStore();
   // Without an account there is nothing to log out of or delete; "Delete all data" lives in Data & backup.
-  const signedIn = useAuthStore((s) => s.status === 'signedIn' && !!s.user);
   const [waterTarget, setWaterTarget] = useState<number | null>(null);
 
   useFocusEffect(
@@ -256,12 +254,9 @@ export default function ProfileTab() {
         </>
       ) : null}
 
-      {signedIn ? (
-        <>
-          <SectionHeader title={t('account.section')} />
-          <LogoutCard />
-        </>
-      ) : null}
+      {/* Always shown: without an account, "Delete" still erases everything on this device and starts over. */}
+      <SectionHeader title={t('account.section')} />
+      <LogoutCard />
 
       {/* 9. About */}
       <SectionHeader title={t('profile.about')} />

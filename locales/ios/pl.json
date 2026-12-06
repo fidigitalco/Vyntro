@@ -3,5 +3,7 @@
   "NSCameraUsageDescription": "Vyntro używa aparatu, gdy robisz zdjęcie postępów, fotografujesz posiłek, by oszacować wartości odżywcze, lub skanujesz kod kreskowy produktu. Zdjęcia postępów zostają na tym urządzeniu.",
   "NSPhotoLibraryUsageDescription": "Vyntro otwiera galerię zdjęć, gdy wybierasz zdjęcie postępów lub zdjęcie posiłku. Zdjęcia postępów zostają na tym urządzeniu.",
   "NSHealthShareUsageDescription": "Vyntro odczytuje Twoją masę ciała z Apple Zdrowie, by trend wagi był aktualny. Tylko jeśli to włączysz.",
-  "NSHealthUpdateUsageDescription": "Vyntro zapisuje ukończone treningi siłowe i zapisane wagi w Apple Zdrowie. Tylko jeśli to włączysz."
+  "NSHealthUpdateUsageDescription": "Vyntro zapisuje ukończone treningi siłowe i zapisane wagi w Apple Zdrowie. Tylko jeśli to włączysz.",
+  "NSMicrophoneUsageDescription": "Vyntro używa mikrofonu tylko podczas dyktowania pytania trenerowi AI.",
+  "NSSpeechRecognitionUsageDescription": "Vyntro zamienia Twoje pytanie mówione do trenera AI na tekst."
 }

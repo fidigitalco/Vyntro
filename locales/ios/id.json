@@ -3,5 +3,7 @@
   "NSCameraUsageDescription": "Vyntro memakai kamera saat Anda mengambil foto progres, memotret makanan untuk perkiraan nutrisi, atau memindai barcode makanan. Foto progres tetap di perangkat ini.",
   "NSPhotoLibraryUsageDescription": "Vyntro membuka galeri foto saat Anda memilih foto progres atau foto makanan. Foto progres tetap di perangkat ini.",
   "NSHealthShareUsageDescription": "Vyntro membaca berat badan Anda dari Apple Health agar tren berat badan tetap terbaru. Hanya jika Anda mengaktifkannya.",
-  "NSHealthUpdateUsageDescription": "Vyntro menyimpan latihan kekuatan yang selesai dan berat badan yang Anda catat ke Apple Health. Hanya jika Anda mengaktifkannya."
+  "NSHealthUpdateUsageDescription": "Vyntro menyimpan latihan kekuatan yang selesai dan berat badan yang Anda catat ke Apple Health. Hanya jika Anda mengaktifkannya.",
+  "NSMicrophoneUsageDescription": "Vyntro memakai mikrofon hanya saat kamu mendiktekan pertanyaan ke pelatih AI.",
+  "NSSpeechRecognitionUsageDescription": "Vyntro mengubah pertanyaan lisanmu ke pelatih AI menjadi teks."
 }

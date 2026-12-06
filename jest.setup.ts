@@ -8,6 +8,30 @@ jest.mock('expo-sqlite', () => ({
   SQLiteProvider: ({ children }: { children: unknown }) => children,
 }));
 
+// Speech recognition: tests drive it by emitting events through __speech.emit(name, payload).
+jest.mock('expo-speech-recognition', () => {
+  const listeners: Record<string, ((e: unknown) => void)[]> = {};
+  const emit = (name: string, e: unknown = {}) => (listeners[name] ?? []).forEach((f) => f(e));
+  (globalThis as unknown as { __speech: unknown }).__speech = { emit };
+  const { useEffect } = require('react');
+  return {
+    ExpoSpeechRecognitionModule: {
+      requestPermissionsAsync: jest.fn(async () => ({ granted: true })),
+      start: jest.fn(() => emit('start')),
+      stop: jest.fn(() => emit('end')),
+      abort: jest.fn(() => emit('end')),
+    },
+    useSpeechRecognitionEvent: (name: string, fn: (e: unknown) => void) => {
+      useEffect(() => {
+        (listeners[name] ??= []).push(fn);
+        return () => {
+          listeners[name] = (listeners[name] ?? []).filter((f) => f !== fn);
+        };
+      });
+    },
+  };
+});
+
 jest.mock('react-native-safe-area-context', () => require('react-native-safe-area-context/jest/mock').default);
 
 jest.mock('expo-haptics', () => ({

@@ -124,6 +124,29 @@ export default function Today() {
             {profile.name ? `${greetingFor(now)}, ${profile.name}` : greetingFor(now)}
           </AppText>
         </View>
+        {/* AI coach: always one tap away in the top corner. */}
+        <Pressable
+          onPress={() => router.push('/coach')}
+          accessibilityRole="button"
+          accessibilityLabel={tr('me.ai.title')}
+          accessibilityHint={tr('today.aiSubtitle')}
+          hitSlop={6}
+          style={({ pressed }) => ({
+            width: 48,
+            height: 48,
+            borderRadius: 24,
+            alignItems: 'center',
+            justifyContent: 'center',
+            borderWidth: 1,
+            borderColor: colors.primary,
+            backgroundColor: pressed ? colors.primaryTint : colors.surface,
+          })}
+        >
+          <Ionicons name="sparkles" size={22} color={colors.primary} />
+          <AppText variant="caption" color={colors.primary} style={{ fontSize: 10, lineHeight: 12, fontWeight: '700' }}>
+            AI
+          </AppText>
+        </Pressable>
       </Row>
 
       <SectionHeader title={tr('today.todaysTraining')} />
@@ -283,10 +306,6 @@ export default function Today() {
         <WaterCard units={profile.unitSystem} />
       </View>
 
-      {/* AI coach: one tap to ask a question about your training or food. */}
-      <Card style={{ marginTop: spacing.md }}>
-        <ListRow icon="sparkles-outline" title={tr('me.ai.title')} subtitle={tr('today.aiSubtitle')} onPress={() => router.push('/coach')} />
-      </Card>
 
       {latestWeight ? (
         <AppText variant="caption" color={colors.muted} style={{ marginTop: spacing.sm }}>

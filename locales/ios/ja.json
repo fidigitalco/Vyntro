@@ -3,5 +3,7 @@
   "NSCameraUsageDescription": "Vyntroは、進捗写真を撮るとき、栄養を推定するために食事を撮影するとき、または食品のバーコードをスキャンするときにカメラを使用します。進捗写真はこのデバイスに保存されます。",
   "NSPhotoLibraryUsageDescription": "Vyntroは、進捗写真や食事の写真を選ぶときに写真ライブラリを開きます。進捗写真はこのデバイスに保存されます。",
   "NSHealthShareUsageDescription": "Vyntroは、体重の推移を最新に保つためにApple Healthから体重を読み込みます。この機能をオンにした場合のみです。",
-  "NSHealthUpdateUsageDescription": "Vyntroは、完了した筋力トレーニングと記録した体重をApple Healthに保存します。この機能をオンにした場合のみです。"
+  "NSHealthUpdateUsageDescription": "Vyntroは、完了した筋力トレーニングと記録した体重をApple Healthに保存します。この機能をオンにした場合のみです。",
+  "NSMicrophoneUsageDescription": "Vyntro は AI コーチに質問を音声入力しているときだけマイクを使用します。",
+  "NSSpeechRecognitionUsageDescription": "Vyntro は AI コーチへの音声での質問をテキストに変換します。"
 }

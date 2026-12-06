@@ -3,5 +3,7 @@
   "NSCameraUsageDescription": "Vyntro kamerayı ilerleme fotoğrafı çektiğinizde, besin değeri tahmini için yemek fotoğrafı çektiğinizde veya ürün barkodu taradığınızda kullanır. İlerleme fotoğrafları bu cihazda kalır.",
   "NSPhotoLibraryUsageDescription": "Vyntro fotoğraf arşivinizi ilerleme fotoğrafı veya yemek fotoğrafı seçtiğinizde açar. İlerleme fotoğrafları bu cihazda kalır.",
   "NSHealthShareUsageDescription": "Vyntro, kilo trendiniz güncel kalsın diye vücut ağırlığınızı Apple Sağlık’tan okur. Yalnızca siz açarsanız.",
-  "NSHealthUpdateUsageDescription": "Vyntro tamamladığınız kuvvet antrenmanlarını ve kaydettiğiniz vücut ağırlığını Apple Sağlık’a kaydeder. Yalnızca siz açarsanız."
+  "NSHealthUpdateUsageDescription": "Vyntro tamamladığınız kuvvet antrenmanlarını ve kaydettiğiniz vücut ağırlığını Apple Sağlık’a kaydeder. Yalnızca siz açarsanız.",
+  "NSMicrophoneUsageDescription": "Vyntro mikrofonu yalnızca AI koça sorunu sesle söylerken kullanır.",
+  "NSSpeechRecognitionUsageDescription": "Vyntro AI koça sesle sorduğun soruyu metne çevirir."
 }

@@ -3,8 +3,7 @@ import { router, useFocusEffect } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useState } from 'react';
 import { ActivityIndicator, Pressable, Share, View } from 'react-native';
-import { AiCoach } from '../components/AiCoach';
-import { ScreenHeader, type IconName } from '../components/common';
+import { ListRow, ScreenHeader, type IconName } from '../components/common';
 import { AppText, Button, Card, ProgressBar, Row, Screen, SectionHeader } from '../components/ui';
 import { ML_PER_FL_OZ } from '../components/WaterCard';
 import { proteinIdeas, type GuideTip, type GuideTone } from '../domain/dailyGuide';
@@ -233,8 +232,10 @@ export default function MySummary() {
             ) : null}
           </Card>
 
-          {/* AI coach */}
-          <AiCoach snapshot={s} />
+          {/* AI coach: a chat on its own screen. */}
+          <Card style={{ marginTop: spacing.md }}>
+            <ListRow icon="sparkles-outline" title={t('me.ai.title')} subtitle={t('today.aiSubtitle')} onPress={() => router.push('/coach')} />
+          </Card>
 
           {/* About */}
           <SectionHeader title={t('me.about')} />

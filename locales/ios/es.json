@@ -3,5 +3,7 @@
   "NSCameraUsageDescription": "Vyntro usa la cámara cuando tomas una foto de progreso, fotografías una comida para estimar su nutrición o escaneas el código de barras de un alimento. Las fotos de progreso se quedan en este dispositivo.",
   "NSPhotoLibraryUsageDescription": "Vyntro abre tu fototeca cuando eliges una foto de progreso o de una comida. Las fotos de progreso se quedan en este dispositivo.",
   "NSHealthShareUsageDescription": "Vyntro lee tu peso corporal de Apple Salud para mantener al día la tendencia de tu peso. Solo si lo activas.",
-  "NSHealthUpdateUsageDescription": "Vyntro guarda en Apple Salud tus entrenamientos de fuerza completados y los pesos corporales que registras. Solo si lo activas."
+  "NSHealthUpdateUsageDescription": "Vyntro guarda en Apple Salud tus entrenamientos de fuerza completados y los pesos corporales que registras. Solo si lo activas.",
+  "NSMicrophoneUsageDescription": "Vyntro usa el micrófono solo mientras dictas una pregunta al coach de IA.",
+  "NSSpeechRecognitionUsageDescription": "Vyntro convierte en texto la pregunta que dictas al coach de IA."
 }

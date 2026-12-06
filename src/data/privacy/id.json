@@ -80,7 +80,8 @@
         "Vyntro meminta akses kamera atau galeri foto hanya saat Anda memakai fitur yang membutuhkannya.",
         "Foto progres: hanya foto yang Anda pilih yang disalin ke aplikasi. Foto tidak pernah diunggah.",
         "Foto makanan (pemindai makanan AI): foto yang Anda ambil atau pilih dikirim ke server kami untuk perkiraan nutrisi, seperti dijelaskan di bagian 9. Foto tidak disimpan.",
-        "Pemindai barcode: kamera membaca barcode di perangkat; tidak ada gambar yang keluar dari ponsel Anda. Hanya nomor barcode yang dikirim ke Open Food Facts (world.openfoodfacts.org), database makanan terbuka dan gratis, untuk mencari nilai gizi produk. Tidak ada akun atau data pribadi yang ikut dikirim. Kebijakan privasi Open Food Facts: https://world.openfoodfacts.org/privacy. Produk yang Anda tambahkan disimpan di makanan Anda di perangkat ini, sehingga memindainya lagi bisa dilakukan offline."
+        "Pemindai barcode: kamera membaca barcode di perangkat; tidak ada gambar yang keluar dari ponsel Anda. Hanya nomor barcode yang dikirim ke Open Food Facts (world.openfoodfacts.org), database makanan terbuka dan gratis, untuk mencari nilai gizi produk. Tidak ada akun atau data pribadi yang ikut dikirim. Kebijakan privasi Open Food Facts: https://world.openfoodfacts.org/privacy. Produk yang Anda tambahkan disimpan di makanan Anda di perangkat ini, sehingga memindainya lagi bisa dilakukan offline.",
+        "Mikrofon (dikte ke pelatih AI): mikrofon hanya dipakai saat kamu mendiktekan pertanyaan. Pengenalan suara ponsel (Apple di iPhone, Google di Android) mengubah ucapan menjadi teks dan dapat memproses audio di servernya. Vyntro tidak merekam atau menyimpan audio. Obrolan dengan pelatih AI hanya disimpan di perangkat ini; kamu bisa menghapusnya di riwayat obrolan."
       ]
     },
     {

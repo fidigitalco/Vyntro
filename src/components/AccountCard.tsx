@@ -83,7 +83,7 @@ export function AccountCard() {
 }
 
 /**
- * "Log out" (always shown; never deletes data) and "Delete account",
+ * "Log out" (when signed in; never deletes data) and "Delete account",
  * which removes the account (if any) and all data on this device.
  */
 export function LogoutCard() {
@@ -115,8 +115,12 @@ export function LogoutCard() {
 
   return (
     <Card style={{ gap: spacing.sm }}>
-      <Button label={t('account.exit')} variant="secondary" onPress={() => confirmSignOut(t)} disabled={!signedIn} />
-      <View style={{ height: 1, backgroundColor: colors.divider, marginVertical: spacing.sm }} />
+      {signedIn ? (
+        <>
+          <Button label={t('account.exit')} variant="secondary" onPress={() => confirmSignOut(t)} />
+          <View style={{ height: 1, backgroundColor: colors.divider, marginVertical: spacing.sm }} />
+        </>
+      ) : null}
       <AppText variant="caption" color={colors.textSecondary}>
         {t('account.deleteSubtitle')}
       </AppText>

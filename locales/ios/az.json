@@ -3,5 +3,7 @@
   "NSCameraUsageDescription": "Vyntro kameradan proqres şəkli çəkəndə, qida dəyərini hesablamaq üçün yemək şəkli çəkəndə və ya məhsul barkodunu skan edəndə istifadə edir. Proqres şəkilləri bu cihazda qalır.",
   "NSPhotoLibraryUsageDescription": "Vyntro foto qalereyanı proqres şəkli və ya yemək şəkli seçəndə açır. Proqres şəkilləri bu cihazda qalır.",
   "NSHealthShareUsageDescription": "Vyntro çəki tendensiyanız aktual qalsın deyə bədən çəkinizi Apple Health-dən oxuyur. Yalnız siz bunu aktiv etsəniz.",
-  "NSHealthUpdateUsageDescription": "Vyntro tamamladığınız güc məşqlərini və qeyd etdiyiniz bədən çəkisini Apple Health-ə yazır. Yalnız siz bunu aktiv etsəniz."
+  "NSHealthUpdateUsageDescription": "Vyntro tamamladığınız güc məşqlərini və qeyd etdiyiniz bədən çəkisini Apple Health-ə yazır. Yalnız siz bunu aktiv etsəniz.",
+  "NSMicrophoneUsageDescription": "Vyntro mikrofondan yalnız AI məşqçiyə sualı səslə deyəndə istifadə edir.",
+  "NSSpeechRecognitionUsageDescription": "Vyntro AI məşqçiyə səslə verdiyin sualı mətnə çevirir."
 }

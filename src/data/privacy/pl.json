@@ -80,7 +80,8 @@
         "Vyntro prosi o dostęp do aparatu lub galerii tylko wtedy, gdy korzystasz z funkcji, która tego wymaga.",
         "Zdjęcia postępów: do aplikacji kopiowane są tylko wybrane przez Ciebie zdjęcia. Nigdy nie są wysyłane.",
         "Zdjęcia posiłków (skaner jedzenia AI): zrobione lub wybrane zdjęcie jest wysyłane na nasz serwer w celu oszacowania wartości odżywczych, jak opisano w sekcji 9. Nie jest przechowywane.",
-        "Skaner kodów kreskowych: aparat odczytuje kod na urządzeniu; żaden obraz nie opuszcza telefonu. Tylko numer kodu jest wysyłany do Open Food Facts (world.openfoodfacts.org), darmowej, otwartej bazy żywności, by sprawdzić wartości odżywcze produktu. Nie są przy tym wysyłane żadne dane konta ani dane osobowe. Polityka prywatności Open Food Facts: https://world.openfoodfacts.org/privacy. Dodany produkt jest zapisywany w Twoich produktach na tym urządzeniu, więc ponowne skanowanie działa offline."
+        "Skaner kodów kreskowych: aparat odczytuje kod na urządzeniu; żaden obraz nie opuszcza telefonu. Tylko numer kodu jest wysyłany do Open Food Facts (world.openfoodfacts.org), darmowej, otwartej bazy żywności, by sprawdzić wartości odżywcze produktu. Nie są przy tym wysyłane żadne dane konta ani dane osobowe. Polityka prywatności Open Food Facts: https://world.openfoodfacts.org/privacy. Dodany produkt jest zapisywany w Twoich produktach na tym urządzeniu, więc ponowne skanowanie działa offline.",
+        "Mikrofon (dyktowanie trenerowi AI): mikrofon działa tylko podczas dyktowania pytania. Rozpoznawanie mowy telefonu (Apple na iPhonie, Google na Androidzie) zamienia mowę na tekst i może przetwarzać dźwięk na swoich serwerach. Vyntro nie nagrywa ani nie przechowuje dźwięku. Czaty z trenerem AI są zapisywane tylko na tym urządzeniu; możesz je usunąć w historii czatów."
       ]
     },
     {

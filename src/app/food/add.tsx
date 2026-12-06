@@ -88,19 +88,21 @@ export default function AddFood() {
   const [aiLeft, setAiLeft] = useState<number | null>(null);
   const runAi = async (kind: PhotoSource | 'text') => {
     if (aiBusy) return;
-    // Photo analysis runs on the Vyntro server (Claude); without it, say so instead of failing silently.
-    if (!api.available) {
-      Alert.alert(t('food.ai.offlineTitle'), t('food.ai.offlineBody'));
-      return;
-    }
     try {
       let res: Awaited<ReturnType<typeof foodAi.scanPhoto>>;
       if (kind === 'text') {
+        if (!api.available) return;
         setAiBusy('text');
         res = await foodAi.estimateText(db, query, lang);
       } else {
+        // Always ask for camera / photos access and open the picker, so the buttons respond as expected.
         const photo = await pickMealPhoto(kind);
         if (!photo) return;
+        // Photo analysis runs on the Vyntro server; without it, say so instead of failing silently.
+        if (!api.available) {
+          Alert.alert(t('food.ai.offlineTitle'), t('food.ai.offlineBody'));
+          return;
+        }
         setAiBusy(kind);
         res = await foodAi.scanPhoto(db, photo, lang);
       }
@@ -251,12 +253,24 @@ export default function AddFood() {
     }
   };
 
+  // Back goes one step at a time: close the AI results or the chosen food first, then leave the screen.
+  const goBack = () => {
+    if (ai) return setAi(null);
+    if (picked || creating) {
+      setPicked(null);
+      setCreating(false);
+      return;
+    }
+    if (router.canGoBack()) router.back();
+    else router.replace('/nutrition');
+  };
+
   const editFood = (f: Food) => router.push({ pathname: '/food/edit', params: { id: f.id } });
   const summaryOf = (kcal: number, protein: number) => t('food.simple.summary', { kcal: Math.round(kcal), protein: r1(protein) });
 
   return (
     <Screen>
-      <ScreenHeader title={t('food.simple.addFood')} />
+      <ScreenHeader title={t('food.simple.addFood')} onBack={goBack} />
 
       <SegmentedControl<Meal>
         accessibilityLabel={t('food.simple.meal')}

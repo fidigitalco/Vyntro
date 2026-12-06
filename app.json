@@ -80,6 +80,14 @@
         }
       ],
       [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Vyntro uses the microphone only while you dictate a question to the AI coach.",
+          "speechRecognitionPermission": "Vyntro turns your spoken question to the AI coach into text.",
+          "androidSpeechServicePackages": ["com.google.android.googlequicksearchbox"]
+        }
+      ],
+      [
         "expo-splash-screen",
         {
           "image": "./assets/splash-icon.png",
