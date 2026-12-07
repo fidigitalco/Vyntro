@@ -293,4 +293,46 @@ export const exercisesId: ExerciseTextMap = {
     instructions: 'Tekuk di pinggul dan ayunkan kettlebell ke belakang, lalu hentakkan pinggul ke depan untuk mengayunkannya setinggi dada.',
     safetyNotes: 'Ini gerakan engsel pinggul, bukan squat atau angkat lengan.',
   },
+
+  // ---------- Kardio ----------
+  running: {
+    name: 'Lari',
+    instructions: 'Di luar ruangan atau di treadmill. Berlari dengan badan tegak dan bahu rileks, mendarat lembut di bawah pinggul, dan jaga kecepatan yang bisa dipertahankan. Catat menit dan, jika tahu, jaraknya.',
+    safetyNotes: 'Tambah waktu dan jarak secara bertahap. Lakukan pemanasan dengan beberapa menit jogging ringan atau jalan kaki.',
+  },
+  incline_walk: {
+    name: 'Jalan Menanjak di Treadmill',
+    instructions: 'Atur kemiringan dan kecepatan jalan cepat. Berdiri tegak dan ayunkan lengan secara alami tanpa berpegangan pada rel.',
+    safetyNotes: 'Turunkan kemiringan atau kecepatan jika perlu berpegangan. Jepitkan kunci pengaman ke pakaian.',
+  },
+  cycling: {
+    name: 'Sepeda Statis',
+    instructions: 'Atur sadel agar lutut sedikit menekuk saat pedal di titik terbawah. Kayuh dengan mulus pada irama stabil dan sesuaikan resistansi dengan usaha.',
+    safetyNotes: 'Sadel yang terlalu rendah membebani lutut. Jaga tubuh bagian atas tetap rileks.',
+  },
+  rowing_machine: {
+    name: 'Mesin Dayung',
+    instructions: 'Dorong dengan kaki dulu, lalu condongkan badan sedikit ke belakang dan tarik pegangan ke arah rusuk bawah. Kembali dengan urutan terbalik: lengan, badan, lalu kaki.',
+    safetyNotes: 'Jaga punggung tetap lurus dan hindari membungkuk di awal tarikan. Sebagian besar tenaga berasal dari kaki.',
+  },
+  elliptical: {
+    name: 'Elliptical Trainer',
+    instructions: 'Berdiri tegak, dorong dan tarik pegangan sambil menggerakkan pedal dengan langkah yang mulus. Naikkan resistansi atau kemiringan agar lebih berat.',
+    safetyNotes: 'Jaga seluruh telapak kaki tetap di pedal dan lutut tidak terkunci.',
+  },
+  stair_climber: {
+    name: 'Stair Climber',
+    instructions: 'Melangkah dengan tempo stabil, seluruh telapak kaki di setiap anak tangga. Tetap tegak dan gunakan rel hanya untuk keseimbangan.',
+    safetyNotes: 'Mulai pelan-pelan; bersandar pada rel mengambil kerja dari kaki.',
+  },
+  jump_rope: {
+    name: 'Lompat Tali',
+    instructions: 'Putar tali dengan pergelangan tangan, siku dekat badan. Lakukan lompatan kecil dan cepat dengan bagian depan telapak kaki.',
+    safetyNotes: 'Melompatlah di permukaan yang empuk dan tambah waktu secara perlahan untuk melindungi betis dan tulang kering.',
+  },
+  swimming: {
+    name: 'Renang',
+    instructions: 'Gaya apa saja dengan tempo stabil. Bernapas berirama dan jaga tubuh tetap memanjang dan dekat permukaan air.',
+    safetyNotes: 'Berenanglah di tempat yang aman dan diawasi, dan istirahat di tepi kolam kapan pun perlu.',
+  },
 };

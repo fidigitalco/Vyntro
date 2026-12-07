@@ -13,11 +13,12 @@ import type { UnitSystem, WorkoutSet } from '../../domain/models';
 import { suggestNext, type ProgressionSuggestion, type SessionPerformance } from '../../domain/progression';
 import { fromDisplayWeight, parseDecimal, toDisplayWeight, weightUnit } from '../../domain/units';
 import { workoutRepository, type WorkoutDetail, type WorkoutExerciseDetail } from '../../repositories/workoutRepository';
-import { onWorkoutCompleted } from '../../services/healthSync';
+import { healthActivity, onWorkoutCompleted } from '../../services/healthSync';
 import { useProfileStore } from '../../state/profileStore';
 import { usePrefsStore } from '../../state/prefsStore';
 import { useRestTimer } from '../../state/restTimer';
-import { MuscleMap } from '../../components/MuscleMap';
+import { distanceUnit, formatCardioSet, fromDisplayDistance, isCardio, toDisplayDistance } from '../../domain/cardio';
+import { ExerciseMotion } from '../../components/ExerciseMotion';
 import { colors, radius, spacing, TOUCH_TARGET } from '../../theme';
 import { errorText, useT } from '../../i18n';
 import { exerciseName } from '../../i18n/exercises';
@@ -147,7 +148,7 @@ export default function ActiveWorkout() {
               await workoutRepository.complete(db, workout.id);
               stopRest();
               const done = await workoutRepository.get(db, workout.id);
-              if (done) onWorkoutCompleted(db, done.workout.startedAt, done.workout.endedAt);
+              if (done) onWorkoutCompleted(db, done.workout.startedAt, done.workout.endedAt, healthActivity(done.exercises));
               Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
               router.replace({ pathname: '/workout/[id]', params: { id: workout.id, fresh: '1' } });
             } catch (e) {
@@ -227,7 +228,7 @@ export default function ActiveWorkout() {
               onApply={(s) => applySuggestion(we, s)}
               onDismiss={() => setDismissed(new Set(dismissed).add(we.id))}
               act={act}
-              onCompleted={() => startRest(we.restSeconds)}
+              onCompleted={() => (isCardio(we.exercise) ? null : startRest(we.restSeconds))}
             />
           ))}
 
@@ -297,8 +298,11 @@ function ExerciseCard({
   const u = weightUnit(units);
   const name = exerciseName(we.exercise);
   const s = insight?.suggestion;
-  const showLoad = we.exercise.loadType !== 'bodyweight' || we.sets.some((x) => x.weightKg > 0);
-  const loadLabel = we.exercise.loadType === 'assisted' ? t('workout.assistUnit', { unit: u }) : we.exercise.loadType === 'bodyweight' ? t('workout.plusUnit', { unit: u }) : u;
+  const cardio = isCardio(we.exercise);
+  const showLoad = cardio || we.exercise.loadType !== 'bodyweight' || we.sets.some((x) => x.weightKg > 0);
+  const loadLabel = cardio
+    ? distanceUnit(units)
+    : we.exercise.loadType === 'assisted' ? t('workout.assistUnit', { unit: u }) : we.exercise.loadType === 'bodyweight' ? t('workout.plusUnit', { unit: u }) : u;
 
   const menu = () =>
     Alert.alert(name, undefined, [
@@ -309,22 +313,25 @@ function ExerciseCard({
       { text: t('common.actions.cancel'), style: 'cancel' as const },
     ]);
 
-  const fmtSet = (w: number, r: number) => (w > 0 ? `${toDisplayWeight(w, units)}×${r}` : `${r}`);
+  const fmtSet = (w: number, r: number) =>
+    cardio ? formatCardioSet({ weightKg: w, reps: r }, units) : w > 0 ? `${toDisplayWeight(w, units)}×${r}` : `${r}`;
 
   return (
     <Card style={{ gap: spacing.md }}>
       <Row style={{ alignItems: 'flex-start', gap: spacing.md }}>
-        <MuscleMap primary={we.exercise.primaryMuscle} secondary={we.exercise.secondaryMuscles} sides="best" height={64} />
+        <ExerciseMotion exercise={we.exercise} size={72} animate />
         <View style={{ flex: 1, gap: 2 }}>
           <AppText variant="heading">{name}</AppText>
           <AppText variant="caption" color={colors.textSecondary}>
-            {t('workout.targetLine', {
-              sets: we.targetSets,
-              repMin: we.repMin,
-              repMax: we.repMax,
-              rest: we.restSeconds,
-              muscle: muscleLabel(we.exercise.primaryMuscle),
-            })}
+            {cardio
+              ? t('workout.cardioTarget', { min: we.repMin, max: we.repMax, muscle: muscleLabel(we.exercise.primaryMuscle) })
+              : t('workout.targetLine', {
+                  sets: we.targetSets,
+                  repMin: we.repMin,
+                  repMax: we.repMax,
+                  rest: we.restSeconds,
+                  muscle: muscleLabel(we.exercise.primaryMuscle),
+                })}
           </AppText>
           {insight?.previous ? (
             <AppText variant="caption" color={colors.muted}>
@@ -372,7 +379,7 @@ function ExerciseCard({
           </AppText>
         ) : null}
         <AppText variant="caption" color={colors.muted} style={{ flex: 1, textAlign: 'center' }}>
-          {t('workout.colReps')}
+          {cardio ? t('workout.colMinutes') : t('workout.colReps')}
         </AppText>
         {showRpe ? (
           <AppText variant="caption" color={colors.muted} style={{ flex: 0.8, textAlign: 'center' }}>
@@ -387,11 +394,12 @@ function ExerciseCard({
           key={`${set.id}-${version}`}
           set={set}
           units={units}
+          cardio={cardio}
           showLoad={showLoad}
           showRpe={showRpe}
           // Same set last time (or its last set): its weight is filled in, its reps are the hint.
           prev={insight?.previous?.sets[set.setIndex] ?? insight?.previous?.sets.at(-1) ?? null}
-          placeholderReps={`${we.repMin}–${we.repMax}`}
+          placeholderReps={cardio ? String(we.repMin) : `${we.repMin}–${we.repMax}`}
           act={act}
           onCompleted={onCompleted}
         />
@@ -422,6 +430,7 @@ function ExerciseCard({
 function SetRow({
   set,
   units,
+  cardio,
   showLoad,
   showRpe,
   prev,
@@ -431,6 +440,8 @@ function SetRow({
 }: {
   set: WorkoutSet;
   units: UnitSystem;
+  /** Cardio: the load field is distance (km/mi), reps are minutes. */
+  cardio: boolean;
   showLoad: boolean;
   showRpe: boolean;
   prev: { weightKg: number; reps: number } | null;
@@ -441,16 +452,18 @@ function SetRow({
   const db = useSQLiteContext();
   const t = useT();
   const n = set.setIndex + 1;
-  const prevWeight = prev && prev.weightKg > 0 ? String(toDisplayWeight(prev.weightKg, units)) : '';
+  const toDisp = (kg: number) => (cardio ? toDisplayDistance(kg, units) : toDisplayWeight(kg, units));
+  const fromDisp = (v: number) => (cardio ? fromDisplayDistance(v, units) : fromDisplayWeight(v, units));
+  const prevWeight = prev && prev.weightKg > 0 ? String(toDisp(prev.weightKg)) : '';
   // null = not typed yet: show last time's weight (it loads a moment after the screen opens).
-  const [typedW, setW] = useState<string | null>(set.weightKg > 0 ? String(toDisplayWeight(set.weightKg, units)) : null);
+  const [typedW, setW] = useState<string | null>(set.weightKg > 0 ? String(toDisp(set.weightKg)) : null);
   const w = typedW ?? (set.completed ? '' : prevWeight);
   const [r, setR] = useState(set.reps > 0 ? String(set.reps) : '');
   const [rpe, setRpe] = useState(set.rpe !== null ? String(set.rpe) : '');
   const repsRef = useRef<ComponentRef<typeof TextInput>>(null);
 
   const parsed = () => {
-    const weight = w.trim() === '' ? 0 : parseDecimal(w, { min: 0, max: units === 'metric' ? 1000 : 2200 });
+    const weight = w.trim() === '' ? 0 : parseDecimal(w, { min: 0, max: cardio ? (units === 'metric' ? 1000 : 600) : units === 'metric' ? 1000 : 2200 });
     const reps = r.trim() === '' ? null : parseDecimal(r, { min: 0, max: 1000 });
     const rpeVal = rpe.trim() === '' ? null : parseDecimal(rpe, { min: 1, max: 10 });
     return { weight, reps, rpeVal, rpeInvalid: rpe.trim() !== '' && rpeVal === null };
@@ -462,7 +475,7 @@ function SetRow({
     if (p.weight === null || p.rpeInvalid) return;
     act(() =>
       workoutRepository.updateSet(db, set.id, {
-        weightKg: fromDisplayWeight(p.weight!, units),
+        weightKg: fromDisp(p.weight!),
         reps: p.reps !== null ? Math.round(p.reps) : 0,
         rpe: p.rpeVal,
       }),
@@ -476,12 +489,13 @@ function SetRow({
     }
     const p = parsed();
     if (p.weight === null) return Alert.alert(t('workout.checkWeight'), t('workout.enterNumber'));
-    if (p.reps === null || p.reps < 1) return Alert.alert(t('workout.addReps'), t('workout.addRepsBody'));
+    if (p.reps === null || p.reps < 1)
+      return cardio ? Alert.alert(t('workout.addMinutes'), t('workout.addMinutesBody')) : Alert.alert(t('workout.addReps'), t('workout.addRepsBody'));
     if (p.rpeInvalid) return Alert.alert(t('workout.checkRpe'), t('workout.checkRpeBody'));
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
     act(async () => {
       await workoutRepository.updateSet(db, set.id, {
-        weightKg: fromDisplayWeight(p.weight!, units),
+        weightKg: fromDisp(p.weight!),
         reps: Math.round(p.reps!),
         rpe: p.rpeVal,
         completed: true,
@@ -540,7 +554,7 @@ function SetRow({
           keyboardType="decimal-pad"
           selectTextOnFocus
           editable={!set.completed}
-          accessibilityLabel={t('workout.setWeight', { n, unit: weightUnit(units) })}
+          accessibilityLabel={cardio ? t('workout.setDistance', { n, unit: distanceUnit(units) }) : t('workout.setWeight', { n, unit: weightUnit(units) })}
           returnKeyType="next"
           onSubmitEditing={() => repsRef.current?.focus()}
           style={[inputStyle, { flex: 1.2 }]}
@@ -556,7 +570,7 @@ function SetRow({
         keyboardType="number-pad"
         selectTextOnFocus
         editable={!set.completed}
-        accessibilityLabel={t('workout.setReps', { n })}
+        accessibilityLabel={cardio ? t('workout.setMinutes', { n }) : t('workout.setReps', { n })}
         placeholder={prev && prev.reps > 0 ? String(prev.reps) : placeholderReps}
         placeholderTextColor={colors.muted}
         style={inputStyle}

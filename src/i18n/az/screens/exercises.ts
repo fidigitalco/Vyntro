@@ -10,6 +10,7 @@ export const exercises: Translation['exercises'] = {
     search: 'Axtarış',
     searchPlaceholder: 'məs. çömbəlmə, dartma, bükmə',
     all: 'Hamısı',
+    cardio: 'Kardio',
     customName: '{{name}} (fərdi)',
     rowSubtitle: '{{muscle}} · {{equipment}} · {{mechanic}}',
     noMatch: 'Uyğun hərəkət tapılmadı. Başqa axtarış edin və ya fərdi hərəkət yaradın.',
@@ -25,6 +26,7 @@ export const exercises: Translation['exercises'] = {
     primary: 'Əsas: {{muscle}}',
     alsoWorks: ' · Həmçinin işləyir: {{muscles}}',
     howTo: 'Necə yerinə yetirmək',
+    motionA11y: "{{name}}: fiqur hərəkəti göstərir; {{muscle}} işıqlanır",
     safety: 'Təhlükəsizlik',
     limitationWarning: 'Bu hərəkət profilinizdə qeyd etdiyiniz nahiyəni yükləyə bilər: {{areas}}. Yüngül çəki götürün, ağrısız hərəkət aralığında edin və ya başqası ilə əvəz edin.',
     guidance:

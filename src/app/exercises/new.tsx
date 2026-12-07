@@ -17,6 +17,8 @@ import { useProfileStore } from '../../state/profileStore';
 import { colors, spacing } from '../../theme';
 import { errorText, useT } from '../../i18n';
 
+const LOAD_TYPES: ExerciseLoadType[] = ['weighted', 'bodyweight', 'assisted', 'cardio'];
+
 export default function NewExercise() {
   const db = useSQLiteContext();
   const t = useT();
@@ -127,16 +129,12 @@ export default function NewExercise() {
           <AppText variant="label" color={colors.textSecondary}>
             {t('exercises.create.load')}
           </AppText>
-          <SegmentedControl<ExerciseLoadType>
-            accessibilityLabel={t('exercises.create.loadType')}
-            value={loadType}
-            onChange={setLoadType}
-            options={[
-              { value: 'weighted', label: loadTypeShortLabel('weighted') },
-              { value: 'bodyweight', label: loadTypeShortLabel('bodyweight') },
-              { value: 'assisted', label: loadTypeShortLabel('assisted') },
-            ]}
-          />
+          {/* Four kinds (cardio = minutes + distance): chips wrap where long labels wouldn't fit a segmented bar. */}
+          <View accessibilityLabel={t('exercises.create.loadType')} style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs }}>
+            {LOAD_TYPES.map((l) => (
+              <Chip key={l} label={loadTypeShortLabel(l)} selected={loadType === l} onPress={() => setLoadType(l)} />
+            ))}
+          </View>
         </View>
 
         <SegmentedControl<Mechanic>

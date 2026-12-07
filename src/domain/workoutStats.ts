@@ -29,10 +29,10 @@ export const workingSets = (sets: StatSet[]) => sets.filter((s) => s.completed &
 
 /**
  * Volume load (kg × reps). Only meaningful for externally loaded movements:
- * bodyweight sets only count added load, assisted sets are excluded.
+ * bodyweight sets only count added load; assisted and cardio sets are excluded.
  */
 export function exerciseVolume(e: StatExercise): number {
-  if (e.loadType === 'assisted') return 0;
+  if (e.loadType === 'assisted' || e.loadType === 'cardio') return 0;
   return workingSets(e.sets).reduce((sum, s) => sum + s.weightKg * s.reps, 0);
 }
 
@@ -113,7 +113,8 @@ export function workoutTotals(exercises: StatExercise[], startedAt: string, ende
     durationMinutes: duration,
     exercisesDone: done.length,
     workingSets: done.reduce((n, e) => n + workingSets(e.sets).length, 0),
-    totalReps: done.reduce((n, e) => n + workingSets(e.sets).reduce((r, s) => r + s.reps, 0), 0),
+    // Cardio reps are minutes, not reps.
+    totalReps: done.filter((e) => e.loadType !== 'cardio').reduce((n, e) => n + workingSets(e.sets).reduce((r, s) => r + s.reps, 0), 0),
     volumeKg: Math.round(done.reduce((v, e) => v + exerciseVolume(e), 0)),
   };
 }

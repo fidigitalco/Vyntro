@@ -366,4 +366,54 @@ export const EXERCISE_SEED: Seed[] = [
     instructions: 'Hinge and hike the bell back, then snap the hips forward to swing it to chest height.',
     safetyNotes: 'It’s a hip hinge, not a squat or arm raise.',
   },
+
+  // ---------- Cardio (logged as minutes + optional distance) ----------
+  {
+    id: 'running', name: 'Running', primaryMuscle: 'quads', secondaryMuscles: ['hamstrings', 'calves', 'glutes'],
+    equipment: 'bodyweight', loadType: 'cardio', mechanic: 'compound', weightIncrementKg: 0.5,
+    instructions: 'Outdoors or on a treadmill. Run tall with relaxed shoulders, land softly under your hips and keep a pace you can hold. Log minutes and, if you know it, the distance.',
+    safetyNotes: 'Build time and distance gradually. Warm up with a few minutes of easy jogging or walking.',
+  },
+  {
+    id: 'incline_walk', name: 'Incline Treadmill Walk', primaryMuscle: 'glutes', secondaryMuscles: ['quads', 'calves'],
+    equipment: 'machine', loadType: 'cardio', mechanic: 'compound', weightIncrementKg: 0.5,
+    instructions: 'Set an incline and a brisk walking speed. Stand tall and swing the arms naturally, without holding the rails.',
+    safetyNotes: 'Lower the incline or the speed if you need to hold on. Clip the safety key to your clothes.',
+  },
+  {
+    id: 'cycling', name: 'Cycling (Stationary Bike)', primaryMuscle: 'quads', secondaryMuscles: ['glutes', 'hamstrings', 'calves'],
+    equipment: 'machine', loadType: 'cardio', mechanic: 'compound', weightIncrementKg: 0.5,
+    instructions: 'Set the seat so the knee is slightly bent at the bottom of the pedal stroke. Pedal smoothly at a steady cadence and adjust the resistance to your effort.',
+    safetyNotes: 'A seat that is too low strains the knees. Keep the upper body relaxed.',
+  },
+  {
+    id: 'rowing_machine', name: 'Rowing Machine', primaryMuscle: 'back', secondaryMuscles: ['quads', 'glutes', 'biceps', 'core'],
+    equipment: 'machine', loadType: 'cardio', mechanic: 'compound', weightIncrementKg: 0.5,
+    instructions: 'Push with the legs first, then lean back slightly and pull the handle to the lower ribs. Return in reverse order: arms, body, then legs.',
+    safetyNotes: 'Keep the back straight and avoid rounding at the catch. Most of the power comes from the legs.',
+  },
+  {
+    id: 'elliptical', name: 'Elliptical Trainer', primaryMuscle: 'quads', secondaryMuscles: ['glutes', 'hamstrings'],
+    equipment: 'machine', loadType: 'cardio', mechanic: 'compound', weightIncrementKg: 0.5,
+    instructions: 'Stand tall, push and pull the handles while moving the pedals in a smooth stride. Raise the resistance or the incline to work harder.',
+    safetyNotes: 'Keep your whole foot on the pedals and the knees soft.',
+  },
+  {
+    id: 'stair_climber', name: 'Stair Climber', primaryMuscle: 'glutes', secondaryMuscles: ['quads', 'calves'],
+    equipment: 'machine', loadType: 'cardio', mechanic: 'compound', weightIncrementKg: 0.5,
+    instructions: 'Step at a steady pace with the whole foot on each step. Stay upright and use the rails only for balance.',
+    safetyNotes: 'Start slowly; leaning on the rails takes the work away from the legs.',
+  },
+  {
+    id: 'jump_rope', name: 'Jump Rope', primaryMuscle: 'calves', secondaryMuscles: ['quads', 'shoulders'],
+    equipment: 'other', loadType: 'cardio', mechanic: 'compound', weightIncrementKg: 0.5,
+    instructions: 'Turn the rope with the wrists, elbows close to the body. Make small, quick jumps on the balls of the feet.',
+    safetyNotes: 'Jump on a forgiving surface and build up the time slowly to spare the calves and shins.',
+  },
+  {
+    id: 'swimming', name: 'Swimming', primaryMuscle: 'back', secondaryMuscles: ['shoulders', 'core', 'triceps'],
+    equipment: 'bodyweight', loadType: 'cardio', mechanic: 'compound', weightIncrementKg: 0.5,
+    instructions: 'Any stroke at a steady pace. Breathe rhythmically and keep the body long and close to the surface.',
+    safetyNotes: 'Swim where it is safe and supervised, and rest at the wall whenever you need to.',
+  },
 ];

@@ -129,7 +129,11 @@ async function listBackups(folder: string, prefix: string): Promise<DriveFile[]>
   const r = await drive(
     `${API}/files?q=${q(`'${folder}' in parents and name contains '${prefix}' and trashed=false`)}&orderBy=name desc&pageSize=100&fields=files(id,name)`,
   );
-  return ((await r.json()) as { files: DriveFile[] }).files.filter((f) => f.name.startsWith(prefix) && f.name.endsWith('.json'));
+  // Backups are CSV now; older ones were JSON. Newest date first, and on the same day the CSV wins.
+  const rank = (n: string) => n.replace(/\.json$/, '.a');
+  return ((await r.json()) as { files: DriveFile[] }).files
+    .filter((f) => f.name.startsWith(prefix) && (f.name.endsWith('.csv') || f.name.endsWith('.json')))
+    .sort((a, b) => (rank(a.name) < rank(b.name) ? 1 : rank(a.name) > rank(b.name) ? -1 : 0));
 }
 
 export const googleDrive = {
@@ -199,15 +203,15 @@ export const googleDrive = {
     if (existing) {
       await drive(`${UPLOAD}/files/${existing.id}?uploadType=media`, {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'text/csv; charset=UTF-8' },
         body: contents,
       });
     } else {
       const boundary = `vyntro${Date.now()}`;
       const body =
         `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n` +
-        JSON.stringify({ name, parents: [folder], mimeType: 'application/json' }) +
-        `\r\n--${boundary}\r\nContent-Type: application/json\r\n\r\n${contents}\r\n--${boundary}--`;
+        JSON.stringify({ name, parents: [folder], mimeType: 'text/csv' }) +
+        `\r\n--${boundary}\r\nContent-Type: text/csv; charset=UTF-8\r\n\r\n${contents}\r\n--${boundary}--`;
       await drive(`${UPLOAD}/files?uploadType=multipart&fields=id`, {
         method: 'POST',
         headers: { 'Content-Type': `multipart/related; boundary=${boundary}` },

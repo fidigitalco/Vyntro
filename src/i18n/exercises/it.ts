@@ -292,4 +292,46 @@ export const exercisesIt: ExerciseTextMap = {
     instructions: "Piegati sulle anche e porta il kettlebell indietro tra le gambe, poi spingi le anche in avanti con decisione per farlo oscillare fino all'altezza del petto.",
     safetyNotes: "È un movimento di cerniera dell'anca, non uno squat né un'alzata con le braccia.",
   },
+
+  // ---------- Cardio ----------
+  running: {
+    name: "Corsa",
+    instructions: "All'aperto o sul tapis roulant. Corri con il busto eretto e le spalle rilassate, appoggia il piede morbido sotto le anche e tieni un ritmo che riesci a mantenere. Registra i minuti e, se la conosci, la distanza.",
+    safetyNotes: "Aumenta tempo e distanza gradualmente. Riscaldati con qualche minuto di corsa leggera o camminata.",
+  },
+  incline_walk: {
+    name: "Camminata in pendenza sul tapis roulant",
+    instructions: "Imposta una pendenza e una velocità di camminata sostenuta. Stai dritto e muovi le braccia in modo naturale, senza tenerti ai corrimano.",
+    safetyNotes: "Riduci la pendenza o la velocità se hai bisogno di tenerti. Aggancia la chiave di sicurezza ai vestiti.",
+  },
+  cycling: {
+    name: "Cyclette",
+    instructions: "Regola la sella in modo che il ginocchio resti leggermente piegato nel punto più basso della pedalata. Pedala in modo fluido a cadenza costante e regola la resistenza in base allo sforzo.",
+    safetyNotes: "Una sella troppo bassa sovraccarica le ginocchia. Tieni rilassata la parte superiore del corpo.",
+  },
+  rowing_machine: {
+    name: "Vogatore",
+    instructions: "Spingi prima con le gambe, poi inclinati leggermente indietro e tira la maniglia verso le costole basse. Torna in ordine inverso: braccia, busto, poi gambe.",
+    safetyNotes: "Tieni la schiena dritta ed evita di incurvarla all'inizio della vogata. Gran parte della potenza viene dalle gambe.",
+  },
+  elliptical: {
+    name: "Ellittica",
+    instructions: "Stai dritto, spingi e tira le maniglie mentre muovi i pedali con una falcata fluida. Aumenta la resistenza o la pendenza per lavorare di più.",
+    safetyNotes: "Tieni tutto il piede sui pedali e le ginocchia morbide.",
+  },
+  stair_climber: {
+    name: "Simulatore di scale",
+    instructions: "Sali a ritmo costante con tutto il piede su ogni gradino. Stai dritto e usa i corrimano solo per l'equilibrio.",
+    safetyNotes: "Inizia piano; appoggiarti ai corrimano toglie lavoro alle gambe.",
+  },
+  jump_rope: {
+    name: "Salto con la corda",
+    instructions: "Fai girare la corda con i polsi, gomiti vicini al corpo. Fai salti piccoli e rapidi sugli avampiedi.",
+    safetyNotes: "Salta su una superficie che ammortizza e aumenta il tempo gradualmente per risparmiare polpacci e tibie.",
+  },
+  swimming: {
+    name: "Nuoto",
+    instructions: "Qualsiasi stile a ritmo costante. Respira in modo ritmico e tieni il corpo allungato e vicino alla superficie.",
+    safetyNotes: "Nuota in un luogo sicuro e sorvegliato, e riposati a bordo vasca quando ne hai bisogno.",
+  },
 };

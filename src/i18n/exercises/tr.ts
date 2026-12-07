@@ -301,4 +301,46 @@ export const exercisesTr: ExerciseTextMap = {
     instructions: 'Kalçadan menteşe hareketiyle eğilip kettlebellı bacaklarınızın arasından geriye savurun, ardından kalçanızı hızla öne iterek göğüs hizasına kadar sallayın.',
     safetyNotes: 'Bu bir kalça menteşe hareketidir; squat ya da kol kaldırma değildir.',
   },
+
+  // ---------- Kardiyo ----------
+  running: {
+    name: 'Koşu',
+    instructions: 'Dışarıda ya da koşu bandında. Dik durun, omuzlarınızı gevşek tutun, ayaklarınızı kalçanızın altına yumuşakça basın ve sürdürebileceğiniz bir tempoda koşun. Dakikaları ve biliyorsanız mesafeyi kaydedin.',
+    safetyNotes: 'Süreyi ve mesafeyi kademeli olarak artırın. Birkaç dakika hafif tempolu koşu ya da yürüyüşle ısının.',
+  },
+  incline_walk: {
+    name: 'Eğimli Koşu Bandı Yürüyüşü',
+    instructions: 'Bir eğim ve tempolu bir yürüyüş hızı ayarlayın. Dik durun ve tutamaklara tutunmadan kollarınızı doğal şekilde sallayın.',
+    safetyNotes: 'Tutunmanız gerekiyorsa eğimi ya da hızı düşürün. Güvenlik anahtarını kıyafetinize takın.',
+  },
+  cycling: {
+    name: 'Kondisyon Bisikleti',
+    instructions: 'Seleyi, pedal en alt noktadayken diziniz hafifçe bükülü kalacak şekilde ayarlayın. Sabit bir ritimde akıcı şekilde pedal çevirin ve direnci eforunuza göre ayarlayın.',
+    safetyNotes: 'Çok alçak bir sele dizleri zorlar. Üst vücudunuzu gevşek tutun.',
+  },
+  rowing_machine: {
+    name: 'Kürek Makinesi',
+    instructions: 'Önce bacaklarla itin, sonra hafifçe geriye yaslanıp tutamağı alt kaburgalarınıza çekin. Ters sırayla dönün: kollar, gövde, sonra bacaklar.',
+    safetyNotes: 'Sırtınızı düz tutun ve çekişin başında kamburlaşmayın. Gücün büyük kısmı bacaklardan gelir.',
+  },
+  elliptical: {
+    name: 'Eliptik Bisiklet',
+    instructions: 'Dik durun, pedalları akıcı bir adımla hareket ettirirken kolları itip çekin. Daha fazla zorlanmak için direnci ya da eğimi artırın.',
+    safetyNotes: 'Ayağınızın tamamını pedallarda, dizlerinizi hafif bükülü tutun.',
+  },
+  stair_climber: {
+    name: 'Merdiven Makinesi',
+    instructions: 'Her basamağa ayağınızın tamamını basarak sabit bir tempoda adım atın. Dik durun ve tutamakları yalnızca denge için kullanın.',
+    safetyNotes: 'Yavaş başlayın; tutamaklara yaslanmak yükü bacaklardan alır.',
+  },
+  jump_rope: {
+    name: 'İp Atlama',
+    instructions: 'İpi bileklerinizle çevirin, dirsekleriniz vücudunuza yakın olsun. Ayaklarınızın ön kısmında küçük, hızlı sıçramalar yapın.',
+    safetyNotes: 'Baldırlarınızı ve kaval kemiklerinizi korumak için yumuşak bir zeminde atlayın ve süreyi yavaş yavaş artırın.',
+  },
+  swimming: {
+    name: 'Yüzme',
+    instructions: 'Herhangi bir stilde sabit bir tempoda. Ritmik nefes alın, vücudunuzu uzun ve yüzeye yakın tutun.',
+    safetyNotes: 'Güvenli ve gözetimli bir yerde yüzün, ihtiyaç duyduğunuzda havuz kenarında dinlenin.',
+  },
 };

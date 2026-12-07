@@ -292,4 +292,46 @@ export const exercisesPt: ExerciseTextMap = {
     instructions: 'Incline o quadril e leve o kettlebell para trás entre as pernas; depois projete o quadril à frente para balançá-lo até a altura do peito.',
     safetyNotes: 'É uma flexão de quadril, não um agachamento nem uma elevação de braços.',
   },
+
+  // ---------- Cardio ----------
+  running: {
+    name: 'Corrida',
+    instructions: 'Ao ar livre ou na esteira. Corra com o tronco ereto e os ombros relaxados, pise suavemente sob o quadril e mantenha um ritmo que consiga sustentar. Registre os minutos e, se souber, a distância.',
+    safetyNotes: 'Aumente o tempo e a distância aos poucos. Aqueça com alguns minutos de trote leve ou caminhada.',
+  },
+  incline_walk: {
+    name: 'Caminhada na esteira inclinada',
+    instructions: 'Defina uma inclinação e uma velocidade de caminhada acelerada. Fique ereto e balance os braços naturalmente, sem segurar nas barras.',
+    safetyNotes: 'Diminua a inclinação ou a velocidade se precisar se segurar. Prenda a chave de segurança na roupa.',
+  },
+  cycling: {
+    name: 'Bicicleta ergométrica',
+    instructions: 'Ajuste o banco para que o joelho fique levemente flexionado no ponto mais baixo da pedalada. Pedale de forma suave, em cadência constante, e ajuste a resistência ao seu esforço.',
+    safetyNotes: 'Banco baixo demais sobrecarrega os joelhos. Mantenha a parte superior do corpo relaxada.',
+  },
+  rowing_machine: {
+    name: 'Remo ergômetro',
+    instructions: 'Empurre primeiro com as pernas, depois incline-se levemente para trás e puxe a pegada até as costelas inferiores. Volte na ordem inversa: braços, tronco e depois pernas.',
+    safetyNotes: 'Mantenha as costas retas e não as arredonde no início da remada. A maior parte da força vem das pernas.',
+  },
+  elliptical: {
+    name: 'Elíptico',
+    instructions: 'Fique ereto, empurre e puxe as alças enquanto move os pedais numa passada suave. Aumente a resistência ou a inclinação para trabalhar mais forte.',
+    safetyNotes: 'Mantenha o pé inteiro nos pedais e os joelhos levemente flexionados.',
+  },
+  stair_climber: {
+    name: 'Simulador de escada',
+    instructions: 'Suba em ritmo constante com o pé inteiro em cada degrau. Fique ereto e use as barras só para se equilibrar.',
+    safetyNotes: 'Comece devagar; apoiar-se nas barras tira o trabalho das pernas.',
+  },
+  jump_rope: {
+    name: 'Pular corda',
+    instructions: 'Gire a corda com os punhos, cotovelos perto do corpo. Dê saltos pequenos e rápidos na ponta dos pés.',
+    safetyNotes: 'Pule em uma superfície que amorteça e aumente o tempo aos poucos para poupar panturrilhas e canelas.',
+  },
+  swimming: {
+    name: 'Natação',
+    instructions: 'Qualquer estilo em ritmo constante. Respire de forma ritmada e mantenha o corpo alongado e perto da superfície.',
+    safetyNotes: 'Nade em local seguro e supervisionado, e descanse na borda sempre que precisar.',
+  },
 };

@@ -7,7 +7,7 @@ import { AppText, Button, Card, Divider, Row, Screen, SectionHeader } from '../.
 import { muscleLabel } from '../../domain/labels';
 import { formatDate, errorText, useT } from '../../i18n';
 import { exerciseName } from '../../i18n/exercises';
-import { MuscleMap } from '../../components/MuscleMap';
+import { ExerciseMotion } from '../../components/ExerciseMotion';
 import { dayProgramRepository, type DayProgram } from '../../repositories/dayProgramRepository';
 import type { ExerciseTargets, PlanDayDetail } from '../../repositories/planRepository';
 import { planRepository } from '../../repositories/planRepository';
@@ -100,7 +100,7 @@ export default function DayProgramEditor() {
                 {program.exercises.map((pe, i) => (
                   <View key={pe.id} style={{ gap: spacing.sm }}>
                     <Row style={{ gap: spacing.sm }}>
-                      <MuscleMap primary={pe.exercise.primaryMuscle} secondary={pe.exercise.secondaryMuscles} sides="best" height={48} />
+                      <ExerciseMotion exercise={pe.exercise} size={52} />
                       <View style={{ flex: 1 }}>
                         <AppText variant="bodyStrong">{exerciseName(pe.exercise)}</AppText>
                         <AppText variant="caption" color={colors.textSecondary}>

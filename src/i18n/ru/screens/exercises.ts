@@ -10,6 +10,7 @@ export const exercises: Translation['exercises'] = {
     search: 'Поиск',
     searchPlaceholder: 'например, присед, тяга, сгибания',
     all: 'Все',
+    cardio: 'Кардио',
     customName: '{{name}} (своё)',
     rowSubtitle: '{{muscle}} · {{equipment}} · {{mechanic}}',
     noMatch: 'Упражнения не найдены. Попробуйте другой запрос или создайте своё упражнение.',
@@ -25,6 +26,7 @@ export const exercises: Translation['exercises'] = {
     primary: 'Основная мышца: {{muscle}}',
     alsoWorks: ' · Также работают: {{muscles}}',
     howTo: 'Как выполнять',
+    motionA11y: "{{name}}: фигура показывает движение; {{muscle}} подсвечивается",
     safety: 'Безопасность',
     limitationWarning: 'Это упражнение может нагружать зону, отмеченную в профиле: {{areas}}. Возьмите вес полегче, работайте в безболезненной амплитуде или замените его.',
     guidance:

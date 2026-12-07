@@ -67,7 +67,8 @@ export interface Profile {
   updatedAt: string;
 }
 
-export type ExerciseLoadType = 'weighted' | 'bodyweight' | 'assisted';
+/** cardio: a set is minutes (stored in reps) plus an optional distance in km (stored in weightKg). */
+export type ExerciseLoadType = 'weighted' | 'bodyweight' | 'assisted' | 'cardio';
 export type Mechanic = 'compound' | 'isolation';
 export type ExerciseEquipment =
   | 'barbell'
@@ -153,9 +154,10 @@ export interface WorkoutSet {
   setIndex: number;
   /**
    * Load in kg. For bodyweight exercises this is *added* load (0 = none);
-   * for assisted exercises it is the assistance amount.
+   * for assisted exercises it is the assistance amount; for cardio it is the distance in km.
    */
   weightKg: number;
+  /** Reps; for cardio, minutes. */
   reps: number;
   /** Optional rating of perceived exertion, 1–10. */
   rpe: number | null;

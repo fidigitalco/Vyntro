@@ -48,6 +48,8 @@ export const common: Translation['common'] = {
     years: 'años',
     min: 'min',
     sec: 's',
+    km: 'km',
+    mi: 'mi',
   },
   unitSystem: {
     metric: 'kg / cm',
@@ -108,11 +110,13 @@ export const common: Translation['common'] = {
     weighted: 'Con peso',
     bodyweight: 'Peso corporal (+ carga opcional)',
     assisted: 'Asistido (peso = asistencia)',
+    cardio: 'Cardio (tiempo y distancia)',
   },
   loadTypeShort: {
     weighted: 'Con peso',
     bodyweight: 'Peso corporal',
     assisted: 'Asistido',
+    cardio: 'Cardio',
   },
   mechanic: {
     compound: 'Compuesto',

@@ -4,6 +4,8 @@ import type { ExerciseTargets } from '../repositories/planRepository';
 /** Sensible starting targets by movement type; editable afterwards. */
 /** `restSeconds`: the user's default rest (Profile → Settings); null keeps 120 s for compound and 60 s for isolation lifts. */
 export function defaultTargets(e: Exercise, restSeconds: number | null = null): ExerciseTargets {
+  // Cardio: one block of 20–30 minutes (reps hold minutes).
+  if (e.loadType === 'cardio') return { targetSets: 1, repMin: 20, repMax: 30, restSeconds: restSeconds ?? 60 };
   const t =
     e.mechanic === 'compound'
       ? { targetSets: 3, repMin: 6, repMax: 10, restSeconds: 120 }

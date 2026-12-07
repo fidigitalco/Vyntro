@@ -288,4 +288,46 @@ export const exercisesDe: ExerciseTextMap = {
     instructions: 'In der Hüfte beugen und die Kugel nach hinten schwingen, dann die Hüfte explosiv nach vorn bringen und sie auf Brusthöhe schwingen.',
     safetyNotes: 'Es ist eine Hüftbewegung, keine Kniebeuge und kein Armheben.',
   },
+
+  // ---------- Cardio ----------
+  running: {
+    name: 'Laufen',
+    instructions: 'Draußen oder auf dem Laufband. Lauf aufrecht mit lockeren Schultern, setz den Fuß weich unter der Hüfte auf und halte ein Tempo, das du durchhalten kannst. Trag die Minuten und, wenn du sie kennst, die Distanz ein.',
+    safetyNotes: 'Steigere Zeit und Distanz schrittweise. Wärm dich mit ein paar Minuten lockerem Joggen oder Gehen auf.',
+  },
+  incline_walk: {
+    name: 'Gehen auf dem Laufband mit Steigung',
+    instructions: 'Stell eine Steigung und ein zügiges Gehtempo ein. Bleib aufrecht und schwing die Arme natürlich mit, ohne dich an den Griffen festzuhalten.',
+    safetyNotes: 'Verringere Steigung oder Tempo, wenn du dich festhalten musst. Befestige den Sicherheitsclip an deiner Kleidung.',
+  },
+  cycling: {
+    name: 'Radfahren (Ergometer)',
+    instructions: 'Stell den Sattel so ein, dass das Knie am tiefsten Punkt der Pedalbewegung leicht gebeugt ist. Tritt gleichmäßig mit konstanter Trittfrequenz und pass den Widerstand an deine Anstrengung an.',
+    safetyNotes: 'Ein zu niedriger Sattel belastet die Knie. Halte den Oberkörper locker.',
+  },
+  rowing_machine: {
+    name: 'Rudergerät',
+    instructions: 'Drück dich zuerst mit den Beinen ab, lehn dich dann leicht zurück und zieh den Griff zu den unteren Rippen. Zurück in umgekehrter Reihenfolge: Arme, Oberkörper, dann Beine.',
+    safetyNotes: 'Halte den Rücken gerade und mach am Anfang des Zugs keinen Rundrücken. Die meiste Kraft kommt aus den Beinen.',
+  },
+  elliptical: {
+    name: 'Crosstrainer',
+    instructions: 'Steh aufrecht, drück und zieh die Griffe, während du die Pedale in einer flüssigen Schrittbewegung bewegst. Erhöhe Widerstand oder Steigung, um härter zu arbeiten.',
+    safetyNotes: 'Lass den ganzen Fuß auf den Pedalen und die Knie leicht gebeugt.',
+  },
+  stair_climber: {
+    name: 'Treppensteiger',
+    instructions: 'Steig in gleichmäßigem Tempo mit dem ganzen Fuß auf jede Stufe. Bleib aufrecht und nutze die Griffe nur fürs Gleichgewicht.',
+    safetyNotes: 'Fang langsam an; wenn du dich auf die Griffe stützt, nimmst du den Beinen die Arbeit ab.',
+  },
+  jump_rope: {
+    name: 'Seilspringen',
+    instructions: 'Dreh das Seil aus den Handgelenken, Ellbogen nah am Körper. Mach kleine, schnelle Sprünge auf den Fußballen.',
+    safetyNotes: 'Spring auf einem nachgiebigen Untergrund und steigere die Zeit langsam, um Waden und Schienbeine zu schonen.',
+  },
+  swimming: {
+    name: 'Schwimmen',
+    instructions: 'Jeder Schwimmstil in gleichmäßigem Tempo. Atme rhythmisch und halte den Körper lang und nah an der Wasseroberfläche.',
+    safetyNotes: 'Schwimm nur, wo es sicher ist und Aufsicht gibt, und ruh dich am Beckenrand aus, wann immer du es brauchst.',
+  },
 };

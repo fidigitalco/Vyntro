@@ -46,6 +46,8 @@ export const common = {
     years: 'years',
     min: 'min',
     sec: 's',
+    km: 'km',
+    mi: 'mi',
   },
   unitSystem: {
     metric: 'kg / cm',
@@ -106,11 +108,13 @@ export const common = {
     weighted: 'Weighted',
     bodyweight: 'Bodyweight (+ optional load)',
     assisted: 'Assisted (weight = assistance)',
+    cardio: 'Cardio (time and distance)',
   },
   loadTypeShort: {
     weighted: 'Weighted',
     bodyweight: 'Bodyweight',
     assisted: 'Assisted',
+    cardio: 'Cardio',
   },
   mechanic: {
     compound: 'Compound',

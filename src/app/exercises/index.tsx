@@ -5,11 +5,12 @@ import { useCallback, useMemo, useState } from 'react';
 import { Alert, ScrollView, SectionList, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ListRow, ScreenHeader } from '../../components/common';
-import { MuscleMap } from '../../components/MuscleMap';
+import { ExerciseMotion } from '../../components/ExerciseMotion';
 import { AppText, Button, Chip, Field } from '../../components/ui';
 import { exerciseEquipmentLabel, mechanicLabel, muscleLabel } from '../../domain/labels';
 import { MUSCLE_GROUPS, type Exercise, type MuscleGroup } from '../../domain/models';
 import { exerciseRepository } from '../../repositories/exerciseRepository';
+import { isCardio } from '../../domain/cardio';
 import { defaultTargets } from '../../domain/defaults';
 import { dayProgramRepository } from '../../repositories/dayProgramRepository';
 import { planRepository } from '../../repositories/planRepository';
@@ -26,6 +27,7 @@ export default function ExerciseLibrary() {
   const picking = !!pickFor && !!targetId;
   const [search, setSearch] = useState('');
   const [muscle, setMuscle] = useState<MuscleGroup | null>(null);
+  const [cardioOnly, setCardioOnly] = useState(false);
   const [all, setAll] = useState<Exercise[]>([]);
   const [adding, setAdding] = useState(false);
   // Picking mode: tap to select several, then add them all at once (in tap order).
@@ -40,10 +42,11 @@ export default function ExerciseLibrary() {
     const q = search.trim().toLocaleLowerCase();
     return all
       .map((e) => ({ e, label: exerciseName(e, lang) }))
+      .filter(({ e }) => !cardioOnly || isCardio(e))
       .filter(({ e, label }) => !q || label.toLocaleLowerCase().includes(q) || e.name.toLocaleLowerCase().includes(q))
       .sort((a, b) => a.label.localeCompare(b.label, undefined, { sensitivity: 'base' }))
       .map(({ e }) => e);
-  }, [all, search, lang]);
+  }, [all, search, lang, cardioOnly]);
 
   useFocusEffect(
     useCallback(() => {
@@ -54,10 +57,14 @@ export default function ExerciseLibrary() {
   // Grouped by muscle (category), in the usual order; custom exercises land in their own group.
   const sections = useMemo(
     () =>
-      MUSCLE_GROUPS.map((m) => ({ key: m, title: muscleLabel(m), data: items.filter((e) => e.primaryMuscle === m) })).filter(
-        (s) => s.data.length > 0,
-      ),
-    [items],
+      [
+        // Cardio first, as its own group; lifts are grouped by muscle.
+        { key: 'cardio', title: t('exercises.library.cardio'), data: items.filter(isCardio) },
+        ...(cardioOnly
+          ? []
+          : MUSCLE_GROUPS.map((m) => ({ key: m, title: muscleLabel(m), data: items.filter((e) => !isCardio(e) && e.primaryMuscle === m) }))),
+      ].filter((s) => s.data.length > 0),
+    [items, cardioOnly, t],
   );
   const typed = search.trim();
   const exactMatch = !!typed && all.some((e) => [exerciseName(e, lang), e.name].some((n) => n.toLocaleLowerCase() === typed.toLocaleLowerCase()));
@@ -101,9 +108,32 @@ export default function ExerciseLibrary() {
         {/* Write your own: an exercise the library doesn't have yet. Saved with its category (muscle group). */}
         <Button label={t('exercises.library.createCustom')} variant="secondary" onPress={() => createNew(exactMatch ? '' : typed)} />
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.xs, paddingVertical: spacing.xs }}>
-          <Chip label={t('exercises.library.all')} selected={muscle === null} onPress={() => setMuscle(null)} />
+          <Chip
+            label={t('exercises.library.all')}
+            selected={muscle === null && !cardioOnly}
+            onPress={() => {
+              setMuscle(null);
+              setCardioOnly(false);
+            }}
+          />
+          <Chip
+            label={t('exercises.library.cardio')}
+            selected={cardioOnly}
+            onPress={() => {
+              setMuscle(null);
+              setCardioOnly(!cardioOnly);
+            }}
+          />
           {MUSCLE_GROUPS.map((m) => (
-            <Chip key={m} label={muscleLabel(m)} selected={muscle === m} onPress={() => setMuscle(muscle === m ? null : m)} />
+            <Chip
+              key={m}
+              label={muscleLabel(m)}
+              selected={muscle === m}
+              onPress={() => {
+                setCardioOnly(false);
+                setMuscle(muscle === m ? null : m);
+              }}
+            />
           ))}
         </ScrollView>
       </View>
@@ -120,7 +150,7 @@ export default function ExerciseLibrary() {
           ) : undefined
         }
         renderSectionHeader={({ section }) =>
-          muscle ? null : (
+          muscle || cardioOnly ? null : (
             <AppText variant="label" color={colors.textSecondary} style={{ paddingTop: spacing.lg, paddingBottom: spacing.xs }}>
               {section.title}
             </AppText>
@@ -135,7 +165,7 @@ export default function ExerciseLibrary() {
               mechanic: mechanicLabel(item.mechanic),
             })}
             onPress={() => choose(item)}
-            left={<MuscleMap primary={item.primaryMuscle} secondary={item.secondaryMuscles} sides="best" height={56} />}
+            left={<ExerciseMotion exercise={item} size={56} />}
             icon={picking ? (selected.some((x) => x.id === item.id) ? 'checkmark-circle' : 'ellipse-outline') : undefined}
           />
         )}

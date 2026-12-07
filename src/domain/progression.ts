@@ -98,7 +98,8 @@ export function suggestNext(input: ProgressionInput): ProgressionSuggestion {
   const { target, loadType, incrementKg, history } = input;
   const last = history.find((s) => s.sets.length > 0);
 
-  if (!last) {
+  // No load/rep progression for cardio: treated like a first session (no suggestion card).
+  if (!last || loadType === 'cardio') {
     return {
       kind: 'no_history',
       weightKg: null,

@@ -290,4 +290,46 @@ export const exercisesZh: ExerciseTextMap = {
     instructions: '屈髋将壶铃向后摆，然后髋部快速前送，将壶铃摆到胸部高度。',
     safetyNotes: '这是屈髋动作，不是深蹲或用手臂上举。',
   },
+
+  // ---------- 有氧 ----------
+  running: {
+    name: '跑步',
+    instructions: '在户外或跑步机上进行。身体挺直、肩膀放松，脚轻轻落在髋部正下方，保持能持续的配速。记录分钟数，知道的话也记录距离。',
+    safetyNotes: '逐步增加时间和距离。先用几分钟慢跑或步行热身。',
+  },
+  incline_walk: {
+    name: '跑步机坡度走',
+    instructions: '设置坡度和快走速度。身体挺直，手臂自然摆动，不要扶扶手。',
+    safetyNotes: '如果需要扶着，就降低坡度或速度。把安全夹夹在衣服上。',
+  },
+  cycling: {
+    name: '健身车',
+    instructions: '调整座椅，使踏板踩到最低点时膝盖微屈。以稳定的踏频顺畅踩踏，并根据用力程度调节阻力。',
+    safetyNotes: '座椅过低会给膝盖带来压力。保持上半身放松。',
+  },
+  rowing_machine: {
+    name: '划船机',
+    instructions: '先用腿蹬出，然后上身稍向后仰，把手柄拉向下肋。按相反顺序回到起点：手臂、躯干，最后是腿。',
+    safetyNotes: '保持背部挺直，起始阶段不要弓背。大部分力量来自腿部。',
+  },
+  elliptical: {
+    name: '椭圆机',
+    instructions: '身体挺直，推拉扶手的同时以流畅的步伐踩动踏板。提高阻力或坡度来增加强度。',
+    safetyNotes: '整个脚掌踩在踏板上，膝盖保持微屈。',
+  },
+  stair_climber: {
+    name: '爬楼机',
+    instructions: '以稳定的节奏迈步，每一步都用整个脚掌踩上台阶。保持身体直立，扶手只用于保持平衡。',
+    safetyNotes: '从慢速开始；倚靠扶手会减轻腿部的负荷。',
+  },
+  jump_rope: {
+    name: '跳绳',
+    instructions: '用手腕摇绳，肘部贴近身体。用前脚掌做小而快的跳跃。',
+    safetyNotes: '在有缓冲的地面上跳，并逐步增加时间，以保护小腿和胫骨。',
+  },
+  swimming: {
+    name: '游泳',
+    instructions: '任意泳姿，保持稳定节奏。有节奏地呼吸，身体伸展并贴近水面。',
+    safetyNotes: '在安全且有人看护的地方游泳，需要时随时在池边休息。',
+  },
 };

@@ -6,6 +6,7 @@ import { ActivityIndicator, Alert, View } from 'react-native';
 import { ScreenHeader } from '../../components/common';
 import { AppText, Button, Card, Divider, Row, Screen, SectionHeader } from '../../components/ui';
 import type { UnitSystem } from '../../domain/models';
+import { formatCardioSet, isCardio } from '../../domain/cardio';
 import { formatWeight, toDisplayWeight, weightUnit } from '../../domain/units';
 import {
   findPersonalRecords,
@@ -168,7 +169,7 @@ export default function WorkoutSummary() {
             <AppText variant="bodyStrong">{exerciseName(e.exercise)}</AppText>
             {e.sets.map((s) => (
               <AppText key={s.id} color={s.isWarmup ? colors.warning : colors.textSecondary}>
-                {t('workout.summary.setLine', {
+                {isCardio(e.exercise) ? `${s.isWarmup ? t('workout.warmupShort') : s.setIndex + 1}.  ${formatCardioSet(s, units)}` : t('workout.summary.setLine', {
                   index: s.isWarmup ? t('workout.warmupShort') : s.setIndex + 1,
                   load: s.weightKg > 0 ? t('workout.summary.setLoad', { weight: toDisplayWeight(s.weightKg, units), unit: u }) : '',
                   reps: s.reps,

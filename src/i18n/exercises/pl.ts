@@ -299,4 +299,46 @@ export const exercisesPl: ExerciseTextMap = {
     instructions: 'Zegnij się w biodrach i przerzuć kettlebell do tyłu, potem dynamicznie wypchnij biodra do przodu, by unieść go do wysokości klatki.',
     safetyNotes: 'To zgięcie w biodrach, a nie przysiad czy unoszenie rękami.',
   },
+
+  // ---------- Cardio ----------
+  running: {
+    name: 'Bieganie',
+    instructions: 'Na zewnątrz lub na bieżni. Biegnij wyprostowany z rozluźnionymi barkami, ląduj miękko pod biodrami i trzymaj tempo, które utrzymasz. Zapisuj minuty i, jeśli znasz, dystans.',
+    safetyNotes: 'Zwiększaj czas i dystans stopniowo. Rozgrzej się kilkoma minutami lekkiego truchtu lub marszu.',
+  },
+  incline_walk: {
+    name: 'Marsz pod górę na bieżni',
+    instructions: 'Ustaw nachylenie i szybkie tempo marszu. Stój prosto i swobodnie pracuj rękami, nie trzymając się poręczy.',
+    safetyNotes: 'Zmniejsz nachylenie lub prędkość, jeśli musisz się trzymać. Przypnij klucz bezpieczeństwa do ubrania.',
+  },
+  cycling: {
+    name: 'Rower stacjonarny',
+    instructions: 'Ustaw siodełko tak, by kolano było lekko ugięte w najniższym punkcie ruchu pedału. Pedałuj płynnie w równym rytmie i dopasuj opór do wysiłku.',
+    safetyNotes: 'Zbyt nisko ustawione siodełko obciąża kolana. Trzymaj górną część ciała rozluźnioną.',
+  },
+  rowing_machine: {
+    name: 'Ergometr wioślarski',
+    instructions: 'Najpierw odepchnij się nogami, potem lekko odchyl się do tyłu i przyciągnij uchwyt do dolnych żeber. Wracaj w odwrotnej kolejności: ręce, tułów, potem nogi.',
+    safetyNotes: 'Trzymaj plecy proste i nie zaokrąglaj ich na początku ruchu. Większość siły pochodzi z nóg.',
+  },
+  elliptical: {
+    name: 'Orbitrek',
+    instructions: 'Stań prosto, pchaj i ciągnij uchwyty, poruszając pedałami płynnym krokiem. Zwiększ opór lub nachylenie, by pracować mocniej.',
+    safetyNotes: 'Trzymaj całą stopę na pedałach, a kolana lekko ugięte.',
+  },
+  stair_climber: {
+    name: 'Schodołaz',
+    instructions: 'Wchodź w równym tempie, stawiając całą stopę na każdym stopniu. Trzymaj się prosto i używaj poręczy tylko do utrzymania równowagi.',
+    safetyNotes: 'Zacznij powoli; opieranie się na poręczach zabiera pracę nogom.',
+  },
+  jump_rope: {
+    name: 'Skakanka',
+    instructions: 'Kręć skakanką nadgarstkami, łokcie blisko ciała. Wykonuj małe, szybkie podskoki na przodostopiu.',
+    safetyNotes: 'Skacz na amortyzującej nawierzchni i stopniowo wydłużaj czas, by oszczędzać łydki i piszczele.',
+  },
+  swimming: {
+    name: 'Pływanie',
+    instructions: 'Dowolnym stylem w równym tempie. Oddychaj rytmicznie, utrzymuj ciało wydłużone i blisko powierzchni.',
+    safetyNotes: 'Pływaj tam, gdzie jest bezpiecznie i jest nadzór, i odpoczywaj przy brzegu basenu, kiedy tylko potrzebujesz.',
+  },
 };

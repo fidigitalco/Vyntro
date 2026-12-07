@@ -12,7 +12,7 @@ import { useProStore } from '../../state/proStore';
 import { colors, spacing } from '../../theme';
 import { errorText, useT } from '../../i18n';
 import { exerciseName } from '../../i18n/exercises';
-import { MuscleMap } from '../../components/MuscleMap';
+import { ExerciseMotion } from '../../components/ExerciseMotion';
 
 const WEEKDAYS = [0, 1, 2, 3, 4, 5, 6];
 
@@ -133,7 +133,7 @@ export default function PlanEditor() {
               day.exercises.map((pe, i) => (
                 <View key={pe.id} style={{ gap: spacing.sm }}>
                   <Row style={{ gap: spacing.sm }}>
-                    <MuscleMap primary={pe.exercise.primaryMuscle} secondary={pe.exercise.secondaryMuscles} sides="best" height={48} />
+                    <ExerciseMotion exercise={pe.exercise} size={52} />
                     <View style={{ flex: 1 }}>
                       <AppText variant="bodyStrong">{exerciseName(pe.exercise)}</AppText>
                       <AppText variant="caption" color={colors.textSecondary}>

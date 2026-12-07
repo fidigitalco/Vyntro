@@ -10,6 +10,7 @@ export const exercises: Translation['exercises'] = {
     search: 'खोजें',
     searchPlaceholder: 'जैसे स्क्वाट, रो, कर्ल',
     all: 'सभी',
+    cardio: 'कार्डियो',
     customName: '{{name}} (कस्टम)',
     rowSubtitle: '{{muscle}} · {{equipment}} · {{mechanic}}',
     noMatch: 'कोई एक्सरसाइज़ नहीं मिली। दूसरी खोज आज़माएँ या कस्टम एक्सरसाइज़ बनाएँ।',
@@ -28,6 +29,7 @@ export const exercises: Translation['exercises'] = {
     primary: 'मुख्य: {{muscle}}',
     alsoWorks: ' · साथ में: {{muscles}}',
     howTo: 'कैसे करें',
+    motionA11y: "{{name}}: आकृति हरकत दिखाती है; {{muscle}} हाइलाइट होता है",
     safety: 'सुरक्षा',
     limitationWarning:
       'यह एक्सरसाइज़ उस हिस्से पर ज़ोर डाल सकती है जो आपने प्रोफ़ाइल में बताया है ({{areas}})। हल्का वज़न लें, दर्द-रहित रेंज में करें, या इसे बदल दें।',

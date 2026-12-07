@@ -65,9 +65,11 @@ private func prune(_ dir: URL, prefix: String, keep: Int) throws {
     if key.hasPrefix("."), key.hasSuffix(".icloud") {
       key = String(key.dropFirst().dropLast(".icloud".count))
     }
-    if key.hasPrefix(prefix), key.hasSuffix(".json") { backups.append((key, file)) }
+    // Backups are CSV now; older ones were JSON. Both count.
+    if key.hasPrefix(prefix), key.hasSuffix(".csv") || key.hasSuffix(".json") { backups.append((key, file)) }
   }
-  backups.sort { $0.key > $1.key }
+  // Newest date first; on the same day the CSV is the newer one.
+  backups.sort { ($0.key.replacingOccurrences(of: ".json", with: ".a"), $0.key) > ($1.key.replacingOccurrences(of: ".json", with: ".a"), $1.key) }
   for old in backups.dropFirst(max(keep, 1)) {
     try? coordinate(dir.appendingPathComponent(old.file), options: .forDeleting) { target in
       try FileManager.default.removeItem(at: target)

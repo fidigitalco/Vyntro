@@ -1,5 +1,5 @@
 import type { Db } from '../db/types';
-import { DEFAULT_HEALTH_SETTINGS, weightsByDay, type HealthSettings } from '../domain/healthSync';
+import { DEFAULT_HEALTH_SETTINGS, HEALTH_ACTIVITY, weightsByDay, workoutActivity, type HealthActivity, type HealthSettings } from '../domain/healthSync';
 import { bodyWeightRepository } from '../repositories/bodyWeightRepository';
 import { settingsRepository } from '../repositories/settingsRepository';
 import { health } from './health';
@@ -23,11 +23,13 @@ async function safely(fn: () => Promise<void>) {
   }
 }
 
-export async function onWorkoutCompleted(db: Db, startedAt: string, endedAt: string | null) {
+export const healthActivity = workoutActivity;
+
+export async function onWorkoutCompleted(db: Db, startedAt: string, endedAt: string | null, activity: HealthActivity = 'strength') {
   if (!health.available) return;
   const s = await getHealthSettings(db);
   if (!s.enabled || !s.writeWorkouts || !endedAt) return;
-  await safely(() => health.saveStrengthWorkout(new Date(startedAt), new Date(endedAt)));
+  await safely(() => health.saveWorkout(new Date(startedAt), new Date(endedAt), HEALTH_ACTIVITY[activity]));
 }
 
 /** Called only for weights the user typed into Vyntro (never for imported ones). */

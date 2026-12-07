@@ -48,6 +48,8 @@ export const common: Translation['common'] = {
     years: '歳',
     min: '分',
     sec: '秒',
+    km: 'km',
+    mi: 'マイル',
   },
   unitSystem: {
     metric: 'kg / cm',
@@ -108,11 +110,13 @@ export const common: Translation['common'] = {
     weighted: '重量あり',
     bodyweight: '自重（任意で加重）',
     assisted: 'アシスト（重量＝補助量）',
+    cardio: '有酸素（時間と距離）',
   },
   loadTypeShort: {
     weighted: '重量あり',
     bodyweight: '自重',
     assisted: 'アシスト',
+    cardio: '有酸素',
   },
   mechanic: {
     compound: '多関節',

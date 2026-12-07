@@ -292,4 +292,46 @@ export const exercisesFr: ExerciseTextMap = {
     instructions: "Plie les hanches et envoie la kettlebell entre les jambes, puis projette les hanches vers l'avant pour la balancer jusqu'à hauteur de poitrine.",
     safetyNotes: "C'est une flexion de hanches, pas un squat ni une élévation des bras.",
   },
+
+  // ---------- Cardio ----------
+  running: {
+    name: "Course à pied",
+    instructions: "En extérieur ou sur tapis de course. Cours bien droit, épaules relâchées, pose le pied en douceur sous les hanches et garde une allure que tu peux tenir. Note les minutes et, si tu la connais, la distance.",
+    safetyNotes: "Augmente le temps et la distance progressivement. Échauffe-toi avec quelques minutes de footing léger ou de marche.",
+  },
+  incline_walk: {
+    name: "Marche inclinée sur tapis",
+    instructions: "Règle une inclinaison et une vitesse de marche soutenue. Reste droit et balance les bras naturellement, sans tenir les barres.",
+    safetyNotes: "Baisse l'inclinaison ou la vitesse si tu as besoin de te tenir. Accroche la clé de sécurité à tes vêtements.",
+  },
+  cycling: {
+    name: "Vélo d'appartement",
+    instructions: "Règle la selle pour que le genou reste légèrement fléchi en bas du coup de pédale. Pédale de façon fluide à une cadence régulière et ajuste la résistance à ton effort.",
+    safetyNotes: "Une selle trop basse sollicite trop les genoux. Garde le haut du corps détendu.",
+  },
+  rowing_machine: {
+    name: "Rameur",
+    instructions: "Pousse d'abord avec les jambes, puis incline-toi légèrement en arrière et tire la poignée vers le bas des côtes. Reviens dans l'ordre inverse : bras, buste, puis jambes.",
+    safetyNotes: "Garde le dos droit et ne l'arrondis pas en début de tirage. L'essentiel de la puissance vient des jambes.",
+  },
+  elliptical: {
+    name: "Vélo elliptique",
+    instructions: "Tiens-toi droit, pousse et tire les poignées en faisant avancer les pédales d'une foulée fluide. Augmente la résistance ou l'inclinaison pour travailler plus dur.",
+    safetyNotes: "Garde le pied entier sur les pédales et les genoux souples.",
+  },
+  stair_climber: {
+    name: "Simulateur d'escalier",
+    instructions: "Monte à un rythme régulier avec le pied entier sur chaque marche. Reste droit et n'utilise les barres que pour l'équilibre.",
+    safetyNotes: "Commence doucement ; t'appuyer sur les barres retire le travail des jambes.",
+  },
+  jump_rope: {
+    name: "Corde à sauter",
+    instructions: "Fais tourner la corde avec les poignets, coudes près du corps. Fais de petits sauts rapides sur l'avant des pieds.",
+    safetyNotes: "Saute sur une surface qui amortit et augmente la durée progressivement pour ménager mollets et tibias.",
+  },
+  swimming: {
+    name: "Natation",
+    instructions: "N'importe quelle nage à un rythme régulier. Respire en rythme et garde le corps allongé, près de la surface.",
+    safetyNotes: "Nage dans un endroit sûr et surveillé, et repose-toi au bord dès que tu en as besoin.",
+  },
 };

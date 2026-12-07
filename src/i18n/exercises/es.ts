@@ -290,4 +290,46 @@ export const exercisesEs: ExerciseTextMap = {
     instructions: 'Flexiona la cadera y lleva la pesa hacia atrás entre las piernas, luego extiende la cadera con fuerza para balancearla hasta la altura del pecho.',
     safetyNotes: 'Es una bisagra de cadera, no una sentadilla ni una elevación de brazos.',
   },
+
+  // ---------- Cardio ----------
+  running: {
+    name: 'Correr',
+    instructions: 'Al aire libre o en cinta. Corre erguido con los hombros relajados, apoya suave bajo la cadera y mantén un ritmo que puedas sostener. Registra los minutos y, si la sabes, la distancia.',
+    safetyNotes: 'Aumenta el tiempo y la distancia poco a poco. Calienta con unos minutos de trote suave o caminando.',
+  },
+  incline_walk: {
+    name: 'Caminata en cinta inclinada',
+    instructions: 'Ajusta una inclinación y una velocidad de paso enérgico. Mantente erguido y balancea los brazos con naturalidad, sin agarrarte a las barras.',
+    safetyNotes: 'Baja la inclinación o la velocidad si necesitas agarrarte. Engancha la llave de seguridad a tu ropa.',
+  },
+  cycling: {
+    name: 'Bicicleta estática',
+    instructions: 'Ajusta el sillín para que la rodilla quede ligeramente flexionada en el punto más bajo del pedaleo. Pedalea con suavidad a una cadencia constante y ajusta la resistencia a tu esfuerzo.',
+    safetyNotes: 'Un sillín demasiado bajo sobrecarga las rodillas. Mantén relajada la parte superior del cuerpo.',
+  },
+  rowing_machine: {
+    name: 'Máquina de remo',
+    instructions: 'Empuja primero con las piernas, luego inclínate un poco hacia atrás y tira del agarre hacia las costillas bajas. Vuelve en orden inverso: brazos, tronco y luego piernas.',
+    safetyNotes: 'Mantén la espalda recta y no la redondees al inicio de la remada. La mayor parte de la fuerza viene de las piernas.',
+  },
+  elliptical: {
+    name: 'Elíptica',
+    instructions: 'Mantente erguido, empuja y tira de las manijas mientras mueves los pedales con una zancada fluida. Sube la resistencia o la inclinación para trabajar más duro.',
+    safetyNotes: 'Mantén todo el pie sobre los pedales y las rodillas sin bloquear.',
+  },
+  stair_climber: {
+    name: 'Escaladora',
+    instructions: 'Sube a un ritmo constante con todo el pie en cada escalón. Mantente erguido y usa las barras solo para equilibrarte.',
+    safetyNotes: 'Empieza despacio; apoyarte en las barras les quita el trabajo a las piernas.',
+  },
+  jump_rope: {
+    name: 'Saltar la cuerda',
+    instructions: 'Gira la cuerda con las muñecas, con los codos cerca del cuerpo. Da saltos pequeños y rápidos sobre la parte delantera de los pies.',
+    safetyNotes: 'Salta sobre una superficie que amortigüe y aumenta el tiempo poco a poco para cuidar pantorrillas y espinillas.',
+  },
+  swimming: {
+    name: 'Natación',
+    instructions: 'Cualquier estilo a ritmo constante. Respira de forma rítmica y mantén el cuerpo alargado y cerca de la superficie.',
+    safetyNotes: 'Nada en un lugar seguro y vigilado, y descansa en el borde siempre que lo necesites.',
+  },
 };

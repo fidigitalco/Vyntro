@@ -15,7 +15,8 @@ export interface HealthService {
   readonly unavailableReason: TKey | null;
   /** Shows the system permission sheet. Resolves true if the sheet was handled (not whether every type was granted). */
   requestAccess(): Promise<boolean>;
-  saveStrengthWorkout(start: Date, end: Date): Promise<void>;
+  /** `activityType`: an HKWorkoutActivityType raw value (see HEALTH_ACTIVITY). */
+  saveWorkout(start: Date, end: Date, activityType: number): Promise<void>;
   saveBodyWeight(kg: number, date: Date): Promise<void>;
   readBodyWeights(since: Date): Promise<HealthWeightSample[]>;
 }
@@ -29,7 +30,7 @@ class UnavailableHealth implements HealthService {
   async requestAccess() {
     return false;
   }
-  async saveStrengthWorkout() {}
+  async saveWorkout() {}
   async saveBodyWeight() {}
   async readBodyWeights() {
     return [];
@@ -38,7 +39,6 @@ class UnavailableHealth implements HealthService {
 
 const BODY_MASS = 'HKQuantityTypeIdentifierBodyMass' as const;
 const WORKOUT = 'HKWorkoutTypeIdentifier' as const;
-const STRENGTH_TRAINING = 50; // WorkoutActivityType.traditionalStrengthTraining
 
 class AppleHealth implements HealthService {
   readonly available = true;
@@ -50,8 +50,8 @@ class AppleHealth implements HealthService {
     return this.hk.requestAuthorization({ toShare: [WORKOUT, BODY_MASS], toRead: [BODY_MASS] });
   }
 
-  async saveStrengthWorkout(start: Date, end: Date) {
-    await this.hk.saveWorkoutSample(STRENGTH_TRAINING, [], start, end, undefined, { HKWasUserEntered: false });
+  async saveWorkout(start: Date, end: Date, activityType: number) {
+    await this.hk.saveWorkoutSample(activityType, [], start, end, undefined, { HKWasUserEntered: false });
   }
 
   async saveBodyWeight(kg: number, date: Date) {

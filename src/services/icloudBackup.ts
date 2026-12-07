@@ -4,7 +4,7 @@ import type { Db } from '../db/types';
 import { AppError } from '../i18n';
 import { localDay } from '../lib/dates';
 import { settingsRepository } from '../repositories/settingsRepository';
-import { buildBackup } from './backupCore';
+import { backupToCsv, buildBackup } from './backupCore';
 
 export type BackupFrequency = 'off' | 'daily' | 'weekly' | 'monthly';
 
@@ -64,7 +64,7 @@ export const icloudBackup = {
       const backup = await buildBackup(db);
       let name: string;
       try {
-        name = await ICloud.writeBackupAsync(`${PREFIX}${localDay()}.json`, JSON.stringify(backup), PREFIX, ICLOUD_KEEP);
+        name = await ICloud.writeBackupAsync(`${PREFIX}${localDay()}.csv`, backupToCsv(backup), PREFIX, ICLOUD_KEEP);
       } catch {
         throw new AppError('errors.icloudBackupFailed');
       }

@@ -4,8 +4,10 @@ import { useCallback, useState } from 'react';
 import { Alert, View } from 'react-native';
 import { LineChart } from '../../components/charts';
 import { Pill, ProGate, ScreenHeader } from '../../components/common';
+import { ExerciseMotion } from '../../components/ExerciseMotion';
 import { MuscleMap } from '../../components/MuscleMap';
 import { AppText, Button, Card, Divider, Row, Screen, SectionHeader, SegmentedControl } from '../../components/ui';
+import { formatCardioSet, isCardio } from '../../domain/cardio';
 import { exerciseEquipmentLabel, loadTypeLabel, mechanicLabel, muscleLabel } from '../../domain/labels';
 import type { Exercise } from '../../domain/models';
 import { ALL_CHART_RANGES, RANGE_DAYS, type ChartRange } from '../../domain/pro';
@@ -45,7 +47,8 @@ export default function ExerciseDetail() {
   if (!exercise) return <Screen><ScreenHeader title={t('exercises.detail.title')} /></Screen>;
 
   const text = exerciseText(exercise);
-  const weighted = exercise.loadType !== 'assisted';
+  const cardio = isCardio(exercise);
+  const weighted = exercise.loadType !== 'assisted' && !cardio;
   const bestSet = sessions
     .flatMap((s) => s.sets)
     .reduce<{ weightKg: number; reps: number } | null>((b, s) => (!b || s.weightKg > b.weightKg || (s.weightKg === b.weightKg && s.reps > b.reps) ? s : b), null);
@@ -74,9 +77,17 @@ export default function ExerciseDetail() {
     <Screen>
       <ScreenHeader title={text.name} subtitle={muscleLabel(exercise.primaryMuscle)} />
       <Card style={{ gap: spacing.sm }}>
-        {/* Front and back: the main muscle bright, the helping muscles lighter. */}
-        <View style={{ alignItems: 'center', paddingVertical: spacing.sm }}>
-          <MuscleMap primary={exercise.primaryMuscle} secondary={exercise.secondaryMuscles} height={200} />
+        {/* The movement itself, then front and back: the main muscle bright, the helping muscles lighter. */}
+        <View style={{ alignItems: 'center' }}>
+          <ExerciseMotion
+            exercise={exercise}
+            size={260}
+            animate
+            accessibilityLabel={t('exercises.detail.motionA11y', { name: text.name, muscle: muscleLabel(exercise.primaryMuscle) })}
+          />
+        </View>
+        <View style={{ alignItems: 'center', paddingBottom: spacing.sm }}>
+          <MuscleMap primary={exercise.primaryMuscle} secondary={exercise.secondaryMuscles} height={130} />
         </View>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs }}>
           <Pill label={exerciseEquipmentLabel(exercise.equipment)} />
@@ -139,7 +150,7 @@ export default function ExerciseDetail() {
                   {formatDate(s.date, { year: 'numeric', month: 'numeric', day: 'numeric' })}
                 </AppText>
                 <AppText>
-                  {s.sets.map((x) => (x.weightKg > 0 ? `${toDisplayWeight(x.weightKg, units)}×${x.reps}` : `${x.reps}`)).join(',  ')}
+                  {s.sets.map((x) => (cardio ? formatCardioSet(x, units) : x.weightKg > 0 ? `${toDisplayWeight(x.weightKg, units)}×${x.reps}` : `${x.reps}`)).join(',  ')}
                   {exercise.loadType === 'assisted' ? t('exercises.detail.assistance', { unit: weightUnit(units) }) : ''}
                 </AppText>
               </View>
@@ -148,7 +159,7 @@ export default function ExerciseDetail() {
         )}
       </Card>
 
-      {exercise.loadType !== 'assisted' ? (
+      {weighted ? (
         <>
           <SectionHeader title={t('exercises.detail.e1rmTitle')} subtitle={t('exercises.detail.e1rmSubtitle')} />
           {isPro ? (

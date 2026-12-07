@@ -1,7 +1,7 @@
 import type { Db } from '../db/types';
 import { localDay } from '../lib/dates';
 import { settingsRepository } from '../repositories/settingsRepository';
-import { buildBackup, parseBackup, type BackupFile } from './backupCore';
+import { backupToCsv, buildBackup, parseBackup, type BackupFile } from './backupCore';
 import { googleDrive } from './googleDrive';
 import { ICLOUD_KEEP, isDue, type BackupFrequency, type ICloudBackupSettings } from './icloudBackup';
 
@@ -40,7 +40,7 @@ export const googleBackup = {
   backupNow(db: Db): Promise<void> {
     running ??= (async () => {
       const backup = await buildBackup(db);
-      await googleDrive.upload(`${PREFIX}${localDay()}.json`, JSON.stringify(backup), PREFIX, ICLOUD_KEEP);
+      await googleDrive.upload(`${PREFIX}${localDay()}.csv`, backupToCsv(backup), PREFIX, ICLOUD_KEEP);
       const s = await this.getSettings(db);
       await settingsRepository.set(db, KEY, { ...s, lastAt: new Date().toISOString() });
     })().finally(() => {

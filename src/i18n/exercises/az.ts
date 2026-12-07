@@ -301,4 +301,46 @@ export const exercisesAz: ExerciseTextMap = {
     instructions: 'Çanaqdan əyilin və kettlebelli ayaqlarınızın arasından geriyə aparın, sonra çanağı sürətlə irəli itələyərək onu sinə hündürlüyünə qədər yelləyin.',
     safetyNotes: 'Bu, çömbəlmə və ya qol qaldırma deyil, çanaqdan əyilmə hərəkətidir.',
   },
+
+  // ---------- Kardio ----------
+  running: {
+    name: 'Qaçış',
+    instructions: 'Açıq havada və ya qaçış trenajorunda. Dik qaçın, çiyinləri boş saxlayın, ayaqlarınızı ombaların altına yumşaq basın və saxlaya biləcəyiniz tempi qoruyun. Dəqiqələri və bilirsinizsə, məsafəni qeyd edin.',
+    safetyNotes: 'Vaxtı və məsafəni tədricən artırın. Bir neçə dəqiqə yüngül qaçış və ya yerişlə isinin.',
+  },
+  incline_walk: {
+    name: 'Maili qaçış trenajorunda yeriş',
+    instructions: 'Meyli və cəld yeriş sürətini təyin edin. Dik durun və tutacaqlardan tutmadan qollarınızı təbii şəkildə yelləyin.',
+    safetyNotes: 'Tutacaqdan tutmağa ehtiyac duyursunuzsa, meyli və ya sürəti azaldın. Təhlükəsizlik açarını paltarınıza bərkidin.',
+  },
+  cycling: {
+    name: 'Velotrenajor',
+    instructions: 'Oturacağı elə tənzimləyin ki, pedal ən aşağı nöqtədə olanda diz bir az bükülü qalsın. Pedalı sabit tempdə rəvan fırladın və müqaviməti səyinizə uyğun tənzimləyin.',
+    safetyNotes: 'Çox alçaq oturacaq dizləri yükləyir. Bədənin yuxarı hissəsini boş saxlayın.',
+  },
+  rowing_machine: {
+    name: 'Avarçəkmə trenajoru',
+    instructions: 'Əvvəlcə ayaqlarla itələyin, sonra bir az geriyə əyilin və tutacağı aşağı qabırğalara doğru çəkin. Tərs ardıcıllıqla qayıdın: qollar, gövdə, sonra ayaqlar.',
+    safetyNotes: 'Belinizi düz saxlayın və hərəkətin əvvəlində kürəyinizi bükməyin. Gücün çoxu ayaqlardan gəlir.',
+  },
+  elliptical: {
+    name: 'Elliptik trenajor',
+    instructions: 'Dik durun, pedalları rəvan addımla hərəkət etdirərkən tutacaqları itələyib çəkin. Daha ağır işləmək üçün müqaviməti və ya meyli artırın.',
+    safetyNotes: 'Bütün ayaq altını pedallarda, dizləri isə yumşaq saxlayın.',
+  },
+  stair_climber: {
+    name: 'Pilləkən trenajoru',
+    instructions: 'Hər pilləyə bütün ayaq altını qoyaraq sabit tempdə addımlayın. Dik durun və tutacaqlardan yalnız tarazlıq üçün istifadə edin.',
+    safetyNotes: 'Yavaş başlayın; tutacaqlara söykənmək yükü ayaqlardan alır.',
+  },
+  jump_rope: {
+    name: 'İp atlama',
+    instructions: 'İpi biləklərlə fırladın, dirsəkləri bədənə yaxın saxlayın. Ayaq pəncələri üzərində kiçik, sürətli sıçrayışlar edin.',
+    safetyNotes: 'Yumşaq səthdə tullanın və baldırları və incikləri qorumaq üçün vaxtı tədricən artırın.',
+  },
+  swimming: {
+    name: 'Üzgüçülük',
+    instructions: 'İstənilən üslubda sabit tempdə. Ritmik nəfəs alın, bədəni uzadılmış və suyun səthinə yaxın saxlayın.',
+    safetyNotes: 'Təhlükəsiz və nəzarət olunan yerdə üzün, ehtiyac olduqda hovuzun kənarında dincəlin.',
+  },
 };

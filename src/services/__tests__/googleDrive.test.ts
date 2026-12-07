@@ -71,6 +71,20 @@ describe('Google Drive backup', () => {
     expect(calls.some((c) => c.method === 'POST')).toBe(false);
   });
 
+  it('reads the newest backup, CSV or older JSON; on the same day the CSV wins', async () => {
+    files.push({ id: 'csv30', name: 'vyntro-backup-2026-11-30.csv' });
+    await googleDrive.downloadLatest('vyntro-backup-');
+    expect(calls.some((c) => c.method === 'GET' && c.url.includes('/files/csv30'))).toBe(true);
+    expect(calls.some((c) => c.url.includes('/files/f0?'))).toBe(false);
+  });
+
+  it('counts JSON and CSV backups together when keeping the newest', async () => {
+    files.push({ id: 'csv01', name: 'vyntro-backup-2026-12-01.csv' });
+    await googleDrive.upload('vyntro-backup-2026-12-01.csv', 'x', 'vyntro-backup-', 10);
+    expect(files.filter((f) => f.id !== 'new')).toHaveLength(10);
+    expect(files.some((f) => f.id === 'f9')).toBe(false);
+  });
+
   it('forgets the account on disconnect', async () => {
     await googleDrive.disconnect();
     expect(await googleDrive.isConnected()).toBe(false);

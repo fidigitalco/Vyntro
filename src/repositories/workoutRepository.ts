@@ -333,7 +333,7 @@ export const workoutRepository = {
       `SELECT w.id, w.name, w.started_at AS startedAt, w.ended_at AS endedAt,
          COALESCE(SUM(CASE WHEN s.completed = 1 AND s.is_warmup = 0 THEN 1 ELSE 0 END), 0) AS workingSets,
          COUNT(DISTINCT we.id) AS exerciseCount,
-         COALESCE(ROUND(SUM(CASE WHEN s.completed = 1 AND s.is_warmup = 0 AND e.load_type != 'assisted'
+         COALESCE(ROUND(SUM(CASE WHEN s.completed = 1 AND s.is_warmup = 0 AND e.load_type NOT IN ('assisted', 'cardio')
            THEN s.weight_kg * s.reps ELSE 0 END)), 0) AS volumeKg
        FROM workouts w
        LEFT JOIN workout_exercises we ON we.workout_id = w.id
@@ -456,7 +456,7 @@ export const workoutRepository = {
        JOIN workout_exercises we ON we.id = s.workout_exercise_id
        JOIN workouts w ON w.id = we.workout_id
        JOIN exercises e ON e.id = we.exercise_id
-       WHERE w.status = 'completed' AND w.started_at >= ? AND w.started_at < ?`,
+       WHERE w.status = 'completed' AND w.started_at >= ? AND w.started_at < ? AND e.load_type != 'cardio'`,
       [sinceIso, untilIso],
     );
     return rows.map((r) => {
@@ -488,11 +488,12 @@ export const workoutRepository = {
   },
 
   /** Exercise IDs the user has logged at least once, with session counts. */
+  /** Lifts with history (cardio is left out: its sets are minutes and distance, not load). */
   async loggedExercises(db: Db): Promise<{ exerciseId: string; name: string; sessions: number; lastAt: string }[]> {
     return db.getAllAsync(
       `SELECT e.id AS exerciseId, e.name, COUNT(DISTINCT w.id) AS sessions, MAX(w.started_at) AS lastAt
        FROM workout_exercises we JOIN workouts w ON w.id = we.workout_id JOIN exercises e ON e.id = we.exercise_id
-       WHERE w.status = 'completed' GROUP BY e.id ORDER BY lastAt DESC`,
+       WHERE w.status = 'completed' AND e.load_type != 'cardio' GROUP BY e.id ORDER BY lastAt DESC`,
       [],
     );
   },

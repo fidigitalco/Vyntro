@@ -3,7 +3,7 @@ import { SCHEMA_VERSION, syncExerciseLibrary } from '../db/migrations';
 import type { Db, SqlParam } from '../db/types';
 
 /**
- * Local backup format. Plain JSON of every table, so users own their data
+ * Local backup format: every table, exported as one CSV file (older backups were JSON), so users own their data
  * and can move it between devices. Progress photos are deliberately NOT
  * included (they stay private on the device and would bloat the file).
  */
@@ -44,12 +44,113 @@ export async function buildBackup(db: Db): Promise<BackupFile> {
   return { app: 'Vyntro', format: 1, schemaVersion: SCHEMA_VERSION, exportedAt: new Date().toISOString(), tables };
 }
 
+// ---------- Backup as CSV ----------
+// One file that opens in Excel or Numbers: a "#table" line names each table, then its
+// header row and rows. An empty cell is "no value" (null); "" is an empty text.
+
+const CSV_MAGIC = '#Vyntro backup';
+
+const backupCell = (v: SqlParam | undefined): string => {
+  if (v === null || v === undefined) return '';
+  const s = String(v);
+  return s === '' || /[",\n\r]/.test(s) || /^\s|\s$/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+};
+
+export function backupToCsv(b: BackupFile): string {
+  const lines = [`${CSV_MAGIC},format=${b.format},schema=${b.schemaVersion},exported=${b.exportedAt}`];
+  for (const t of BACKUP_TABLES) {
+    const rows = b.tables[t] ?? [];
+    const cols = [...new Set(rows.flatMap((r) => Object.keys(r)))];
+    lines.push('', `#table,${t}`);
+    if (!rows.length) continue;
+    lines.push(cols.join(','));
+    for (const r of rows) lines.push(cols.map((c) => backupCell(r[c])).join(','));
+  }
+  return lines.join('\n') + '\n';
+}
+
+/** Splits CSV text into rows of cells; `quoted` tells "" (empty text) from an empty cell (null). */
+function readCsv(text: string): { value: string; quoted: boolean }[][] {
+  const rows: { value: string; quoted: boolean }[][] = [];
+  let row: { value: string; quoted: boolean }[] = [];
+  let cell = '';
+  let quoted = false;
+  let inQuotes = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (inQuotes) {
+      if (ch === '"' && text[i + 1] === '"') {
+        cell += '"';
+        i++;
+      } else if (ch === '"') inQuotes = false;
+      else cell += ch;
+      continue;
+    }
+    if (ch === '"') {
+      inQuotes = true;
+      quoted = true;
+    } else if (ch === ',') {
+      row.push({ value: cell, quoted });
+      cell = '';
+      quoted = false;
+    } else if (ch === '\n' || ch === '\r') {
+      if (ch === '\r' && text[i + 1] === '\n') i++;
+      row.push({ value: cell, quoted });
+      rows.push(row);
+      row = [];
+      cell = '';
+      quoted = false;
+    } else cell += ch;
+  }
+  if (cell !== '' || quoted || row.length) {
+    row.push({ value: cell, quoted });
+    rows.push(row);
+  }
+  return rows;
+}
+
+function csvToBackup(text: string): BackupFile {
+  const rows = readCsv(text.replace(/^\uFEFF/, ''));
+  const head = rows[0]?.map((c) => c.value) ?? [];
+  if (head[0] !== CSV_MAGIC) throw new AppError('errors.backupNotVyntro');
+  const meta = Object.fromEntries(head.slice(1).map((kv) => kv.split('=') as [string, string]));
+  const tables: BackupFile['tables'] = {};
+  let table: string | null = null;
+  let cols: string[] | null = null;
+  for (const r of rows.slice(1)) {
+    if (r.length === 1 && r[0].value === '' && !r[0].quoted) continue;
+    if (r[0]?.value === '#table') {
+      table = r[1]?.value ?? null;
+      cols = null;
+      if (table) tables[table] = [];
+      continue;
+    }
+    if (!table) continue;
+    if (!cols) {
+      cols = r.map((c) => c.value);
+      continue;
+    }
+    const rec: Record<string, SqlParam> = {};
+    cols.forEach((c, i) => {
+      const cell = r[i];
+      rec[c] = !cell || (cell.value === '' && !cell.quoted) ? null : cell.value;
+    });
+    tables[table].push(rec);
+  }
+  return { app: 'Vyntro', format: Number(meta.format) as 1, schemaVersion: Number(meta.schema), exportedAt: meta.exported ?? '', tables };
+}
+
+/** Reads a backup file: the CSV this app writes, or an older JSON backup. */
 export function parseBackup(text: string): BackupFile {
   let data: unknown;
-  try {
-    data = JSON.parse(text);
-  } catch {
-    throw new AppError('errors.backupNotJson');
+  if (!text.trimStart().startsWith('{')) {
+    data = csvToBackup(text);
+  } else {
+    try {
+      data = JSON.parse(text);
+    } catch {
+      throw new AppError('errors.backupNotJson');
+    }
   }
   const b = data as Partial<BackupFile>;
   if (b?.app !== 'Vyntro' || b.format !== 1 || typeof b.tables !== 'object' || b.tables === null) {

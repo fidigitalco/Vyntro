@@ -32,6 +32,9 @@ jest.mock('expo-speech-recognition', () => {
   };
 });
 
+// Exercise figures stay still in tests (as with Reduce Motion on), so screens don't re-render 30 times a second.
+jest.spyOn(require('react-native').AccessibilityInfo, 'isReduceMotionEnabled').mockResolvedValue(true);
+
 jest.mock('react-native-safe-area-context', () => require('react-native-safe-area-context/jest/mock').default);
 
 jest.mock('expo-haptics', () => ({
