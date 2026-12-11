@@ -17,6 +17,7 @@ import { waterRepository } from '../../repositories/waterRepository';
 import { usePrefsStore } from '../../state/prefsStore';
 import { useProfileStore } from '../../state/profileStore';
 import { useProStore } from '../../state/proStore';
+import { openTelegramSupport, TELEGRAM_SUPPORT_URL } from '../../services/support';
 import { useTourStore } from '../../state/tourStore';
 import { colors, spacing } from '../../theme';
 
@@ -268,6 +269,9 @@ export default function ProfileTab() {
           subtitle={CONTACT_EMAIL}
           onPress={() => Linking.openURL(`mailto:${CONTACT_EMAIL}?subject=Vyntro`).catch(() => {})}
         />
+        {TELEGRAM_SUPPORT_URL ? (
+          <ListRow icon="paper-plane-outline" title={t('profile.telegramSupport')} onPress={() => openTelegramSupport().catch(() => {})} />
+        ) : null}
         <ListRow icon="star-outline" title={t('profile.rate')} onPress={rate} />
         <Divider />
         <View style={{ gap: spacing.sm, paddingTop: spacing.sm }}>

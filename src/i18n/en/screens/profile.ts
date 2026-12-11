@@ -25,6 +25,7 @@ export const profile = {
   seePro: "See Pro plans",
   data: "Data",
   contact: "Contact us",
+  telegramSupport: "Telegram support",
   rate: "Rate Vyntro",
   title: 'Profile',
   trainingProfile: 'Training profile',
