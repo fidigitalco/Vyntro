@@ -40,7 +40,8 @@
         }
       },
       "usesAppleSignIn": true,
-      "usesIcloudStorage": true
+      "usesIcloudStorage": true,
+      "buildNumber": "3"
     },
     "android": {
       "adaptiveIcon": {

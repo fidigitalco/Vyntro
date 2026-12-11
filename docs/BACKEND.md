@@ -211,6 +211,20 @@ docker compose exec api python -m app.cli import-shop /path/shop.json
 
 Products missing from a later import are hidden. Every URL must be the **partner's affiliate link**. The app labels them as affiliate links, as App Store rules and consumer-protection law require.
 
+## Admin API (for the fidigital admin panel)
+
+Set `ADMIN_API_KEY` to a long random string (`python -c "import secrets; print(secrets.token_urlsafe(48))"`). Every request must send it as `X-Admin-Key`; without the setting the routes answer 404. The fidigital panel calls these server to server, so the key never reaches a browser. No password hashes or tokens are returned.
+
+| Method | Path | Response |
+|---|---|---|
+| GET | `/v1/admin/overview?days=30` | user totals, new and active users, daily sign-ups, sign-in methods, AI use this month, referrals and offer-code pool, shop counts |
+| GET | `/v1/admin/users?q=&page=&per=` | users, newest first: email, name, sign-in methods, last seen, AI requests this month |
+| GET | `/v1/admin/users/{id}` | one user: linked accounts, sessions, recent sign-ins, AI use by month |
+| GET | `/v1/admin/shop` | every shop product, active or not |
+| PATCH | `/v1/admin/shop/{id}` | `{active}`: show or hide a product |
+
+"Last seen" is the newest session row: one is written at each sign-in and each token refresh (hourly while the app is open).
+
 ## Privacy checklist before going live
 The privacy policy (`src/data/privacy/*.json`, all four languages) covers the server: accounts on our own server (section 3), RevenueCat with the account id (section 8), the AI coach and food scanner with Anthropic as processor (section 9), invite codes (section 10) and shop affiliate links (section 11). After editing it, run `npm run privacy:html` and upload `docs/privacy-policy*.html` again.
 

@@ -10,7 +10,7 @@ from sqlalchemy import text
 from .config import get_settings
 from .db import SessionLocal, create_tables
 from .errors import ApiProblem, problem_handler
-from .routers import account, ai, auth, referrals, shop
+from .routers import account, admin, ai, auth, referrals, shop
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 log = logging.getLogger("vyntro")
@@ -56,7 +56,7 @@ async def _guard(request: Request, call_next: Callable[[Request], Awaitable[Resp
     response = await call_next(request)
     response.headers.setdefault("X-Content-Type-Options", "nosniff")
     response.headers.setdefault("X-Frame-Options", "DENY")
-    if request.url.path.startswith(("/v1/auth", "/v1/me", "/v1/ai")):
+    if request.url.path.startswith(("/v1/auth", "/v1/me", "/v1/ai", "/v1/admin")):
         response.headers.setdefault("Cache-Control", "no-store")
     return response
 
@@ -68,5 +68,5 @@ def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
-for r in (auth.router, account.router, ai.router, referrals.router, shop.router):
+for r in (auth.router, account.router, ai.router, referrals.router, shop.router, admin.router):
     app.include_router(r)

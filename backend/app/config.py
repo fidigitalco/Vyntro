@@ -61,6 +61,10 @@ class Settings(BaseSettings):
     revenuecat_secret_key: str = ""
     revenuecat_entitlement: str = "pro"
 
+    # --- Admin API (/v1/admin), read by the fidigital admin panel ---
+    # A long random string sent in the X-Admin-Key header. Empty: the admin API is off (404).
+    admin_api_key: str = ""
+
     # --- Referrals ---
     referral_link_base: str = "https://vyntro.app/r/"
 
