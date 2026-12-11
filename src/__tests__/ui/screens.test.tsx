@@ -19,6 +19,15 @@ import { useProfileStore } from '../../state/profileStore';
 import { baseProfile, freshDb } from './testUtils';
 
 jest.setTimeout(30000);
+// The Telegram support link comes from the build's env; each test picks it here.
+let mockSupportUrl: string | null = null;
+const mockOpenSupport = jest.fn(async () => {});
+jest.mock('../../services/support', () => ({
+  get TELEGRAM_SUPPORT_URL() {
+    return mockSupportUrl;
+  },
+  openTelegramSupport: () => mockOpenSupport(),
+}));
 const setParams = (p: object) => ((globalThis as unknown as { __params?: object }).__params = p);
 
 beforeEach(() => {
@@ -165,6 +174,29 @@ describe('Profile without an account', () => {
     await render(<Profile />);
     expect(await screen.findByText('Delete account')).toBeTruthy();
     expect(screen.queryByText('Log out')).toBeNull();
+    db.close();
+  });
+
+  it('hides Telegram support when no bot is configured', async () => {
+    mockSupportUrl = null;
+    const db = await freshDb();
+    const profile = await profileRepository.save(db, baseProfile);
+    useProfileStore.setState({ status: 'ready', profile });
+    await render(<Profile />);
+    expect(await screen.findByText('Contact us')).toBeTruthy();
+    expect(screen.queryByText('Telegram support')).toBeNull();
+    db.close();
+  });
+
+  it('shows Telegram support under About and opens the bot', async () => {
+    mockSupportUrl = 'https://t.me/x_bot?start=vyntro';
+    const db = await freshDb();
+    const profile = await profileRepository.save(db, baseProfile);
+    useProfileStore.setState({ status: 'ready', profile });
+    await render(<Profile />);
+    fireEvent.press(await screen.findByText('Telegram support'));
+    expect(mockOpenSupport).toHaveBeenCalledTimes(1);
+    mockSupportUrl = null;
     db.close();
   });
 });

@@ -27,6 +27,7 @@ export const profile: Translation['profile'] = {
   seePro: 'Pro 플랜 보기',
   data: '데이터',
   contact: '문의하기',
+  telegramSupport: "텔레그램 지원",
   rate: 'Vyntro 평가하기',
   title: '프로필',
   trainingProfile: '운동 프로필',

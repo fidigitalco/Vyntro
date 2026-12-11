@@ -27,6 +27,7 @@ export const profile: Translation['profile'] = {
   seePro: "Voir les offres Pro",
   data: "Données",
   contact: "Nous contacter",
+  telegramSupport: "Support Telegram",
   rate: "Noter Vyntro",
   title: "Profil",
   trainingProfile: "Profil d’entraînement",

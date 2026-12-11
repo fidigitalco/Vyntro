@@ -27,6 +27,7 @@ export const profile: Translation['profile'] = {
   seePro: '查看 Pro 方案',
   data: '数据',
   contact: '联系我们',
+  telegramSupport: "Telegram 支持",
   rate: '为 Vyntro 评分',
   title: '我的',
   trainingProfile: '训练资料',
