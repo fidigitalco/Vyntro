@@ -13,6 +13,8 @@ import { effectiveTargets } from '../../domain/nutritionTargets';
 import { foodRepository, sumEntries, type DayTotals } from '../../repositories/foodRepository';
 import { WaterCard } from '../../components/WaterCard';
 import { useProfileStore } from '../../state/profileStore';
+import { useUnits } from '../../state/units';
+import { energyUnit, toDisplayEnergy } from '../../domain/units';
 import { colors, spacing } from '../../theme';
 
 const MEALS: Meal[] = ['breakfast', 'lunch', 'dinner', 'snacks'];
@@ -24,6 +26,7 @@ export default function Nutrition() {
   const t = useT();
   const db = useSQLiteContext();
   const profile = useProfileStore((s) => s.profile);
+  const eu = useUnits().energy;
   const [day, setDay] = useState(localDay());
   const [entries, setEntries] = useState<FoodEntry[]>([]);
   const [week, setWeek] = useState<DayTotals[]>([]);
@@ -62,7 +65,8 @@ export default function Nutrition() {
       e.name,
       t('nutrition.entryDetail', {
         amount: amountOf(e),
-        kcal: Math.round(e.calories),
+        kcal: toDisplayEnergy(e.calories, eu),
+        energyUnit: energyUnit(eu),
         p: fmtMacro(e.proteinG),
         c: fmtMacro(e.carbsG),
         f: fmtMacro(e.fatG),
@@ -114,12 +118,12 @@ export default function Nutrition() {
           <View style={{ gap: spacing.sm }}>
             <Row style={{ alignItems: 'baseline', gap: spacing.xs, flexWrap: 'wrap' }}>
               <AppText variant="metric" color={totals.calories > profile.calorieTarget ? colors.warning : colors.primary}>
-                {Math.abs(Math.round(profile.calorieTarget - totals.calories))} {t('common.units.kcal')}
+                {toDisplayEnergy(Math.abs(profile.calorieTarget - totals.calories), eu)} {energyUnit(eu)}
               </AppText>
               <AppText color={colors.textSecondary}>
                 {totals.calories > profile.calorieTarget
-                  ? t('nutrition.kcalOver', { eaten: Math.round(totals.calories), target: profile.calorieTarget })
-                  : t('nutrition.kcalLeft', { eaten: Math.round(totals.calories), target: profile.calorieTarget })}
+                  ? t('nutrition.kcalOver', { eaten: toDisplayEnergy(totals.calories, eu), target: toDisplayEnergy(profile.calorieTarget, eu), energyUnit: energyUnit(eu) })
+                  : t('nutrition.kcalLeft', { eaten: toDisplayEnergy(totals.calories, eu), target: toDisplayEnergy(profile.calorieTarget, eu), energyUnit: energyUnit(eu) })}
               </AppText>
             </Row>
             <ProgressBar value={totals.calories} max={profile.calorieTarget} label={t('nutrition.macroProgress', { label: t('food.macros.calories') })} />
@@ -171,7 +175,7 @@ export default function Nutrition() {
                     {mealLabel(meal)}
                   </AppText>
                   <AppText variant="caption" color={colors.textSecondary}>
-                    {t('nutrition.mealSummary', { kcal: Math.round(mt.calories), protein: fmt(mt.proteinG) })}
+                    {t('nutrition.mealSummary', { kcal: toDisplayEnergy(mt.calories, eu), energyUnit: energyUnit(eu), protein: fmt(mt.proteinG) })}
                   </AppText>
                 </Row>
                 {items.map((e) => (
@@ -183,7 +187,8 @@ export default function Nutrition() {
                         ? t('food.simple.noNutrition')
                         : t('nutrition.entrySubtitle', {
                             amount: amountOf(e),
-                            kcal: Math.round(e.calories),
+                            kcal: toDisplayEnergy(e.calories, eu),
+                            energyUnit: energyUnit(eu),
                             p: fmtMacro(e.proteinG),
                             c: fmtMacro(e.carbsG),
                             f: fmtMacro(e.fatG),
@@ -224,7 +229,7 @@ export default function Nutrition() {
       </Card>
 
       <View style={{ marginTop: spacing.md }}>
-        <WaterCard key={day} units={profile.unitSystem} day={day} />
+        <WaterCard key={day} day={day} />
       </View>
 
       <SectionHeader

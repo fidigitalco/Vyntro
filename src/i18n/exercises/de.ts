@@ -1,7 +1,9 @@
 import type { ExerciseTextMap } from './types';
+import { exercisesMoreA_de } from './more/de-a';
+import { exercisesMoreB_de } from './more/de-b';
 
 /** Built-in exercise texts in this language, keyed by exercise id (see src/data/exercises.ts). */
-export const exercisesDe: ExerciseTextMap = {
+const core: ExerciseTextMap = {
   // ---------- Brust ----------
   bench_press: {
     name: 'Bankdrücken (Langhantel)',
@@ -331,3 +333,6 @@ export const exercisesDe: ExerciseTextMap = {
     safetyNotes: 'Schwimm nur, wo es sicher ist und Aufsicht gibt, und ruh dich am Beckenrand aus, wann immer du es brauchst.',
   },
 };
+
+/** Core library plus the extended library (src/data/exercisesMore.ts). */
+export const exercisesDe: ExerciseTextMap = { ...core, ...exercisesMoreA_de, ...exercisesMoreB_de };

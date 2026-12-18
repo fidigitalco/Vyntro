@@ -30,7 +30,7 @@ export const today: Translation['today'] = {
   nothingLogged: 'Nada registrado hoje ainda.',
   noProteinTarget: 'Nenhuma meta de proteína definida. Você pode adicionar uma no Perfil.',
   calories: 'Calorias',
-  caloriesOfTarget: '{{value}} / {{target}} kcal',
+  caloriesOfTarget: '{{value}} / {{target}} {{energyUnit}}',
   calorieProgress: 'Progresso de calorias',
   bodyWeight: 'Peso corporal: {{weight}} ({{when}})',
   todayLower: 'hoje',

@@ -13,7 +13,7 @@ import { colors } from '../theme';
 type View3 = 'front' | 'back';
 
 /** Muscles that are mostly seen from behind. */
-const BACK_MUSCLES: readonly MuscleGroup[] = ['back', 'triceps', 'glutes', 'hamstrings', 'calves'];
+const BACK_MUSCLES: readonly MuscleGroup[] = ['back', 'triceps', 'glutes', 'abductors', 'hamstrings', 'calves'];
 
 /** The side that shows the main muscle best. */
 export const bestSide = (m: MuscleGroup): View3 => (BACK_MUSCLES.includes(m) ? 'back' : 'front');
@@ -45,16 +45,24 @@ const MUSCLES: Record<View3, Partial<Record<MuscleGroup, React.ReactElement>>> =
   front: {
     shoulders: <Ellipse cx={25} cy={45} rx={7.5} ry={7} />,
     chest: <Path d="M49 44 Q37 41 30 49 Q30 61 41 64 Q48 63 49 57 Z" />,
+    neck: <Rect x={45.5} y={28} width={4.5} height={9} rx={2} />,
     biceps: <Ellipse cx={18.5} cy={63} rx={5} ry={12} />,
+    forearms: <Ellipse cx={14} cy={94} rx={4.5} ry={12} />,
     core: <Path d="M49 67 L40 67 Q37 84 40 102 L49 103 Z M37 70 Q33 84 36 98 L38 98 Q36 84 39 70 Z" />,
     quads: <Ellipse cx={40.5} cy={142} rx={8.5} ry={22} />,
+    // Inner thigh, drawn over the quads.
+    adductors: <Path d="M49 120 Q43 122 44 136 Q46 148 49 150 Z" />,
     calves: <Ellipse cx={38.5} cy={188} rx={4.5} ry={13} />,
   },
   back: {
     shoulders: <Ellipse cx={25} cy={45} rx={7.5} ry={7} />,
+    neck: <Rect x={45.5} y={28} width={4.5} height={9} rx={2} />,
     back: <Path d="M50 32 L50 98 L44 92 Q34 80 31 56 Q36 46 40 42 Z" />,
     triceps: <Ellipse cx={18.5} cy={62} rx={5.5} ry={13} />,
     glutes: <Ellipse cx={42} cy={115} rx={8.5} ry={9} />,
+    // Outer hip (gluteus medius), drawn over the glutes.
+    abductors: <Ellipse cx={34.5} cy={110} rx={3.8} ry={8} />,
+    forearms: <Ellipse cx={14} cy={96} rx={4.5} ry={12} />,
     hamstrings: <Ellipse cx={40.5} cy={148} rx={8} ry={20} />,
     calves: <Ellipse cx={39.5} cy={186} rx={6} ry={14} />,
   },

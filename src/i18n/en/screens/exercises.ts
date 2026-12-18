@@ -9,6 +9,7 @@ export const exercises = {
     searchPlaceholder: 'e.g. squat, row, curl',
     all: 'All',
     cardio: 'Cardio',
+    home: 'Home',
     customName: '{{name}} (custom)',
     rowSubtitle: '{{muscle}} · {{equipment}} · {{mechanic}}',
     noMatch: 'No exercises match. Try another search or create a custom exercise.',

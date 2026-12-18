@@ -30,7 +30,7 @@ export const today: Translation['today'] = {
   nothingLogged: '今天还没有记录。',
   noProteinTarget: '未设置蛋白质目标。你可以在个人资料中添加。',
   calories: '热量',
-  caloriesOfTarget: '{{value}} / {{target}} kcal',
+  caloriesOfTarget: '{{value}} / {{target}} {{energyUnit}}',
   calorieProgress: '热量进度',
   bodyWeight: '体重：{{weight}}（{{when}}）',
   todayLower: '今天',

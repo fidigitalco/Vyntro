@@ -27,6 +27,6 @@ export const reminders: Translation['reminders'] = {
     '알림은 정보 제공용이며 쉽게 끌 수 있어요. 알림을 허용하면 앱이 백그라운드에 있을 때도 휴식 타이머가 알려 줄 수 있어요.',
   permission: {
     title: '알림이 꺼져 있어요',
-    message: '알림을 사용하려면 설정에서 Vyntro의 알림을 허용하세요.',
+    message: '알림을 사용하려면 설정에서 FitFour의 알림을 허용하세요.',
   },
 };

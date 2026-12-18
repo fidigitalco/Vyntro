@@ -1,7 +1,9 @@
 import type { ExerciseTextMap } from './types';
+import { exercisesMoreA_tr } from './more/tr-a';
+import { exercisesMoreB_tr } from './more/tr-b';
 
 /** Built-in exercise texts in this language, keyed by exercise id (see src/data/exercises.ts). */
-export const exercisesTr: ExerciseTextMap = {
+const core: ExerciseTextMap = {
   // ---------- Göğüs ----------
   bench_press: {
     name: 'Barbell ile Bench Press',
@@ -344,3 +346,6 @@ export const exercisesTr: ExerciseTextMap = {
     safetyNotes: 'Güvenli ve gözetimli bir yerde yüzün, ihtiyaç duyduğunuzda havuz kenarında dinlenin.',
   },
 };
+
+/** Core library plus the extended library (src/data/exercisesMore.ts). */
+export const exercisesTr: ExerciseTextMap = { ...core, ...exercisesMoreA_tr, ...exercisesMoreB_tr };

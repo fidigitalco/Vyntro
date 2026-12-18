@@ -8,9 +8,8 @@ import { Alert, Linking, Switch, View } from 'react-native';
 import { AccountCard, LogoutCard } from '../../components/AccountCard';
 import { LanguagePicker } from '../../components/LanguagePicker';
 import { ListRow, Pill } from '../../components/common';
-import { ML_PER_FL_OZ } from '../../components/WaterCard';
 import { AppText, Button, Card, Chip, Divider, Row, Screen, SectionHeader, SegmentedControl, tapHaptic } from '../../components/ui';
-import type { UnitSystem } from '../../domain/models';
+import { formatEnergy, formatWater, unitsSummary } from '../../domain/units';
 import { errorText, useT } from '../../i18n';
 import type { WeekStart } from '../../lib/dates';
 import { waterRepository } from '../../repositories/waterRepository';
@@ -19,6 +18,7 @@ import { useProfileStore } from '../../state/profileStore';
 import { useProStore } from '../../state/proStore';
 import { openTelegramSupport, TELEGRAM_SUPPORT_URL } from '../../services/support';
 import { useTourStore } from '../../state/tourStore';
+import { useUnits } from '../../state/units';
 import { colors, spacing } from '../../theme';
 
 const CONTACT_EMAIL = 'info@fabo-soft.com';
@@ -66,6 +66,7 @@ export default function ProfileTab() {
   const { profile, update } = useProfileStore();
   const { isPro, tier, devOverride, setDevOverride } = useProStore();
   const prefs = usePrefsStore();
+  const units = useUnits();
   // Without an account there is nothing to log out of or delete; "Delete all data" lives in Data & backup.
   const [waterTarget, setWaterTarget] = useState<number | null>(null);
 
@@ -80,16 +81,14 @@ export default function ProfileTab() {
   );
 
   if (!profile) return null;
-  const u = profile.unitSystem;
 
   const safe = (p: Promise<unknown>) => p.catch((e) => Alert.alert(t('common.status.couldNotSave'), errorText(e, t)));
   const editAt = (step: 'targets') => router.push({ pathname: '/onboarding', params: { edit: '1', step } });
 
-  const imperialWater = u === 'imperial';
-  const waterText = (ml: number) => (imperialWater ? `${Math.round(ml / ML_PER_FL_OZ)} ${t('water.flOz')}` : `${ml} ${t('water.ml')}`);
+  const waterText = (ml: number) => formatWater(ml, units.water);
 
   const targets = [
-    profile.calorieTarget ? `${profile.calorieTarget} ${t('common.units.kcal')}` : null,
+    profile.calorieTarget ? formatEnergy(profile.calorieTarget, units.energy) : null,
     profile.proteinTargetG ? `${t('profile.protein')} ${profile.proteinTargetG} ${t('common.units.g')}` : null,
     profile.carbsTargetG ? `${t('profile.carbs')} ${profile.carbsTargetG} ${t('common.units.g')}` : null,
     profile.fatTargetG ? `${t('profile.fat')} ${profile.fatTargetG} ${t('common.units.g')}` : null,
@@ -174,17 +173,6 @@ export default function ProfileTab() {
       {/* 6. Settings */}
       <SectionHeader title={t('profile.settings')} />
       <Card style={{ gap: spacing.lg }}>
-        <Labeled label={t('profile.units')}>
-          <SegmentedControl<UnitSystem>
-            accessibilityLabel={t('profile.units')}
-            value={u}
-            onChange={(unitSystem) => safe(update(db, { unitSystem }))}
-            options={[
-              { value: 'metric', label: t('common.unitSystem.metric') },
-              { value: 'imperial', label: t('common.unitSystem.imperial') },
-            ]}
-          />
-        </Labeled>
         <Labeled label={t('profile.weekStart')}>
           <SegmentedControl<WeekStart>
             accessibilityLabel={t('profile.weekStart')}
@@ -223,6 +211,7 @@ export default function ProfileTab() {
       </Card>
       <Card style={{ marginTop: spacing.md }}>
         <LanguagePicker label={t('profile.language')} row />
+        <ListRow icon="speedometer-outline" title={t('profile.units')} subtitle={unitsSummary(units)} onPress={() => router.push('/settings/units')} />
         <ListRow icon="notifications-outline" title={t('profile.reminders')} subtitle={t('profile.remindersSubtitle')} onPress={() => router.push('/settings/reminders')} />
         <ListRow icon="heart-outline" title={t('profile.appleHealth')} subtitle={t('profile.appleHealthSubtitle')} onPress={() => router.push('/settings/health')} />
         <ListRow icon="map-outline" title={t('tour.replay')} subtitle={t('tour.replaySubtitle')} onPress={() => useTourStore.getState().start()} />
@@ -267,7 +256,7 @@ export default function ProfileTab() {
           icon="mail-outline"
           title={t('profile.contact')}
           subtitle={CONTACT_EMAIL}
-          onPress={() => Linking.openURL(`mailto:${CONTACT_EMAIL}?subject=Vyntro`).catch(() => {})}
+          onPress={() => Linking.openURL(`mailto:${CONTACT_EMAIL}?subject=FitFour`).catch(() => {})}
         />
         {TELEGRAM_SUPPORT_URL ? (
           <ListRow icon="paper-plane-outline" title={t('profile.telegramSupport')} onPress={() => openTelegramSupport().catch(() => {})} />

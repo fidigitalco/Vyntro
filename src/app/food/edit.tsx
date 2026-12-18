@@ -4,9 +4,10 @@ import { useEffect, useState } from 'react';
 import { Alert, View } from 'react-native';
 import { ScreenHeader } from '../../components/common';
 import { AppText, Button, Chip, Field, Row, Screen } from '../../components/ui';
-import { parseDecimal } from '../../domain/units';
+import { energyUnit, fromDisplayEnergy, parseDecimal, toDisplayEnergy } from '../../domain/units';
 import { errorText, useT } from '../../i18n';
 import { foodRepository } from '../../repositories/foodRepository';
+import { useUnits } from '../../state/units';
 import { colors, spacing } from '../../theme';
 
 /** Create or edit a custom food (values per serving). */
@@ -14,6 +15,8 @@ export default function EditFood() {
   const t = useT();
   const db = useSQLiteContext();
   const { id } = useLocalSearchParams<{ id?: string }>();
+  // Calories are stored in kcal; with kJ chosen, the field is shown and typed in kJ and converted on save.
+  const eu = useUnits().energy;
   const [f, setF] = useState({ name: '', size: '100', unit: 'g', kcal: '', p: '', c: '', fat: '' });
   const [fav, setFav] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -29,20 +32,22 @@ export default function EditFood() {
         name: food.name,
         size: String(food.servingSize),
         unit: food.servingUnit,
-        kcal: num(food.calories),
+        kcal: num(eu === 'kcal' ? food.calories : toDisplayEnergy(food.calories, eu)),
         p: num(food.proteinG),
         c: num(food.carbsG),
         fat: num(food.fatG),
       });
       setFav(food.isFavorite);
     });
+    // Loaded once per food; a unit change while editing is not expected.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [db, id]);
 
   // Calories left empty but macros given: 4 kcal per g of protein and carbs, 9 per g of fat.
   const macrosGiven = [f.p, f.c, f.fat].some((x) => x.trim() !== '');
   const v = {
     size: parseDecimal(f.size, { min: 0.01, max: 5000 }),
-    kcal: f.kcal.trim() ? parseDecimal(f.kcal, { min: 0, max: 5000 }) : 0,
+    kcal: f.kcal.trim() ? parseDecimal(f.kcal, { min: 0, max: toDisplayEnergy(5000, eu) }) : 0,
     p: parseDecimal(f.p || '0', { min: 0, max: 500 }),
     c: parseDecimal(f.c || '0', { min: 0, max: 500 }),
     fat: parseDecimal(f.fat || '0', { min: 0, max: 500 }),
@@ -50,9 +55,10 @@ export default function EditFood() {
   const macroKcal = (v.p ?? 0) * 4 + (v.c ?? 0) * 4 + (v.fat ?? 0) * 9;
   // Unknown nutrition is never saved as 0: calories or at least one macro must be entered.
   const nutritionKnown = f.kcal.trim() !== '' || macrosGiven;
-  const kcal = f.kcal.trim() ? v.kcal : Math.round(macroKcal);
+  const typedKcal = v.kcal !== null ? fromDisplayEnergy(v.kcal, eu) : null;
+  const kcal = f.kcal.trim() ? typedKcal : Math.round(macroKcal);
   const valid = f.name.trim().length > 0 && f.unit.trim().length > 0 && nutritionKnown && Object.values(v).every((x) => x !== null);
-  const mismatch = v.kcal !== null && v.kcal > 0 && Math.abs(macroKcal - v.kcal) / v.kcal > 0.25;
+  const mismatch = typedKcal !== null && typedKcal > 0 && Math.abs(macroKcal - typedKcal) / typedKcal > 0.25;
 
   const save = async (thenLog = false) => {
     if (!valid) return;
@@ -109,7 +115,7 @@ export default function EditFood() {
           {t('food.edit.perServing')}
         </AppText>
         <Row>
-          <Field label={t('food.macros.calories')} value={f.kcal} onChangeText={(x) => setF({ ...f, kcal: x })} keyboardType="decimal-pad" suffix={t('common.units.kcal')} style={{ flex: 1 }} error={v.kcal === null ? t('food.invalid') : null} />
+          <Field label={t('food.macros.calories')} value={f.kcal} onChangeText={(x) => setF({ ...f, kcal: x })} keyboardType="decimal-pad" suffix={energyUnit(eu)} style={{ flex: 1 }} error={v.kcal === null ? t('food.invalid') : null} />
           <Field label={t('food.macros.protein')} value={f.p} onChangeText={(x) => setF({ ...f, p: x })} keyboardType="decimal-pad" suffix={t('common.units.g')} style={{ flex: 1 }} error={v.p === null ? t('food.invalid') : null} />
         </Row>
         <Row>
@@ -118,7 +124,7 @@ export default function EditFood() {
         </Row>
         {mismatch ? (
           <AppText variant="caption" color={colors.warning}>
-            {t('food.edit.mismatch', { kcal: Math.round(macroKcal) })}
+            {t('food.edit.mismatch', { kcal: toDisplayEnergy(macroKcal, eu), energyUnit: energyUnit(eu) })}
           </AppText>
         ) : null}
         <Chip label={fav ? t('food.edit.favorite') : t('food.edit.addToFavorites')} selected={fav} onPress={() => setFav(!fav)} />
@@ -128,7 +134,7 @@ export default function EditFood() {
           </AppText>
         ) : !f.kcal.trim() ? (
           <AppText variant="caption" color={colors.primary}>
-            {t('food.simple.kcalFromMacros', { kcal: Math.round(macroKcal) })}
+            {t('food.simple.kcalFromMacros', { kcal: toDisplayEnergy(macroKcal, eu), energyUnit: energyUnit(eu) })}
           </AppText>
         ) : null}
         {id ? (

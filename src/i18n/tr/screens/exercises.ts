@@ -11,6 +11,7 @@ export const exercises: Translation['exercises'] = {
     searchPlaceholder: 'ör. squat, row, curl',
     all: 'Tümü',
     cardio: 'Kardiyo',
+    home: 'Evde',
     customName: '{{name}} (özel)',
     rowSubtitle: '{{muscle}} · {{equipment}} · {{mechanic}}',
     noMatch: 'Eşleşen egzersiz yok. Başka bir arama deneyin veya özel bir egzersiz oluşturun.',

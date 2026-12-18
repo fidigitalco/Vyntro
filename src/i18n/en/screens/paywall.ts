@@ -1,6 +1,6 @@
 /** Paywall screen (src/app/pro.tsx). Feature list and disclosure live in `pro`. */
 export const paywall = {
-  title: 'Vyntro Pro',
+  title: 'FitFour Pro',
   headline: 'Go deeper into your progress',
   intro: 'Workout logging, the exercise library and calorie and macro tracking are free — always. Pro adds more history, more AI and deeper analysis.',
   packages: {
@@ -37,7 +37,7 @@ export const paywall = {
   },
   alerts: {
     welcomeTitle: 'Welcome to Pro',
-    welcomeMessage: 'Thanks for supporting Vyntro.',
+    welcomeMessage: 'Thanks for supporting FitFour.',
     pendingTitle: 'Purchase pending',
     pendingMessage: 'The store hasn’t confirmed Pro yet. If you were charged, use “Restore purchases” in a moment.',
     purchaseFailed: 'Purchase failed',

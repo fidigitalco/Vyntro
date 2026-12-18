@@ -13,7 +13,7 @@ import { useTourStore } from '../../state/tourStore';
 import { weekdayLong } from '../../domain/labels';
 import type { Exercise } from '../../domain/models';
 import { suggestNext, type ProgressionSuggestion } from '../../domain/progression';
-import { formatWeight, toDisplayWeight, weightUnit } from '../../domain/units';
+import { energyUnit, formatWeight, toDisplayEnergy, toDisplayWeight, weightUnit } from '../../domain/units';
 import { greetingFor, localDay, startOfWeek, weekdayIndex } from '../../lib/dates';
 import { confirmCancelWorkout, startForDay } from '../../lib/workoutActions';
 import { effectiveTargets } from '../../domain/nutritionTargets';
@@ -22,6 +22,7 @@ import { dayProgramRepository, type ProgramExercise } from '../../repositories/d
 import { planRepository, type PlanDayDetail, type PlanDetail } from '../../repositories/planRepository';
 import { workoutRepository } from '../../repositories/workoutRepository';
 import { useProfileStore } from '../../state/profileStore';
+import { useUnits } from '../../state/units';
 import { colors, radius, spacing } from '../../theme';
 import { formatDate, formatDay, translate, useT } from '../../i18n';
 import { exerciseName } from '../../i18n/exercises';
@@ -64,6 +65,8 @@ export default function Today() {
   const tr = useT();
   const profile = useProfileStore((s) => s.profile);
   const latestWeight = useProfileStore((s) => s.latestWeight);
+  const allUnits = useUnits();
+  const units = allUnits.weight;
   const [data, setData] = useState<TodayData | null>(null);
   const [insights, setInsights] = useState<Insight[]>([]);
 
@@ -110,7 +113,6 @@ export default function Today() {
   if (!profile) return null;
   const now = new Date();
   const dateLabel = formatDate(now, { weekday: 'long', month: 'long', day: 'numeric' });
-  const units = profile.unitSystem;
   const t = data?.target?.suggestion;
 
   return (
@@ -229,7 +231,7 @@ export default function Today() {
       ) : null}
 
       <SectionHeader title={tr('insights.title')} />
-      <InsightsCard insights={insights} units={profile.unitSystem} />
+      <InsightsCard insights={insights} units={units} />
 
       <SectionHeader title={tr('today.thisWeek')} />
       <View style={{ gap: spacing.md }}>
@@ -291,7 +293,7 @@ export default function Today() {
                   {tr('today.calories')}
                 </AppText>
                 <AppText variant="bodyStrong">
-                  {tr('today.caloriesOfTarget', { value: Math.round(data?.nutrition.calories ?? 0), target: profile.calorieTarget })}
+                  {tr('today.caloriesOfTarget', { value: toDisplayEnergy(data?.nutrition.calories ?? 0, allUnits.energy), target: toDisplayEnergy(profile.calorieTarget, allUnits.energy), energyUnit: energyUnit(allUnits.energy) })}
                 </AppText>
               </Row>
               <ProgressBar value={data?.nutrition.calories ?? 0} max={profile.calorieTarget} color={colors.secondary} label={tr('today.calorieProgress')} />
@@ -310,7 +312,7 @@ export default function Today() {
       </View>
 
       <View style={{ marginTop: spacing.md }}>
-        <WaterCard units={profile.unitSystem} />
+        <WaterCard />
       </View>
 
 

@@ -4,7 +4,7 @@ import type { Translation } from '../../en';
 export const health: Translation['health'] = {
   subtitle: 'Необязательно — по умолчанию выключено',
   connect: 'Подключить {{platform}}',
-  connectDescription: 'Обмен тренировками и весом тела между Vyntro и Apple Health.',
+  connectDescription: 'Обмен тренировками и весом тела между FitFour и Apple Health.',
   whatToSync: 'Что синхронизировать',
   saveWorkouts: {
     title: 'Сохранять тренировки',
@@ -12,7 +12,7 @@ export const health: Translation['health'] = {
   },
   saveWeight: {
     title: 'Сохранять вес тела',
-    description: 'Вес, который вы записываете в Vyntro, также сохраняется в Apple Health.',
+    description: 'Вес, который вы записываете в FitFour, также сохраняется в Apple Health.',
   },
   readWeight: {
     title: 'Считывать вес тела',
@@ -24,7 +24,7 @@ export const health: Translation['health'] = {
   checkedOnOpen: 'Новые взвешивания также проверяются при открытии приложения.',
   privacySection: 'Конфиденциальность',
   privacyText:
-    'Данные о здоровье передаются только между Vyntro и Apple Health на этом устройстве. Они никогда не загружаются в сеть, не продаются и не используются для рекламы. Отключение прекращает синхронизацию; данные, уже записанные в Apple Health, остаются там, и ими можно управлять в приложении «Здоровье».',
+    'Данные о здоровье передаются только между FitFour и Apple Health на этом устройстве. Они никогда не загружаются в сеть, не продаются и не используются для рекламы. Отключение прекращает синхронизацию; данные, уже записанные в Apple Health, остаются там, и ими можно управлять в приложении «Здоровье».',
   openHealthSettings: 'Открыть настройки приложения «Здоровье»',
   alerts: {
     connectedTitle: 'Apple Health подключено',
@@ -35,7 +35,7 @@ export const health: Translation['health'] = {
       other: 'Импортировано {{count}} дня взвешиваний. ',
     },
     manageAccess:
-      'Изменить, что Vyntro может считывать и записывать, можно в любое время в приложении «Здоровье» → Профиль → Приложения → Vyntro.',
+      'Изменить, что FitFour может считывать и записывать, можно в любое время в приложении «Здоровье» → Профиль → Приложения → FitFour.',
     couldNotConnect: 'Не удалось подключить',
     importFinished: 'Импорт завершён',
     importedNewDays: {
@@ -44,7 +44,7 @@ export const health: Translation['health'] = {
       many: 'Импортировано {{count}} новых дней взвешиваний.',
       other: 'Импортировано {{count}} нового дня взвешиваний.',
     },
-    noNewWeighIns: 'Новых взвешиваний не найдено. Дни, уже записанные в Vyntro, остаются без изменений.',
+    noNewWeighIns: 'Новых взвешиваний не найдено. Дни, уже записанные в FitFour, остаются без изменений.',
     importFailed: 'Не удалось импортировать',
   },
 };

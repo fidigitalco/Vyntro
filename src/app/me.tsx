@@ -5,16 +5,16 @@ import { useCallback, useState } from 'react';
 import { ActivityIndicator, Pressable, Share, View } from 'react-native';
 import { ListRow, ScreenHeader, type IconName } from '../components/common';
 import { AppText, Button, Card, ProgressBar, Row, Screen, SectionHeader } from '../components/ui';
-import { ML_PER_FL_OZ } from '../components/WaterCard';
 import { proteinIdeas, type GuideTip, type GuideTone } from '../domain/dailyGuide';
 import { equipmentLabel, experienceLabel, focusSummary, goalLabel } from '../domain/labels';
 import { goalUsesPace } from '../domain/nutritionTargets';
-import { formatLength, formatSignedWeight, formatWeight } from '../domain/units';
+import { energyUnit, formatHeight, formatSignedWeight, formatWeight, toDisplayEnergy, waterNumber, waterUnit, type Units } from '../domain/units';
 import { formatDate, formatDay, useLang, useT, type TFunction } from '../i18n';
 import { summaryText } from '../lib/summaryText';
 import { buildUserSnapshot, type UserSnapshot } from '../services/userSnapshot';
 import { GENERIC_PREFIX } from '../data/foodSearch';
 import { useProfileStore } from '../state/profileStore';
+import { useUnits } from '../state/units';
 import { colors, radius, spacing } from '../theme';
 
 const TONE: Record<GuideTone, { icon: IconName; color: string }> = {
@@ -54,9 +54,9 @@ function Info({ label, value, edit }: { label: string; value: string; edit?: Edi
   );
 }
 
-function Macro({ label, value, target, unit, color }: { label: string; value: number; target: number | null; unit: string; color: string }) {
+function Macro({ label, value, target, unit, color, show = Math.round }: { label: string; value: number; target: number | null; unit: string; color: string; show?: (n: number) => string | number }) {
   const t = useT();
-  const v = Math.round(value);
+  const v = show(value);
   return (
     <View style={{ gap: spacing.xs }}>
       <Row style={{ justifyContent: 'space-between' }}>
@@ -64,7 +64,7 @@ function Macro({ label, value, target, unit, color }: { label: string; value: nu
           {label}
         </AppText>
         <AppText variant="bodyStrong">
-          {target ? t('me.ofTarget', { value: v, target, unit }) : t('me.noTarget', { value: v, unit })}
+          {target ? t('me.ofTarget', { value: v, target: show(target), unit }) : t('me.noTarget', { value: v, unit })}
         </AppText>
       </Row>
       {target ? <ProgressBar value={value} max={target} color={color} label={t('nutrition.macroProgress', { label })} /> : null}
@@ -72,13 +72,13 @@ function Macro({ label, value, target, unit, color }: { label: string; value: nu
   );
 }
 
-function tipText(tip: GuideTip, t: TFunction, imperial: boolean): string {
+function tipText(tip: GuideTip, t: TFunction, units: Units): string {
   if (tip.key === 'waterLeft') {
     const ml = tip.params?.ml ?? 0;
-    return t('me.guide.waterLeft', {
-      amount: imperial ? Math.round(ml / ML_PER_FL_OZ) : ml,
-      unit: imperial ? t('water.flOz') : t('water.ml'),
-    });
+    return t('me.guide.waterLeft', { amount: waterNumber(ml, units.water), unit: waterUnit(units.water) });
+  }
+  if (tip.key === 'caloriesLeft' || tip.key === 'caloriesOver') {
+    return t(`me.guide.${tip.key}`, { kcal: toDisplayEnergy(tip.params?.kcal ?? 0, units.energy), energyUnit: energyUnit(units.energy) });
   }
   return t(`me.guide.${tip.key}`, tip.params);
 }
@@ -88,6 +88,7 @@ export default function MySummary() {
   const t = useT();
   const lang = useLang();
   const profile = useProfileStore((s) => s.profile);
+  const units = useUnits();
   const [s, setS] = useState<UserSnapshot | null>(null);
 
   useFocusEffect(
@@ -101,14 +102,13 @@ export default function MySummary() {
   );
 
   if (!profile) return null;
-  const u = profile.unitSystem;
-  const imperial = u === 'imperial';
+  const u = units.weight;
   const g = t('common.units.g');
-  const kcal = t('common.units.kcal');
+  const eu = units.energy;
   const dash = '—';
 
   const share = () => {
-    if (s) Share.share({ message: summaryText(s, u) }).catch(() => {});
+    if (s) Share.share({ message: summaryText(s, units) }).catch(() => {});
   };
 
   const p = s?.person;
@@ -168,15 +168,16 @@ export default function MySummary() {
           {/* Today's food */}
           <SectionHeader title={t('me.todayFood')} subtitle={t('me.todayFoodSubtitle')} />
           <Card style={{ gap: spacing.md }}>
-            <Macro label={t('me.calories')} value={intake!.calories} target={targets!.calories} unit={kcal} color={colors.secondary} />
+            <Macro label={t('me.calories')} value={intake!.calories} target={targets!.calories} unit={energyUnit(eu)} color={colors.secondary} show={(n) => toDisplayEnergy(n, eu)} />
             <Macro label={t('me.protein')} value={intake!.proteinG} target={targets!.proteinG} unit={g} color={colors.primary} />
             <Macro label={t('me.carbs')} value={intake!.carbsG} target={targets!.carbsG} unit={g} color={colors.warning} />
             <Macro label={t('me.fat')} value={intake!.fatG} target={targets!.fatG} unit={g} color={colors.textSecondary} />
             <Macro
               label={t('me.water')}
-              value={imperial ? s.today.waterMl / ML_PER_FL_OZ : s.today.waterMl}
-              target={imperial ? Math.round(s.today.waterTargetMl / ML_PER_FL_OZ) : s.today.waterTargetMl}
-              unit={imperial ? t('water.flOz') : t('water.ml')}
+              value={s.today.waterMl}
+              target={s.today.waterTargetMl}
+              unit={waterUnit(units.water)}
+              show={(n) => waterNumber(n, units.water)}
               color={colors.water}
             />
             <AppText variant="caption" color={colors.textSecondary}>
@@ -194,7 +195,7 @@ export default function MySummary() {
             {s.guide.map((tip) => (
               <View key={tip.key} style={{ flexDirection: 'row', gap: spacing.md, alignItems: 'flex-start' }}>
                 <Ionicons name={TONE[tip.tone].icon} size={20} color={TONE[tip.tone].color} style={{ marginTop: 1 }} />
-                <AppText style={{ flex: 1 }}>{tipText(tip, t, imperial)}</AppText>
+                <AppText style={{ flex: 1 }}>{tipText(tip, t, units)}</AppText>
               </View>
             ))}
             {ideas.length ? (
@@ -223,7 +224,7 @@ export default function MySummary() {
                     >
                       <Ionicons name="add-circle-outline" size={20} color={colors.primary} />
                       <AppText style={{ flex: 1 }}>
-                        {t('me.guide.idea', { food, grams: idea.grams, protein: idea.proteinG, kcal: idea.calories })}
+                        {t('me.guide.idea', { food, grams: idea.grams, protein: idea.proteinG, kcal: toDisplayEnergy(idea.calories, eu), energyUnit: energyUnit(eu) })}
                       </AppText>
                     </Pressable>
                   );
@@ -243,7 +244,7 @@ export default function MySummary() {
             <Info label={t('me.name')} value={name ?? dash} edit="body" />
             <Info label={t('me.age')} value={p!.age !== null ? String(p!.age) : dash} edit="body" />
             <Info label={t('me.sex')} value={p!.sex ? t(`common.sex.${p!.sex}`) : dash} edit="body" />
-            <Info label={t('me.height')} value={p!.heightCm ? formatLength(p!.heightCm, u) : dash} edit="body" />
+            <Info label={t('me.height')} value={p!.heightCm ? formatHeight(p!.heightCm, units.length) : dash} edit="body" />
             <Info
               label={t('me.weight')}
               value={p!.weightKg && p!.weightOn ? t('me.weightOn', { weight: formatWeight(p!.weightKg, u), date: formatDay(p!.weightOn) }) : dash}
@@ -294,7 +295,7 @@ export default function MySummary() {
             {s.last7.daysLogged ? (
               <>
                 <AppText variant="bodyStrong">
-                  {t('me.last7Value', { kcal: s.last7.avgCalories ?? 0, p: s.last7.avgProteinG ?? 0, c: s.last7.avgCarbsG ?? 0, f: s.last7.avgFatG ?? 0 })}
+                  {t('me.last7Value', { kcal: toDisplayEnergy(s.last7.avgCalories ?? 0, eu), energyUnit: energyUnit(eu), p: s.last7.avgProteinG ?? 0, c: s.last7.avgCarbsG ?? 0, f: s.last7.avgFatG ?? 0 })}
                 </AppText>
                 <AppText variant="caption" color={colors.textSecondary}>
                   {t('me.last7Days', { count: s.last7.daysLogged })}

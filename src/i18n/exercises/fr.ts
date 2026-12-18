@@ -1,7 +1,9 @@
 import type { ExerciseTextMap } from './types';
+import { exercisesMoreA_fr } from './more/fr-a';
+import { exercisesMoreB_fr } from './more/fr-b';
 
 /** Built-in exercise texts in this language, keyed by exercise id (see src/data/exercises.ts). */
-export const exercisesFr: ExerciseTextMap = {
+const core: ExerciseTextMap = {
   // ---------- Pectoraux ----------
   bench_press: {
     name: "Développé couché à la barre",
@@ -335,3 +337,6 @@ export const exercisesFr: ExerciseTextMap = {
     safetyNotes: "Nage dans un endroit sûr et surveillé, et repose-toi au bord dès que tu en as besoin.",
   },
 };
+
+/** Core library plus the extended library (src/data/exercisesMore.ts). */
+export const exercisesFr: ExerciseTextMap = { ...core, ...exercisesMoreA_fr, ...exercisesMoreB_fr };

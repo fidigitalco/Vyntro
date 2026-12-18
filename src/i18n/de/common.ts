@@ -2,7 +2,7 @@ import type { Translation } from '../en';
 
 /** Shared vocabulary used across many screens. */
 export const common: Translation['common'] = {
-  appName: 'Vyntro',
+  appName: 'FitFour',
   actions: {
     ok: 'OK',
     cancel: 'Abbrechen',
@@ -26,7 +26,7 @@ export const common: Translation['common'] = {
     showAll: 'Alle anzeigen',
     showFewer: 'Weniger anzeigen',
     seePro: 'Pro ansehen',
-    seeVyntroPro: 'Vyntro Pro ansehen',
+    seeVyntroPro: 'FitFour Pro ansehen',
     moveUp: 'Nach oben',
     moveDown: 'Nach unten',
     decrease: '{{label}} verringern',
@@ -50,6 +50,7 @@ export const common: Translation['common'] = {
     sec: 's',
     km: 'km',
     mi: 'mi',
+    kj: 'kJ',
   },
   unitSystem: {
     metric: 'kg / cm',
@@ -94,6 +95,10 @@ export const common: Translation['common'] = {
     glutes: 'Gesäß',
     calves: 'Waden',
     core: 'Rumpf',
+    forearms: 'Unterarme',
+    adductors: 'Adduktoren',
+    abductors: 'Abduktoren',
+    neck: 'Nacken',
   },
   allMuscleGroups: 'Alle Muskelgruppen',
   equipment: {
@@ -104,6 +109,11 @@ export const common: Translation['common'] = {
     bodyweight: 'Eigengewicht',
     kettlebell: 'Kettlebell',
     band: 'Band',
+    smith: 'Multipresse',
+    trx: 'TRX',
+    ball: 'Gymnastikball',
+    medicine_ball: 'Medizinball',
+    pullup_bar: 'Klimmzugstange',
     other: 'Sonstiges',
   },
   loadType: {
@@ -111,12 +121,14 @@ export const common: Translation['common'] = {
     bodyweight: 'Eigengewicht (+ optional Zusatzlast)',
     assisted: 'Unterstützt (Gewicht = Unterstützung)',
     cardio: 'Cardio (Zeit und Distanz)',
+    timed: 'Halten (Sekunden)',
   },
   loadTypeShort: {
     weighted: 'Mit Gewicht',
     bodyweight: 'Eigengewicht',
     assisted: 'Unterstützt',
     cardio: 'Cardio',
+    timed: 'Halten',
   },
   mechanic: {
     compound: 'Grundübung',
@@ -155,7 +167,7 @@ export const common: Translation['common'] = {
     all: 'Gesamt',
   },
   disclaimer:
-    'Vyntro dient dem allgemeinen Fitness-Tracking. Es bietet keine medizinische Beratung und ersetzt keine Ärztin, keinen Arzt, keine Ernährungsfachkraft und keinen Coach. Kalorien- und Makrowerte sind Startschätzungen – passe sie an deinen Fortschritt an.',
+    'FitFour dient dem allgemeinen Fitness-Tracking. Es bietet keine medizinische Beratung und ersetzt keine Ärztin, keinen Arzt, keine Ernährungsfachkraft und keinen Coach. Kalorien- und Makrowerte sind Startschätzungen – passe sie an deinen Fortschritt an.',
   count: {
     sets: { one: '{{count}} Satz', other: '{{count}} Sätze' },
     workingSets: { one: '{{count}} Arbeitssatz', other: '{{count}} Arbeitssätze' },

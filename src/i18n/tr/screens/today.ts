@@ -30,7 +30,7 @@ export const today: Translation['today'] = {
   nothingLogged: 'Bugün henüz bir şey kaydedilmedi.',
   noProteinTarget: 'Protein hedefi belirlenmedi. Profil bölümünden ekleyebilirsiniz.',
   calories: 'Kalori',
-  caloriesOfTarget: '{{value}} kcal / {{target}} kcal',
+  caloriesOfTarget: '{{value}} {{energyUnit}} / {{target}} {{energyUnit}}',
   calorieProgress: 'Kalori ilerlemesi',
   bodyWeight: 'Vücut ağırlığı: {{weight}} ({{when}})',
   todayLower: 'bugün',

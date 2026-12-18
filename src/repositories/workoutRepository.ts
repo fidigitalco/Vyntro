@@ -333,7 +333,7 @@ export const workoutRepository = {
       `SELECT w.id, w.name, w.started_at AS startedAt, w.ended_at AS endedAt,
          COALESCE(SUM(CASE WHEN s.completed = 1 AND s.is_warmup = 0 THEN 1 ELSE 0 END), 0) AS workingSets,
          COUNT(DISTINCT we.id) AS exerciseCount,
-         COALESCE(ROUND(SUM(CASE WHEN s.completed = 1 AND s.is_warmup = 0 AND e.load_type NOT IN ('assisted', 'cardio')
+         COALESCE(ROUND(SUM(CASE WHEN s.completed = 1 AND s.is_warmup = 0 AND e.load_type NOT IN ('assisted', 'cardio', 'timed')
            THEN s.weight_kg * s.reps ELSE 0 END)), 0) AS volumeKg
        FROM workouts w
        LEFT JOIN workout_exercises we ON we.workout_id = w.id

@@ -7,7 +7,7 @@ export const onboarding: Translation['onboarding'] = {
   getStarted: '开始使用',
   language: '语言',
   welcome: {
-    brand: 'VYNTRO',
+    brand: 'FITFOUR',
     headline: '有目标地训练。\n追踪真实进步。',
     pointTargets: '根据你自己的历史，给出清晰、有解释的下次训练目标。',
     pointMuscles: '查看每周哪些肌群得到了足够的训练。',
@@ -106,11 +106,11 @@ export const onboarding: Translation['onboarding'] = {
     errorNumber: '请输入不超过 {{max}} 的数字。',
     differ:
       '你的目标与根据当前信息估算的值不同（蛋白质 {{protein}} g{{calories}}）。点按“使用估算值”进行更新，或保留你自己的数值。',
-    differCalories: '，{{calories}} kcal',
+    differCalories: '，{{calories}} {{energyUnit}}',
     howCalculated: '估算方法',
     proteinCalc: '蛋白质：每 kg {{perKg}} g × 体重 {{weight}} kg ≈ {{protein}} g',
     caloriesCalc:
-      '热量：静息需求 {{bmr}} kcal × 活动系数 {{activity}}（每周训练 {{days}} 天）= {{tdee}} kcal；目标调整 {{goal}} kcal ≈ {{calories}} kcal',
+      '热量：静息需求 {{bmr}} {{energyUnit}} × 活动系数 {{activity}}（每周训练 {{days}} 天）= {{tdee}} {{energyUnit}}；目标调整 {{goal}} {{energyUnit}} ≈ {{calories}} {{energyUnit}}',
     fatCarbs: '脂肪 ≈ 热量的 25%（{{fat}} g）；碳水补足其余部分（{{carbs}} g）。',
     useEstimate: '使用估算值',
   },

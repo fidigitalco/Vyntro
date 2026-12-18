@@ -1,7 +1,9 @@
 import type { ExerciseTextMap } from './types';
+import { exercisesMoreA_az } from './more/az-a';
+import { exercisesMoreB_az } from './more/az-b';
 
 /** Built-in exercise texts in this language, keyed by exercise id (see src/data/exercises.ts). */
-export const exercisesAz: ExerciseTextMap = {
+const core: ExerciseTextMap = {
   // ---------- Sinə ----------
   bench_press: {
     name: 'Ştanqla uzanaraq sıxma',
@@ -344,3 +346,6 @@ export const exercisesAz: ExerciseTextMap = {
     safetyNotes: 'Təhlükəsiz və nəzarət olunan yerdə üzün, ehtiyac olduqda hovuzun kənarında dincəlin.',
   },
 };
+
+/** Core library plus the extended library (src/data/exercisesMore.ts). */
+export const exercisesAz: ExerciseTextMap = { ...core, ...exercisesMoreA_az, ...exercisesMoreB_az };

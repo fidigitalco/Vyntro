@@ -1,7 +1,9 @@
 import type { ExerciseTextMap } from './types';
+import { exercisesMoreA_it } from './more/it-a';
+import { exercisesMoreB_it } from './more/it-b';
 
 /** Built-in exercise texts in this language, keyed by exercise id (see src/data/exercises.ts). */
-export const exercisesIt: ExerciseTextMap = {
+const core: ExerciseTextMap = {
   // ---------- Petto ----------
   bench_press: {
     name: "Panca piana con bilanciere",
@@ -335,3 +337,6 @@ export const exercisesIt: ExerciseTextMap = {
     safetyNotes: "Nuota in un luogo sicuro e sorvegliato, e riposati a bordo vasca quando ne hai bisogno.",
   },
 };
+
+/** Core library plus the extended library (src/data/exercisesMore.ts). */
+export const exercisesIt: ExerciseTextMap = { ...core, ...exercisesMoreA_it, ...exercisesMoreB_it };

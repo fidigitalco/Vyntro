@@ -2,7 +2,7 @@ import type { Translation } from '../en';
 
 /** Shared vocabulary used across many screens. */
 export const common: Translation['common'] = {
-  appName: 'Vyntro',
+  appName: 'FitFour',
   actions: {
     ok: 'OK',
     cancel: 'Отмена',
@@ -26,7 +26,7 @@ export const common: Translation['common'] = {
     showAll: 'Показать все',
     showFewer: 'Показать меньше',
     seePro: 'Подробнее о Pro',
-    seeVyntroPro: 'Подробнее о Vyntro Pro',
+    seeVyntroPro: 'Подробнее о FitFour Pro',
     moveUp: 'Переместить вверх',
     moveDown: 'Переместить вниз',
     decrease: 'Уменьшить: {{label}}',
@@ -50,6 +50,7 @@ export const common: Translation['common'] = {
     sec: 'с',
     km: 'км',
     mi: 'ми',
+    kj: 'кДж',
   },
   unitSystem: {
     metric: 'кг / см',
@@ -102,6 +103,10 @@ export const common: Translation['common'] = {
     glutes: 'Ягодицы',
     calves: 'Икры',
     core: 'Кор',
+    forearms: 'Предплечья',
+    adductors: 'Внутренняя поверхность бедра',
+    abductors: 'Внешняя поверхность бедра',
+    neck: 'Шея',
   },
   allMuscleGroups: 'Все группы мышц',
   equipment: {
@@ -112,6 +117,11 @@ export const common: Translation['common'] = {
     bodyweight: 'Собственный вес',
     kettlebell: 'Гиря',
     band: 'Резинка',
+    smith: 'Тренажёр Смита',
+    trx: 'TRX',
+    ball: 'Фитбол',
+    medicine_ball: 'Медбол',
+    pullup_bar: 'Турник',
     other: 'Другое',
   },
   loadType: {
@@ -119,12 +129,14 @@ export const common: Translation['common'] = {
     bodyweight: 'Собственный вес (+ доп. вес по желанию)',
     assisted: 'С помощью (вес = помощь)',
     cardio: 'Кардио (время и дистанция)',
+    timed: 'Удержание (секунды)',
   },
   loadTypeShort: {
     weighted: 'С отягощением',
     bodyweight: 'Собственный вес',
     assisted: 'С помощью',
     cardio: 'Кардио',
+    timed: 'Удержание',
   },
   mechanic: {
     compound: 'Базовое',
@@ -163,7 +175,7 @@ export const common: Translation['common'] = {
     all: 'Всё время',
   },
   disclaimer:
-    'Vyntro предназначен для общего учёта фитнес-активности. Приложение не даёт медицинских рекомендаций и не заменяет квалифицированного врача, диетолога или тренера. Показатели калорий и макронутриентов — это начальные оценки: корректируйте их в зависимости от вашего прогресса.',
+    'FitFour предназначен для общего учёта фитнес-активности. Приложение не даёт медицинских рекомендаций и не заменяет квалифицированного врача, диетолога или тренера. Показатели калорий и макронутриентов — это начальные оценки: корректируйте их в зависимости от вашего прогресса.',
   count: {
     sets: { one: '{{count}} подход', few: '{{count}} подхода', many: '{{count}} подходов', other: '{{count}} подхода' },
     workingSets: {

@@ -11,6 +11,7 @@ export const exercises: Translation['exercises'] = {
     searchPlaceholder: 'например, присед, тяга, сгибания',
     all: 'Все',
     cardio: 'Кардио',
+    home: 'Дома',
     customName: '{{name}} (своё)',
     rowSubtitle: '{{muscle}} · {{equipment}} · {{mechanic}}',
     noMatch: 'Упражнения не найдены. Попробуйте другой запрос или создайте своё упражнение.',

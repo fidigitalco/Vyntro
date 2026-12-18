@@ -1,7 +1,9 @@
 import type { ExerciseTextMap } from './types';
+import { exercisesMoreA_ru } from './more/ru-a';
+import { exercisesMoreB_ru } from './more/ru-b';
 
 /** Built-in exercise texts in this language, keyed by exercise id (see src/data/exercises.ts). */
-export const exercisesRu: ExerciseTextMap = {
+const core: ExerciseTextMap = {
   // ---------- Chest ----------
   bench_press: {
     name: 'Жим штанги лёжа',
@@ -344,3 +346,6 @@ export const exercisesRu: ExerciseTextMap = {
     safetyNotes: 'Плавайте в безопасном месте под присмотром и отдыхайте у бортика, когда нужно.',
   },
 };
+
+/** Core library plus the extended library (src/data/exercisesMore.ts). */
+export const exercisesRu: ExerciseTextMap = { ...core, ...exercisesMoreA_ru, ...exercisesMoreB_ru };

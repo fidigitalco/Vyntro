@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Vyntro",
+    "name": "FitFour",
     "slug": "vyntro",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -8,7 +8,7 @@
     "userInterfaceStyle": "dark",
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.fidigital.vyntro",
+      "bundleIdentifier": "com.fidigital.fitfour",
       "appleTeamId": "487J3W7W6Q",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
@@ -32,9 +32,9 @@
           "hi"
         ],
         "NSUbiquitousContainers": {
-          "iCloud.com.fidigital.vyntro": {
+          "iCloud.com.fidigital.fitfour": {
             "NSUbiquitousContainerIsDocumentScopePublic": true,
-            "NSUbiquitousContainerName": "Vyntro",
+            "NSUbiquitousContainerName": "FitFour",
             "NSUbiquitousContainerSupportedFolderLevels": "None"
           }
         }
@@ -51,7 +51,8 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.fidigital.vyntro"
+      "package": "com.fidigital.fitfour",
+      "versionCode": 1
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -66,8 +67,8 @@
       [
         "@kingstinct/react-native-healthkit",
         {
-          "NSHealthShareUsageDescription": "Vyntro reads your body weight from Apple Health so your weight trend stays up to date. Only if you turn this on.",
-          "NSHealthUpdateUsageDescription": "Vyntro saves your completed strength workouts and the body weights you log to Apple Health. Only if you turn this on.",
+          "NSHealthShareUsageDescription": "FitFour reads your body weight from Apple Health so your weight trend stays up to date. Only if you turn this on.",
+          "NSHealthUpdateUsageDescription": "FitFour saves your completed strength workouts and the body weights you log to Apple Health. Only if you turn this on.",
           "background": false
         }
       ],
@@ -75,8 +76,8 @@
       [
         "expo-speech-recognition",
         {
-          "microphonePermission": "Vyntro uses the microphone only while you dictate a question to the AI coach.",
-          "speechRecognitionPermission": "Vyntro turns your spoken question to the AI coach into text.",
+          "microphonePermission": "FitFour uses the microphone only while you dictate a question to the AI coach.",
+          "speechRecognitionPermission": "FitFour turns your spoken question to the AI coach into text.",
           "androidSpeechServicePackages": [
             "com.google.android.googlequicksearchbox"
           ]
@@ -85,9 +86,9 @@
       [
         "expo-image-picker",
         {
-          "cameraPermission": "Vyntro uses the camera when you take a progress photo, photograph a meal for nutrition estimates, or scan a food barcode. Progress photos stay on this device.",
-          "photosPermission": "Vyntro opens your photo library when you choose a progress photo or a meal photo. Progress photos stay on this device.",
-          "microphonePermission": "Vyntro uses the microphone only while you dictate a question to the AI coach."
+          "cameraPermission": "FitFour uses the camera when you take a progress photo, photograph a meal for nutrition estimates, or scan a food barcode. Progress photos stay on this device.",
+          "photosPermission": "FitFour opens your photo library when you choose a progress photo or a meal photo. Progress photos stay on this device.",
+          "microphonePermission": "FitFour uses the microphone only while you dictate a question to the AI coach."
         }
       ],
       [
@@ -112,12 +113,13 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Vyntro uses the camera when you take a progress photo, photograph a meal for nutrition estimates, or scan a food barcode. Progress photos stay on this device.",
-          "microphonePermission": "Vyntro uses the microphone only while you dictate a question to the AI coach.",
+          "cameraPermission": "FitFour uses the camera when you take a progress photo, photograph a meal for nutrition estimates, or scan a food barcode. Progress photos stay on this device.",
+          "microphonePermission": "FitFour uses the microphone only while you dictate a question to the AI coach.",
           "recordAudioAndroid": true,
           "barcodeScannerEnabled": true
         }
-      ]
+      ],
+      "./plugins/withAndroidReleaseSigning"
     ],
     "scheme": "vyntro",
     "backgroundColor": "#050807",

@@ -56,7 +56,7 @@ export const icloudBackup = {
     return next;
   },
 
-  /** Writes today's backup to Files → iCloud Drive → Vyntro. One file per day; the newest 10 are kept. */
+  /** Writes today's backup to Files → iCloud Drive → FitFour. One file per day; the newest 10 are kept. */
   backupNow(db: Db): Promise<string> {
     running ??= (async () => {
       if (!ICloud) throw new AppError('errors.icloudUnavailable');

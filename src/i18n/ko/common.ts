@@ -2,7 +2,7 @@ import type { Translation } from '../en';
 
 /** Shared vocabulary used across many screens. */
 export const common: Translation['common'] = {
-  appName: 'Vyntro',
+  appName: 'FitFour',
   actions: {
     ok: '확인',
     cancel: '취소',
@@ -26,7 +26,7 @@ export const common: Translation['common'] = {
     showAll: '모두 보기',
     showFewer: '간단히 보기',
     seePro: 'Pro 보기',
-    seeVyntroPro: 'Vyntro Pro 보기',
+    seeVyntroPro: 'FitFour Pro 보기',
     moveUp: '위로 이동',
     moveDown: '아래로 이동',
     decrease: '{{label}} 줄이기',
@@ -50,6 +50,7 @@ export const common: Translation['common'] = {
     sec: '초',
     km: 'km',
     mi: '마일',
+    kj: 'kJ',
   },
   unitSystem: {
     metric: 'kg / cm',
@@ -94,6 +95,10 @@ export const common: Translation['common'] = {
     glutes: '둔근',
     calves: '종아리',
     core: '코어',
+    forearms: '전완',
+    adductors: '안쪽 허벅지',
+    abductors: '바깥쪽 엉덩이',
+    neck: '목',
   },
   allMuscleGroups: '모든 근육 부위',
   equipment: {
@@ -104,6 +109,11 @@ export const common: Translation['common'] = {
     bodyweight: '맨몸',
     kettlebell: '케틀벨',
     band: '밴드',
+    smith: '스미스 머신',
+    trx: 'TRX',
+    ball: '짐볼',
+    medicine_ball: '메디신볼',
+    pullup_bar: '철봉',
     other: '기타',
   },
   loadType: {
@@ -111,12 +121,14 @@ export const common: Translation['common'] = {
     bodyweight: '맨몸 (+ 선택적 중량)',
     assisted: '보조 (무게 = 보조량)',
     cardio: '유산소 (시간과 거리)',
+    timed: '버티기 (초)',
   },
   loadTypeShort: {
     weighted: '중량',
     bodyweight: '맨몸',
     assisted: '보조',
     cardio: '유산소',
+    timed: '버티기',
   },
   mechanic: {
     compound: '복합',
@@ -155,7 +167,7 @@ export const common: Translation['common'] = {
     all: '전체',
   },
   disclaimer:
-    'Vyntro는 일반적인 피트니스 기록용 앱이에요. 의학적 조언을 제공하지 않으며, 자격을 갖춘 의사, 영양사 또는 코치를 대신하지 않아요. 칼로리와 영양소 수치는 시작을 위한 추정치예요 — 진행 상황에 맞게 조정하세요.',
+    'FitFour는 일반적인 피트니스 기록용 앱이에요. 의학적 조언을 제공하지 않으며, 자격을 갖춘 의사, 영양사 또는 코치를 대신하지 않아요. 칼로리와 영양소 수치는 시작을 위한 추정치예요 — 진행 상황에 맞게 조정하세요.',
   count: {
     sets: { one: '{{count}}세트', other: '{{count}}세트' },
     workingSets: { one: '본 세트 {{count}}개', other: '본 세트 {{count}}개' },

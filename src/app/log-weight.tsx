@@ -7,14 +7,15 @@ import { AppText, Button, Field, Screen } from '../components/ui';
 import { fromDisplayWeight, parseDecimal, toDisplayWeight, weightUnit } from '../domain/units';
 import { MAX_BODY_WEIGHT_KG, MIN_BODY_WEIGHT_KG } from '../repositories/bodyWeightRepository';
 import { useProfileStore } from '../state/profileStore';
+import { useUnits } from '../state/units';
 import { errorText, useT } from '../i18n';
 import { colors, spacing } from '../theme';
 
 export default function LogWeight() {
   const db = useSQLiteContext();
   const t = useT();
-  const { profile, latestWeight, logWeight } = useProfileStore();
-  const units = profile?.unitSystem ?? 'metric';
+  const { latestWeight, logWeight } = useProfileStore();
+  const units = useUnits().weight;
   const [text, setText] = useState(latestWeight ? String(toDisplayWeight(latestWeight.weightKg, units)) : '');
   const [saving, setSaving] = useState(false);
 

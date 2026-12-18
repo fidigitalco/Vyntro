@@ -9,7 +9,7 @@ export const tour: Translation['tour'] = {
   replaySubtitle: "Показать обзор ещё раз",
   steps: {
     welcome: {
-      title: "Добро пожаловать в Vyntro",
+      title: "Добро пожаловать в FitFour",
       body: "Короткий обзор пяти разделов. Это займёт около 30 секунд.",
     },
     insights: {

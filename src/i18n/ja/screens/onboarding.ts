@@ -7,7 +7,7 @@ export const onboarding: Translation['onboarding'] = {
   getStarted: 'はじめる',
   language: '言語',
   welcome: {
-    brand: 'VYNTRO',
+    brand: 'FITFOUR',
     headline: '目的を持って鍛える。\n本当の進歩を記録する。',
     pointTargets: 'あなたの履歴から、次回の目標を理由とともにわかりやすく提示。',
     pointMuscles: '各筋群が毎週十分に鍛えられているかを確認。',
@@ -107,11 +107,11 @@ export const onboarding: Translation['onboarding'] = {
     errorNumber: '{{max}}以下の数値を入力してください。',
     differ:
       '目標が現在の情報に基づく目安と異なります（タンパク質 {{protein}} g{{calories}}）。「目安の値を使う」をタップして更新するか、自分の数値をそのまま使ってください。',
-    differCalories: '、{{calories}} kcal',
+    differCalories: '、{{calories}} {{energyUnit}}',
     howCalculated: '目安の計算方法',
     proteinCalc: 'タンパク質：体重1 kgあたり{{perKg}} g × 体重{{weight}} kg ≈ {{protein}} g',
     caloriesCalc:
-      'カロリー：基礎代謝{{bmr}} kcal × 活動係数{{activity}}（週{{days}}日トレーニング）= {{tdee}} kcal、目標{{goal}} kcal ≈ {{calories}} kcal',
+      'カロリー：基礎代謝{{bmr}} {{energyUnit}} × 活動係数{{activity}}（週{{days}}日トレーニング）= {{tdee}} {{energyUnit}}、目標{{goal}} {{energyUnit}} ≈ {{calories}} {{energyUnit}}',
     fatCarbs: '脂質 ≈ カロリーの25%（{{fat}} g）、残りを炭水化物で補います（{{carbs}} g）。',
     useEstimate: '目安の値を使う',
   },

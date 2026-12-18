@@ -9,7 +9,13 @@ import type { Equipment, ExerciseEquipment, ExerciseLoadType, Experience, FocusA
 export const GOALS: Goal[] = ['build_muscle', 'get_stronger', 'lose_fat', 'maintain'];
 export const EXPERIENCES: Experience[] = ['beginner', 'intermediate', 'advanced'];
 export const PROFILE_EQUIPMENT: Equipment[] = ['full_gym', 'dumbbells', 'bodyweight', 'mixed'];
-export const EXERCISE_EQUIPMENT: ExerciseEquipment[] = ['barbell', 'dumbbell', 'machine', 'cable', 'bodyweight', 'kettlebell', 'band', 'other'];
+export const EXERCISE_EQUIPMENT: ExerciseEquipment[] = [
+  'barbell', 'dumbbell', 'machine', 'cable', 'smith', 'bodyweight', 'kettlebell', 'band', 'trx', 'ball', 'medicine_ball', 'pullup_bar', 'other',
+];
+
+/** Equipment you can have at home: these exercises show under the "Home" filter. */
+export const HOME_EQUIPMENT: readonly ExerciseEquipment[] = ['bodyweight', 'dumbbell', 'kettlebell', 'band', 'trx', 'ball', 'medicine_ball', 'pullup_bar', 'other'];
+export const isHomeExercise = (e: { equipment: ExerciseEquipment }) => HOME_EQUIPMENT.includes(e.equipment);
 
 export const goalLabel = (g: Goal) => translate(`common.goals.${g}.title`);
 export const goalDescription = (g: Goal) => translate(`common.goals.${g}.description`);

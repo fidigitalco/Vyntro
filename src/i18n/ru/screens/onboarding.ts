@@ -7,7 +7,7 @@ export const onboarding: Translation['onboarding'] = {
   getStarted: 'Начать',
   language: 'Язык',
   welcome: {
-    brand: 'VYNTRO',
+    brand: 'FITFOUR',
     headline: 'Тренируйтесь осознанно.\nОтслеживайте реальный прогресс.',
     pointTargets: 'Понятные цели на следующую тренировку с объяснением — на основе вашей собственной истории.',
     pointMuscles: 'Смотрите, какие группы мышц получают достаточно нагрузки каждую неделю.',
@@ -115,11 +115,11 @@ export const onboarding: Translation['onboarding'] = {
     errorNumber: 'Введите число не больше {{max}}.',
     differ:
       'Ваши цели отличаются от оценки для ваших текущих данных (белок {{protein}} г{{calories}}). Нажмите «Использовать расчётные значения», чтобы обновить их, или оставьте свои цифры.',
-    differCalories: ', {{calories}} ккал',
+    differCalories: ', {{calories}} {{energyUnit}}',
     howCalculated: 'Как рассчитывается оценка',
     proteinCalc: 'Белок: {{perKg}} г на кг × {{weight}} кг веса тела ≈ {{protein}} г',
     caloriesCalc:
-      'Калории: потребность в покое {{bmr}} ккал × активность {{activity}} ({{days}} трен. дн./нед.) = {{tdee}} ккал; цель {{goal}} ккал ≈ {{calories}} ккал',
+      'Калории: потребность в покое {{bmr}} {{energyUnit}} × активность {{activity}} ({{days}} трен. дн./нед.) = {{tdee}} {{energyUnit}}; цель {{goal}} {{energyUnit}} ≈ {{calories}} {{energyUnit}}',
     fatCarbs: 'Жиры ≈ 25% калорий ({{fat}} г); углеводы — остальное ({{carbs}} г).',
     useEstimate: 'Использовать расчётные значения',
   },

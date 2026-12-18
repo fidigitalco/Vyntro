@@ -1,18 +1,17 @@
 import { equipmentLabel, experienceLabel, focusSummary, goalLabel } from '../domain/labels';
-import type { UnitSystem } from '../domain/models';
-import { formatLength, formatSignedWeight, formatWeight } from '../domain/units';
+import { energyUnit, formatHeight, formatSignedWeight, formatWeight, toDisplayEnergy, type Units } from '../domain/units';
 import { formatDay, translate } from '../i18n';
 import type { UserSnapshot } from '../services/userSnapshot';
 
 type Line = [label: string, value: string | null];
 
 /** Plain-text summary for the system share sheet (current language). */
-export function summaryText(s: UserSnapshot, units: UnitSystem): string {
+export function summaryText(s: UserSnapshot, units: Units): string {
   const t = translate;
   const g = t('common.units.g');
-  const kcal = t('common.units.kcal');
   const amount = (v: number, target: number | null, unit: string) =>
     target ? t('me.ofTarget', { value: Math.round(v), target, unit }) : t('me.noTarget', { value: Math.round(v), unit });
+  const energy = (kcal: number) => toDisplayEnergy(kcal, units.energy);
 
   const section = (title: string, lines: Line[]) =>
     [title, ...lines.filter(([, v]) => v !== null).map(([label, value]) => `• ${t('me.shareLine', { label, value: value! })}`)].join('\n');
@@ -27,10 +26,10 @@ export function summaryText(s: UserSnapshot, units: UnitSystem): string {
     section(t('me.shareSectionPerson'), [
       [t('me.name'), p.name],
       [t('me.age'), p.age !== null ? String(p.age) : null],
-      [t('me.height'), p.heightCm ? formatLength(p.heightCm, units) : null],
-      [t('me.weight'), p.weightKg ? formatWeight(p.weightKg, units) : null],
-      [t('me.targetWeight'), p.targetWeightKg ? formatWeight(p.targetWeightKg, units) : null],
-      [t('me.weightChange30d'), p.weightChange30dKg !== null ? formatSignedWeight(p.weightChange30dKg, units) : null],
+      [t('me.height'), p.heightCm ? formatHeight(p.heightCm, units.length) : null],
+      [t('me.weight'), p.weightKg ? formatWeight(p.weightKg, units.weight) : null],
+      [t('me.targetWeight'), p.targetWeightKg ? formatWeight(p.targetWeightKg, units.weight) : null],
+      [t('me.weightChange30d'), p.weightChange30dKg !== null ? formatSignedWeight(p.weightChange30dKg, units.weight) : null],
     ]),
     section(t('me.shareSectionTraining'), [
       [t('me.goal'), goalLabel(tr.goal)],
@@ -42,7 +41,7 @@ export function summaryText(s: UserSnapshot, units: UnitSystem): string {
       [t('me.last4Weeks'), t('me.workoutsCount', { count: tr.workoutsLast4Weeks })],
     ]),
     section(t('me.shareSectionToday'), [
-      [t('me.calories'), amount(i.calories, tg.calories, kcal)],
+      [t('me.calories'), amount(energy(i.calories), tg.calories !== null ? energy(tg.calories) : null, energyUnit(units.energy))],
       [t('me.protein'), amount(i.proteinG, tg.proteinG, g)],
       [t('me.carbs'), amount(i.carbsG, tg.carbsG, g)],
       [t('me.fat'), amount(i.fatG, tg.fatG, g)],

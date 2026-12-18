@@ -11,6 +11,7 @@ export const exercises: Translation['exercises'] = {
     searchPlaceholder: '例如：深蹲、划船、弯举',
     all: '全部',
     cardio: '有氧',
+    home: '居家',
     customName: '{{name}}（自定义）',
     rowSubtitle: '{{muscle}} · {{equipment}} · {{mechanic}}',
     noMatch: '没有匹配的动作。换个关键词，或创建自定义动作。',

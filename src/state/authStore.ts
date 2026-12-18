@@ -3,6 +3,8 @@ import type { Db } from '../db/types';
 import { settingsRepository } from '../repositories/settingsRepository';
 import { authService, type AccountUser } from '../services/auth/authService';
 import { purchases } from '../services/purchases';
+import { analytics } from '../services/analytics';
+import { currentLang } from '../i18n';
 
 export const INTRO_SEEN_KEY = 'intro_seen';
 export const ACCOUNT_OWNER_KEY = 'account_owner_id';
@@ -33,10 +35,12 @@ export const useAuthStore = create<AuthState>((set) => ({
     unsubscribe = authService.onChange((user) => {
       set({ user, status: user ? 'signedIn' : 'signedOut' });
       purchases.identify(user?.id ?? null).catch(() => {});
+      analytics.identify(user, { language: currentLang() });
     });
     const user = await authService.currentUser().catch(() => null);
     set({ user, status: user ? 'signedIn' : 'signedOut', introSeen });
     purchases.identify(user?.id ?? null).catch(() => {});
+    analytics.identify(user, { language: currentLang() });
   },
   async markIntroSeen(db) {
     await settingsRepository.set(db, INTRO_SEEN_KEY, true).catch(() => {});

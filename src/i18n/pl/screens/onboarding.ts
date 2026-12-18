@@ -7,7 +7,7 @@ export const onboarding: Translation['onboarding'] = {
   getStarted: 'Zaczynamy',
   language: 'Język',
   welcome: {
-    brand: 'VYNTRO',
+    brand: 'FITFOUR',
     headline: 'Trenuj z celem.\nŚledź prawdziwe postępy.',
     pointTargets: 'Jasne, wyjaśnione cele na kolejny trening na podstawie Twojej historii.',
     pointMuscles: 'Zobacz, które grupy mięśni dostają dość pracy w tygodniu.',
@@ -114,11 +114,11 @@ export const onboarding: Translation['onboarding'] = {
     errorNumber: 'Podaj liczbę do {{max}}.',
     differ:
       'Twoje cele różnią się od szacunku dla obecnych danych (białko {{protein}} g{{calories}}). Dotknij „Użyj szacunków”, by je zaktualizować, lub zostaw własne liczby.',
-    differCalories: ', {{calories}} kcal',
+    differCalories: ', {{calories}} {{energyUnit}}',
     howCalculated: 'Jak liczony jest szacunek',
     proteinCalc: 'Białko: {{perKg}} g na kg × {{weight}} kg masy ciała ≈ {{protein}} g',
     caloriesCalc:
-      'Kalorie: zapotrzebowanie spoczynkowe {{bmr}} kcal × aktywność {{activity}} ({{days}} dni treningowych/tydz.) = {{tdee}} kcal; cel {{goal}} kcal ≈ {{calories}} kcal',
+      'Kalorie: zapotrzebowanie spoczynkowe {{bmr}} {{energyUnit}} × aktywność {{activity}} ({{days}} dni treningowych/tydz.) = {{tdee}} {{energyUnit}}; cel {{goal}} {{energyUnit}} ≈ {{calories}} {{energyUnit}}',
     fatCarbs: 'Tłuszcz ≈ 25% kalorii ({{fat}} g); węglowodany to reszta ({{carbs}} g).',
     useEstimate: 'Użyj szacunków',
   },

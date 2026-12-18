@@ -12,7 +12,7 @@ import { fromDisplayMeasurement, lengthUnit, measurementUnit, parseDecimal, toDi
 import { errorText, formatDay, useT } from '../i18n';
 import { localDay } from '../lib/dates';
 import { measurementRange, measurementRepository } from '../repositories/measurementRepository';
-import { useProfileStore } from '../state/profileStore';
+import { useUnits } from '../state/units';
 import { useProStore } from '../state/proStore';
 import { colors, spacing } from '../theme';
 
@@ -21,7 +21,7 @@ type DayValues = { day: string; values: Partial<Record<MeasurementSite, number>>
 export default function Measurements() {
   const t = useT();
   const db = useSQLiteContext();
-  const units = useProfileStore((s) => s.profile?.unitSystem ?? 'metric');
+  const units = useUnits().length;
   const isPro = useProStore((s) => s.isPro);
   const dayLimit = useProStore((s) => s.limits.measurementDays);
   const [days, setDays] = useState<DayValues[]>([]);

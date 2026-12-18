@@ -4,7 +4,7 @@ import type { Translation } from '../../en';
 export const health: Translation['health'] = {
   subtitle: 'İsteğe bağlı — varsayılan olarak kapalı',
   connect: '{{platform}} bağlantısı kur',
-  connectDescription: 'Antrenmanları ve vücut ağırlığını Vyntro ile Apple Sağlık arasında paylaşın.',
+  connectDescription: 'Antrenmanları ve vücut ağırlığını FitFour ile Apple Sağlık arasında paylaşın.',
   whatToSync: 'Neler eşitlensin',
   saveWorkouts: {
     title: 'Antrenmanları kaydet',
@@ -12,7 +12,7 @@ export const health: Translation['health'] = {
   },
   saveWeight: {
     title: 'Vücut ağırlığını kaydet',
-    description: 'Vyntro’da kaydettiğiniz kilolar Apple Sağlık’a da kaydedilir.',
+    description: 'FitFour’da kaydettiğiniz kilolar Apple Sağlık’a da kaydedilir.',
   },
   readWeight: {
     title: 'Vücut ağırlığını oku',
@@ -24,7 +24,7 @@ export const health: Translation['health'] = {
   checkedOnOpen: 'Yeni tartımlar uygulama açıldığında da kontrol edilir.',
   privacySection: 'Gizlilik',
   privacyText:
-    'Sağlık verileri yalnızca bu cihazda Vyntro ile Apple Sağlık arasında aktarılır. Hiçbir zaman sunucuya yüklenmez, satılmaz veya reklam için kullanılmaz. Bunu kapatmak eşitlemeyi durdurur; Apple Sağlık’ta zaten bulunan veriler orada kalır ve Sağlık uygulamasından yönetilebilir.',
+    'Sağlık verileri yalnızca bu cihazda FitFour ile Apple Sağlık arasında aktarılır. Hiçbir zaman sunucuya yüklenmez, satılmaz veya reklam için kullanılmaz. Bunu kapatmak eşitlemeyi durdurur; Apple Sağlık’ta zaten bulunan veriler orada kalır ve Sağlık uygulamasından yönetilebilir.',
   openHealthSettings: 'Sağlık uygulaması ayarlarını aç',
   alerts: {
     connectedTitle: 'Apple Sağlık bağlandı',
@@ -32,14 +32,14 @@ export const health: Translation['health'] = {
       one: '{{count}} günlük tartım içe aktarıldı. ',
       other: '{{count}} günlük tartım içe aktarıldı. ',
     },
-    manageAccess: 'Vyntro’nun neleri okuyup yazabileceğini istediğiniz zaman Sağlık uygulaması → Profil → Uygulamalar → Vyntro bölümünden değiştirebilirsiniz.',
+    manageAccess: 'FitFour’nun neleri okuyup yazabileceğini istediğiniz zaman Sağlık uygulaması → Profil → Uygulamalar → FitFour bölümünden değiştirebilirsiniz.',
     couldNotConnect: 'Bağlanılamadı',
     importFinished: 'İçe aktarma tamamlandı',
     importedNewDays: {
       one: '{{count}} günlük yeni tartım içe aktarıldı.',
       other: '{{count}} günlük yeni tartım içe aktarıldı.',
     },
-    noNewWeighIns: 'Yeni tartım bulunamadı. Vyntro’da zaten kaydettiğiniz günler olduğu gibi korunur.',
+    noNewWeighIns: 'Yeni tartım bulunamadı. FitFour’da zaten kaydettiğiniz günler olduğu gibi korunur.',
     importFailed: 'İçe aktarma başarısız oldu',
   },
 };

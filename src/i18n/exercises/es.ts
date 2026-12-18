@@ -1,7 +1,9 @@
 import type { ExerciseTextMap } from './types';
+import { exercisesMoreA_es } from './more/es-a';
+import { exercisesMoreB_es } from './more/es-b';
 
 /** Built-in exercise texts in this language, keyed by exercise id (see src/data/exercises.ts). */
-export const exercisesEs: ExerciseTextMap = {
+const core: ExerciseTextMap = {
   // ---------- Pecho ----------
   bench_press: {
     name: 'Press de banca con barra',
@@ -333,3 +335,6 @@ export const exercisesEs: ExerciseTextMap = {
     safetyNotes: 'Nada en un lugar seguro y vigilado, y descansa en el borde siempre que lo necesites.',
   },
 };
+
+/** Core library plus the extended library (src/data/exercisesMore.ts). */
+export const exercisesEs: ExerciseTextMap = { ...core, ...exercisesMoreA_es, ...exercisesMoreB_es };

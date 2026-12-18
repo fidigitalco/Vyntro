@@ -30,7 +30,7 @@ export const today: Translation['today'] = {
   nothingLogged: '오늘은 아직 기록이 없어요.',
   noProteinTarget: '단백질 목표가 설정되지 않았어요. 프로필에서 추가할 수 있어요.',
   calories: '칼로리',
-  caloriesOfTarget: '{{value}} / {{target}} kcal',
+  caloriesOfTarget: '{{value}} / {{target}} {{energyUnit}}',
   calorieProgress: '칼로리 진행률',
   bodyWeight: '체중: {{weight}} ({{when}})',
   todayLower: '오늘',

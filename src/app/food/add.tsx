@@ -11,11 +11,12 @@ import { GENERIC_PREFIX, genericFoodById, normalize, searchGenericFoods } from '
 import type { GenericFood } from '../../data/foods';
 import { mealLabel } from '../../domain/labels';
 import type { Food, Meal } from '../../domain/models';
-import { parseDecimal } from '../../domain/units';
+import { energyUnit, fromDisplayEnergy, parseDecimal, toDisplayEnergy } from '../../domain/units';
 import { AppError, errorText, useLang, useT, type Lang } from '../../i18n';
 import { localDay } from '../../lib/dates';
 import { mealForNow } from '../../lib/meals';
 import { foodRepository } from '../../repositories/foodRepository';
+import { useUnits } from '../../state/units';
 import { api } from '../../services/api/client';
 import { addDraftsToDiary, foodAi, pickMealPhoto, scaled, toDrafts, type AiFoodDraft, type PhotoSource } from '../../services/foodAi';
 import { colors, radius, spacing } from '../../theme';
@@ -49,6 +50,8 @@ export default function AddFood() {
   const db = useSQLiteContext();
   const t = useT();
   const lang = useLang();
+  // Calories are stored in kcal; with kJ chosen, they are shown and typed in kJ and converted on save.
+  const eu = useUnits().energy;
   const params = useLocalSearchParams<{ meal?: Meal; day?: string; q?: string; pick?: string; food?: string; grams?: string }>();
   const day = params.day ?? localDay();
   const [meal, setMeal] = useState<Meal>(params.meal ?? mealForNow());
@@ -206,7 +209,7 @@ export default function AddFood() {
   };
 
   const m = {
-    kcal: macro.kcal ? parseDecimal(macro.kcal, { min: 0, max: 5000 }) : 0,
+    kcal: macro.kcal ? parseDecimal(macro.kcal, { min: 0, max: toDisplayEnergy(5000, eu) }) : 0,
     p: macro.p ? parseDecimal(macro.p, { min: 0, max: 500 }) : 0,
     c: macro.c ? parseDecimal(macro.c, { min: 0, max: 500 }) : 0,
     f: macro.f ? parseDecimal(macro.f, { min: 0, max: 500 }) : 0,
@@ -217,7 +220,7 @@ export default function AddFood() {
   const servings = picked && isPer100g(picked) ? amount / 100 : amount;
   // Calories left empty but macros entered: 4 kcal per g of protein and carbs, 9 per g of fat.
   const kcalFromMacros = !macro.kcal.trim() && ((m.p ?? 0) > 0 || (m.c ?? 0) > 0 || (m.f ?? 0) > 0) ? Math.round(4 * (m.p ?? 0) + 4 * (m.c ?? 0) + 9 * (m.f ?? 0)) : null;
-  const newKcal = kcalFromMacros ?? m.kcal ?? 0;
+  const newKcal = kcalFromMacros ?? (m.kcal !== null ? fromDisplayEnergy(m.kcal, eu) : 0);
   const per = picked ?? (creating ? { calories: newKcal, proteinG: m.p ?? 0 } : null);
   const pickedGeneric = picked ? genericFoodById(picked.id) : undefined;
 
@@ -266,7 +269,7 @@ export default function AddFood() {
   };
 
   const editFood = (f: Food) => router.push({ pathname: '/food/edit', params: { id: f.id } });
-  const summaryOf = (kcal: number, protein: number) => t('food.simple.summary', { kcal: Math.round(kcal), protein: r1(protein) });
+  const summaryOf = (kcal: number, protein: number) => t('food.simple.summary', { kcal: toDisplayEnergy(kcal, eu), energyUnit: energyUnit(eu), protein: r1(protein) });
 
   return (
     <Screen>
@@ -430,11 +433,11 @@ export default function AddFood() {
           </AppText>
           {kcalFromMacros !== null ? (
             <AppText variant="caption" color={colors.primary}>
-              {t('food.simple.kcalFromMacros', { kcal: kcalFromMacros })}
+              {t('food.simple.kcalFromMacros', { kcal: toDisplayEnergy(kcalFromMacros, eu), energyUnit: energyUnit(eu) })}
             </AppText>
           ) : null}
           <Row>
-            <Field label={t('food.macros.calories')} value={macro.kcal} onChangeText={(v) => setMacro({ ...macro, kcal: v })} keyboardType="decimal-pad" suffix={t('common.units.kcal')} style={{ flex: 1 }} error={m.kcal === null ? t('food.invalid') : null} />
+            <Field label={t('food.macros.calories')} value={macro.kcal} onChangeText={(v) => setMacro({ ...macro, kcal: v })} keyboardType="decimal-pad" suffix={energyUnit(eu)} style={{ flex: 1 }} error={m.kcal === null ? t('food.invalid') : null} />
             <Field label={t('food.macros.protein')} value={macro.p} onChangeText={(v) => setMacro({ ...macro, p: v })} keyboardType="decimal-pad" suffix={t('common.units.g')} style={{ flex: 1 }} error={m.p === null ? t('food.invalid') : null} />
           </Row>
           <Row>

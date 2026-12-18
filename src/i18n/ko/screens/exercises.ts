@@ -11,6 +11,7 @@ export const exercises: Translation['exercises'] = {
     searchPlaceholder: '예: 스쿼트, 로우, 컬',
     all: '전체',
     cardio: '유산소',
+    home: '홈트',
     customName: '{{name}} (직접 추가)',
     rowSubtitle: '{{muscle}} · {{equipment}} · {{mechanic}}',
     noMatch: '일치하는 운동이 없어요. 다른 검색어를 입력하거나 직접 운동을 만드세요.',

@@ -41,3 +41,7 @@ yarn-error.*
 /android
 *.keystore
 .env
+
+# Google Play upload key (never commit)
+FitFour-android-keys/
+store/play/*.aab

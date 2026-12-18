@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { analytics } from '../services/analytics';
 import type { Db } from '../db/types';
 import { limitsFor, type Tier, type TierLimits } from '../domain/pro';
 import { SETTINGS_KEYS, settingsRepository } from '../repositories/settingsRepository';
@@ -68,7 +69,10 @@ export const useProStore = create<ProState>((set, get) => ({
 
   async purchase(packageId) {
     const outcome = await purchases.purchase(packageId);
-    if (outcome.status === 'purchased') set(derive(outcome.tier, get().devOverride));
+    if (outcome.status === 'purchased') {
+      set(derive(outcome.tier, get().devOverride));
+      analytics.track('purchase', { tier: outcome.tier, package: packageId });
+    }
     return outcome;
   },
 

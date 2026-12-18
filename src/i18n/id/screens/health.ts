@@ -4,7 +4,7 @@ import type { Translation } from '../../en';
 export const health: Translation['health'] = {
   subtitle: 'Opsional — mati secara default',
   connect: 'Hubungkan {{platform}}',
-  connectDescription: 'Bagikan latihan dan berat badan antara Vyntro dan Apple Health.',
+  connectDescription: 'Bagikan latihan dan berat badan antara FitFour dan Apple Health.',
   whatToSync: 'Yang disinkronkan',
   saveWorkouts: {
     title: 'Simpan latihan',
@@ -12,7 +12,7 @@ export const health: Translation['health'] = {
   },
   saveWeight: {
     title: 'Simpan berat badan',
-    description: 'Berat yang Anda catat di Vyntro juga disimpan ke Apple Health.',
+    description: 'Berat yang Anda catat di FitFour juga disimpan ke Apple Health.',
   },
   readWeight: {
     title: 'Baca berat badan',
@@ -24,7 +24,7 @@ export const health: Translation['health'] = {
   checkedOnOpen: 'Penimbangan baru juga dicek saat aplikasi dibuka.',
   privacySection: 'Privasi',
   privacyText:
-    'Data kesehatan hanya berpindah antara Vyntro dan Apple Health di perangkat ini. Data tidak pernah diunggah, dijual, atau dipakai untuk iklan. Mematikan fitur ini menghentikan sinkronisasi; data yang sudah ada di Apple Health tetap di sana dan bisa dikelola di app Kesehatan.',
+    'Data kesehatan hanya berpindah antara FitFour dan Apple Health di perangkat ini. Data tidak pernah diunggah, dijual, atau dipakai untuk iklan. Mematikan fitur ini menghentikan sinkronisasi; data yang sudah ada di Apple Health tetap di sana dan bisa dikelola di app Kesehatan.',
   openHealthSettings: 'Buka pengaturan app Kesehatan',
   alerts: {
     connectedTitle: 'Apple Health terhubung',
@@ -32,14 +32,14 @@ export const health: Translation['health'] = {
       one: '{{count}} hari penimbangan diimpor. ',
       other: '{{count}} hari penimbangan diimpor. ',
     },
-    manageAccess: 'Anda bisa mengubah apa yang boleh dibaca dan ditulis Vyntro kapan saja di app Kesehatan → Profil → App → Vyntro.',
+    manageAccess: 'Anda bisa mengubah apa yang boleh dibaca dan ditulis FitFour kapan saja di app Kesehatan → Profil → App → FitFour.',
     couldNotConnect: 'Gagal menghubungkan',
     importFinished: 'Impor selesai',
     importedNewDays: {
       one: '{{count}} hari penimbangan baru diimpor.',
       other: '{{count}} hari penimbangan baru diimpor.',
     },
-    noNewWeighIns: 'Tidak ada penimbangan baru. Hari yang sudah dicatat di Vyntro tetap seperti semula.',
+    noNewWeighIns: 'Tidak ada penimbangan baru. Hari yang sudah dicatat di FitFour tetap seperti semula.',
     importFailed: 'Impor gagal',
   },
 };

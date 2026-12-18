@@ -27,6 +27,6 @@ export const reminders: Translation['reminders'] = {
     'Hatırlatıcılar bilgilendirme amaçlıdır ve kolayca kapatılabilir. Bildirimlere izin verildiğinde, dinlenme zamanlayıcısı uygulama arka plandayken de sizi uyarabilir.',
   permission: {
     title: 'Bildirimler kapalı',
-    message: 'Hatırlatıcıları kullanmak için Ayarlar’dan Vyntro bildirimlerine izin verin.',
+    message: 'Hatırlatıcıları kullanmak için Ayarlar’dan FitFour bildirimlerine izin verin.',
   },
 };

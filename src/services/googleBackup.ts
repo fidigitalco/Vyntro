@@ -13,7 +13,7 @@ const DEFAULTS: GoogleBackupSettings = { frequency: 'off', lastAt: null };
 
 let running: Promise<void> | null = null;
 
-/** Automatic backups to the user's own Google Drive (folder "Vyntro"), same schedule options as iCloud. */
+/** Automatic backups to the user's own Google Drive (folder "FitFour"), same schedule options as iCloud. */
 export const googleBackup = {
   supported: googleDrive.configured,
 

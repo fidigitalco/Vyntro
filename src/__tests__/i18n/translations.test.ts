@@ -60,7 +60,7 @@ const SAME_AS_EN_OK = new Set([
 const isFormattingOnly = (s: string) => !/[A-Za-z]{3,}/.test(s.replace(/\{\{\w+\}\}/g, ''));
 /** Single words can legitimately be the same in another language (Protein, Plan, Kettlebell); whole phrases can't. */
 const isSingleWord = (s: string) => s.replace(/\{\{\w+\}\}/g, '').trim().split(/\s+/).filter((w) => /[A-Za-z]{2,}/.test(w)).length <= 1;
-const TECH_TERMS = /^(RPE|1RM|PR|PRO|Pro|Vyntro|VYNTRO|Vyntro Pro|CSV|JSON|Apple Health|Health Connect|App Store|Google Play|Push|Pull|kcal|OK)$/;
+const TECH_TERMS = /^(RPE|1RM|PR|PRO|Pro|Vyntro|VYNTRO|Vyntro Pro|FitFour|FITFOUR|FitFour Pro|CSV|JSON|Apple Health|Health Connect|App Store|Google Play|Push|Pull|kcal|OK)$/;
 
 const enLeaves = new Map(leaves(en as unknown as Node));
 

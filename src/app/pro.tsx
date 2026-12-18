@@ -1,3 +1,5 @@
+import { useEffect } from 'react';
+import { analytics } from '../services/analytics';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { View } from 'react-native';
@@ -10,6 +12,7 @@ import { colors, spacing } from '../theme';
 
 export default function ProScreen() {
   const t = useT();
+  useEffect(() => analytics.track('paywall_view'), []);
   return (
     <Screen edges={['top', 'bottom']}>
       <ScreenHeader title={t('paywall.title')} />

@@ -9,6 +9,7 @@ import { DATABASE_NAME } from '../db/config';
 import { migrate } from '../db/migrations';
 import { useT } from '../i18n';
 import { loadLanguage } from '../services/language';
+import { analytics } from '../services/analytics';
 import { configureNotifications } from '../services/notifications';
 import { importWeights } from '../services/healthSync';
 import { refreshReminders } from '../services/reminders';
@@ -63,6 +64,7 @@ function Bootstrap() {
   }, [db, status, load, langReady]);
 
   useEffect(() => {
+    analytics.init();
     configureNotifications();
     initPro(db);
     useAuthStore.getState().init(db).catch(() => {});

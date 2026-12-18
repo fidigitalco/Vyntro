@@ -7,7 +7,7 @@ export const onboarding: Translation['onboarding'] = {
   getStarted: "C’est parti",
   language: "Langue",
   welcome: {
-    brand: "VYNTRO",
+    brand: "FITFOUR",
     headline: "Entraîne-toi avec un but.\nSuis tes vrais progrès.",
     pointTargets: "Des objectifs clairs et expliqués pour chaque séance, basés sur ton historique.",
     pointMuscles: "Vois quels groupes musculaires travaillent assez chaque semaine.",
@@ -107,11 +107,11 @@ export const onboarding: Translation['onboarding'] = {
     errorNumber: "Indique un nombre jusqu’à {{max}}.",
     differ:
       "Tes objectifs diffèrent de l’estimation pour tes données actuelles (protéines {{protein}} g{{calories}}). Touche « Utiliser l’estimation » pour les mettre à jour, ou garde tes propres valeurs.",
-    differCalories: ", {{calories}} kcal",
+    differCalories: ", {{calories}} {{energyUnit}}",
     howCalculated: "Comment l’estimation est calculée",
     proteinCalc: "Protéines : {{perKg}} g par kg × {{weight}} kg de poids ≈ {{protein}} g",
     caloriesCalc:
-      "Calories : besoins au repos {{bmr}} kcal × activité {{activity}} ({{days}} jours d’entraînement/semaine) = {{tdee}} kcal ; objectif {{goal}} kcal ≈ {{calories}} kcal",
+      "Calories : besoins au repos {{bmr}} {{energyUnit}} × activité {{activity}} ({{days}} jours d’entraînement/semaine) = {{tdee}} {{energyUnit}} ; objectif {{goal}} {{energyUnit}} ≈ {{calories}} {{energyUnit}}",
     fatCarbs: "Lipides ≈ 25 % des calories ({{fat}} g) ; les glucides complètent le reste ({{carbs}} g).",
     useEstimate: "Utiliser l’estimation",
   },

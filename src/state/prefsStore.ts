@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import type { Db } from '../db/types';
+import type { Units } from '../domain/units';
 import { setWeekStart, type WeekStart } from '../lib/dates';
 import { settingsRepository } from '../repositories/settingsRepository';
 
@@ -12,9 +13,14 @@ export interface Prefs {
   /** Rest time for newly added exercises; null = by exercise type (120 s compound, 60 s isolation). */
   defaultRestSeconds: number | null;
   weekStart: WeekStart;
+  /**
+   * Display unit per metric (Settings → Units). null = never chosen: follow the
+   * profile's Metric/Imperial preset. Read it through useUnits(), not directly.
+   */
+  units: Partial<Units> | null;
 }
 
-export const DEFAULT_PREFS: Prefs = { showRpe: false, keepAwake: true, defaultRestSeconds: null, weekStart: 'mon' };
+export const DEFAULT_PREFS: Prefs = { showRpe: false, keepAwake: true, defaultRestSeconds: null, weekStart: 'mon', units: null };
 const KEY = 'prefs';
 
 interface PrefsState extends Prefs {
@@ -31,8 +37,8 @@ export const usePrefsStore = create<PrefsState>((set, get) => ({
     set(next);
   },
   async update(db, patch) {
-    const { showRpe, keepAwake, defaultRestSeconds, weekStart } = { ...get(), ...patch };
-    const next: Prefs = { showRpe, keepAwake, defaultRestSeconds, weekStart };
+    const { showRpe, keepAwake, defaultRestSeconds, weekStart, units } = { ...get(), ...patch };
+    const next: Prefs = { showRpe, keepAwake, defaultRestSeconds, weekStart, units };
     setWeekStart(next.weekStart);
     set(next);
     await settingsRepository.set(db, KEY, next);

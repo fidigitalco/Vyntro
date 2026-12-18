@@ -7,7 +7,7 @@ export const onboarding: Translation['onboarding'] = {
   getStarted: 'शुरू करें',
   language: 'भाषा',
   welcome: {
-    brand: 'VYNTRO',
+    brand: 'FITFOUR',
     headline: 'मकसद के साथ ट्रेनिंग।\nअसली प्रगति ट्रैक करें।',
     pointTargets: 'आपकी अपनी हिस्ट्री से अगले सेशन के साफ़, समझाए गए टारगेट।',
     pointMuscles: 'देखें कि हर हफ़्ते किन मसल ग्रुप्स को पर्याप्त काम मिल रहा है।',
@@ -109,11 +109,11 @@ export const onboarding: Translation['onboarding'] = {
     errorNumber: '{{max}} तक की संख्या डालें।',
     differ:
       'आपके टारगेट आपकी मौजूदा जानकारी के अनुमान से अलग हैं (प्रोटीन {{protein}} g{{calories}})। इन्हें अपडेट करने के लिए “अनुमानित वैल्यू इस्तेमाल करें” दबाएँ, या अपनी संख्याएँ रखें।',
-    differCalories: ', {{calories}} kcal',
+    differCalories: ', {{calories}} {{energyUnit}}',
     howCalculated: 'अनुमान कैसे निकाला जाता है',
     proteinCalc: 'प्रोटीन: {{perKg}} g प्रति kg × {{weight}} kg शरीर का वज़न ≈ {{protein}} g',
     caloriesCalc:
-      'कैलोरी: आराम की ज़रूरत {{bmr}} kcal × एक्टिविटी {{activity}} ({{days}} ट्रेनिंग दिन/हफ़्ता) = {{tdee}} kcal; लक्ष्य {{goal}} kcal ≈ {{calories}} kcal',
+      'कैलोरी: आराम की ज़रूरत {{bmr}} {{energyUnit}} × एक्टिविटी {{activity}} ({{days}} ट्रेनिंग दिन/हफ़्ता) = {{tdee}} {{energyUnit}}; लक्ष्य {{goal}} {{energyUnit}} ≈ {{calories}} {{energyUnit}}',
     fatCarbs: 'फैट ≈ कैलोरी का 25% ({{fat}} g); बाकी कार्ब्स से ({{carbs}} g)।',
     useEstimate: 'अनुमानित वैल्यू इस्तेमाल करें',
   },

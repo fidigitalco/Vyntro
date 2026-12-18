@@ -1,7 +1,9 @@
 import type { ExerciseTextMap } from './types';
+import { exercisesMoreA_hi } from './more/hi-a';
+import { exercisesMoreB_hi } from './more/hi-b';
 
 /** Built-in exercise texts in this language, keyed by exercise id (see src/data/exercises.ts). */
-export const exercisesHi: ExerciseTextMap = {
+const core: ExerciseTextMap = {
   // ---------- छाती ----------
   bench_press: {
     name: 'बारबेल बेंच प्रेस',
@@ -335,3 +337,6 @@ export const exercisesHi: ExerciseTextMap = {
     safetyNotes: 'सुरक्षित और निगरानी वाली जगह पर तैरें, और ज़रूरत हो तो कभी भी पूल की दीवार के पास आराम करें।',
   },
 };
+
+/** Core library plus the extended library (src/data/exercisesMore.ts). */
+export const exercisesHi: ExerciseTextMap = { ...core, ...exercisesMoreA_hi, ...exercisesMoreB_hi };

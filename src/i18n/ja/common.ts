@@ -2,7 +2,7 @@ import type { Translation } from '../en';
 
 /** Shared vocabulary used across many screens. */
 export const common: Translation['common'] = {
-  appName: 'Vyntro',
+  appName: 'FitFour',
   actions: {
     ok: 'OK',
     cancel: 'キャンセル',
@@ -26,7 +26,7 @@ export const common: Translation['common'] = {
     showAll: 'すべて表示',
     showFewer: '表示を減らす',
     seePro: 'Proを見る',
-    seeVyntroPro: 'Vyntro Proを見る',
+    seeVyntroPro: 'FitFour Proを見る',
     moveUp: '上へ移動',
     moveDown: '下へ移動',
     decrease: '{{label}}を減らす',
@@ -50,6 +50,7 @@ export const common: Translation['common'] = {
     sec: '秒',
     km: 'km',
     mi: 'マイル',
+    kj: 'kJ',
   },
   unitSystem: {
     metric: 'kg / cm',
@@ -94,6 +95,10 @@ export const common: Translation['common'] = {
     glutes: '臀部',
     calves: 'ふくらはぎ',
     core: '体幹',
+    forearms: '前腕',
+    adductors: '内もも',
+    abductors: 'お尻の外側',
+    neck: '首',
   },
   allMuscleGroups: 'すべての筋群',
   equipment: {
@@ -104,6 +109,11 @@ export const common: Translation['common'] = {
     bodyweight: '自重',
     kettlebell: 'ケトルベル',
     band: 'バンド',
+    smith: 'スミスマシン',
+    trx: 'TRX',
+    ball: 'バランスボール',
+    medicine_ball: 'メディシンボール',
+    pullup_bar: '懸垂バー',
     other: 'その他',
   },
   loadType: {
@@ -111,12 +121,14 @@ export const common: Translation['common'] = {
     bodyweight: '自重（任意で加重）',
     assisted: 'アシスト（重量＝補助量）',
     cardio: '有酸素（時間と距離）',
+    timed: 'キープ（秒）',
   },
   loadTypeShort: {
     weighted: '重量あり',
     bodyweight: '自重',
     assisted: 'アシスト',
     cardio: '有酸素',
+    timed: 'キープ',
   },
   mechanic: {
     compound: '多関節',
@@ -155,7 +167,7 @@ export const common: Translation['common'] = {
     all: '全期間',
   },
   disclaimer:
-    'Vyntroは一般的なフィットネス記録用のアプリです。医学的なアドバイスを提供するものではなく、医師・管理栄養士・コーチの代わりにはなりません。カロリーと栄養素の数値は目安です。経過に合わせて調整してください。',
+    'FitFourは一般的なフィットネス記録用のアプリです。医学的なアドバイスを提供するものではなく、医師・管理栄養士・コーチの代わりにはなりません。カロリーと栄養素の数値は目安です。経過に合わせて調整してください。',
   count: {
     sets: { one: '{{count}}セット', other: '{{count}}セット' },
     workingSets: { one: '本セット{{count}}', other: '本セット{{count}}' },

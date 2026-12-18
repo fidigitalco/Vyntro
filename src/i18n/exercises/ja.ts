@@ -1,7 +1,9 @@
 import type { ExerciseTextMap } from './types';
+import { exercisesMoreA_ja } from './more/ja-a';
+import { exercisesMoreB_ja } from './more/ja-b';
 
 /** Built-in exercise texts in this language, keyed by exercise id (see src/data/exercises.ts). */
-export const exercisesJa: ExerciseTextMap = {
+const core: ExerciseTextMap = {
   // ---------- 胸 ----------
   bench_press: {
     name: 'バーベルベンチプレス',
@@ -333,3 +335,6 @@ export const exercisesJa: ExerciseTextMap = {
     safetyNotes: '安全で監視のある場所で泳ぎ、必要なときはいつでも壁際で休みましょう。',
   },
 };
+
+/** Core library plus the extended library (src/data/exercisesMore.ts). */
+export const exercisesJa: ExerciseTextMap = { ...core, ...exercisesMoreA_ja, ...exercisesMoreB_ja };

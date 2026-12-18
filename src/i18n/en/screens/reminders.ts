@@ -25,6 +25,6 @@ export const reminders = {
     'Reminders are informational and easy to switch off. The rest timer can also alert you when the app is in the background once notifications are allowed.',
   permission: {
     title: 'Notifications are off',
-    message: 'Allow notifications for Vyntro in Settings to use reminders.',
+    message: 'Allow notifications for FitFour in Settings to use reminders.',
   },
 };

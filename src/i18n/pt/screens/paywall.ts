@@ -2,7 +2,7 @@ import type { Translation } from '../../en';
 
 /** Paywall screen (src/app/pro.tsx). Feature list and disclosure live in `pro`. */
 export const paywall: Translation['paywall'] = {
-  title: 'Vyntro Pro',
+  title: 'FitFour Pro',
   headline: 'Vá mais fundo no seu progresso',
   intro: 'O registro de treinos, a biblioteca de exercícios e o controle de calorias e macros são gratuitos — sempre. O Pro adiciona mais histórico, mais IA e análises mais profundas.',
   packages: {
@@ -39,7 +39,7 @@ export const paywall: Translation['paywall'] = {
   },
   alerts: {
     welcomeTitle: 'Bem-vindo ao Pro',
-    welcomeMessage: 'Obrigado por apoiar o Vyntro.',
+    welcomeMessage: 'Obrigado por apoiar o FitFour.',
     pendingTitle: 'Compra pendente',
     pendingMessage: 'A loja ainda não confirmou o Pro. Se você foi cobrado, use “Restaurar compras” daqui a pouco.',
     purchaseFailed: 'Falha na compra',

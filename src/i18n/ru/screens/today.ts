@@ -30,7 +30,7 @@ export const today: Translation['today'] = {
   nothingLogged: 'Сегодня пока ничего не записано.',
   noProteinTarget: 'Цель по белку не задана. Её можно добавить в профиле.',
   calories: 'Калории',
-  caloriesOfTarget: '{{value}} / {{target}} ккал',
+  caloriesOfTarget: '{{value}} / {{target}} {{energyUnit}}',
   calorieProgress: 'Прогресс по калориям',
   bodyWeight: 'Вес тела: {{weight}} ({{when}})',
   todayLower: 'сегодня',

@@ -2,7 +2,7 @@ import type { Translation } from '../en';
 
 /** Shared vocabulary used across many screens. */
 export const common: Translation['common'] = {
-  appName: 'Vyntro',
+  appName: 'FitFour',
   actions: {
     ok: 'OK',
     cancel: 'Batal',
@@ -26,7 +26,7 @@ export const common: Translation['common'] = {
     showAll: 'Tampilkan semua',
     showFewer: 'Tampilkan lebih sedikit',
     seePro: 'Lihat Pro',
-    seeVyntroPro: 'Lihat Vyntro Pro',
+    seeVyntroPro: 'Lihat FitFour Pro',
     moveUp: 'Pindah ke atas',
     moveDown: 'Pindah ke bawah',
     decrease: 'Kurangi {{label}}',
@@ -50,6 +50,7 @@ export const common: Translation['common'] = {
     sec: 'dtk',
     km: 'km',
     mi: 'mil',
+    kj: 'kJ',
   },
   unitSystem: {
     metric: 'kg / cm',
@@ -94,6 +95,10 @@ export const common: Translation['common'] = {
     glutes: 'Bokong',
     calves: 'Betis',
     core: 'Perut & inti',
+    forearms: 'Lengan bawah',
+    adductors: 'Paha dalam',
+    abductors: 'Pinggul luar',
+    neck: 'Leher',
   },
   allMuscleGroups: 'Semua kelompok otot',
   equipment: {
@@ -104,6 +109,11 @@ export const common: Translation['common'] = {
     bodyweight: 'Berat badan',
     kettlebell: 'Kettlebell',
     band: 'Karet resistensi',
+    smith: 'Mesin Smith',
+    trx: 'TRX',
+    ball: 'Bola stabilitas',
+    medicine_ball: 'Bola medis',
+    pullup_bar: 'Palang pull-up',
     other: 'Lainnya',
   },
   loadType: {
@@ -111,12 +121,14 @@ export const common: Translation['common'] = {
     bodyweight: 'Berat badan (+ beban opsional)',
     assisted: 'Dibantu (berat = bantuan)',
     cardio: 'Kardio (waktu dan jarak)',
+    timed: 'Tahan (detik)',
   },
   loadTypeShort: {
     weighted: 'Beban',
     bodyweight: 'Berat badan',
     assisted: 'Dibantu',
     cardio: 'Kardio',
+    timed: 'Tahan',
   },
   mechanic: {
     compound: 'Majemuk',
@@ -155,7 +167,7 @@ export const common: Translation['common'] = {
     all: 'Semua',
   },
   disclaimer:
-    'Vyntro untuk pencatatan kebugaran umum. Aplikasi ini tidak memberikan nasihat medis dan tidak menggantikan dokter, ahli gizi, atau pelatih yang berkualifikasi. Angka kalori dan makro adalah perkiraan awal — sesuaikan berdasarkan perkembangan Anda.',
+    'FitFour untuk pencatatan kebugaran umum. Aplikasi ini tidak memberikan nasihat medis dan tidak menggantikan dokter, ahli gizi, atau pelatih yang berkualifikasi. Angka kalori dan makro adalah perkiraan awal — sesuaikan berdasarkan perkembangan Anda.',
   count: {
     sets: { one: '{{count}} set', other: '{{count}} set' },
     workingSets: { one: '{{count}} set kerja', other: '{{count}} set kerja' },

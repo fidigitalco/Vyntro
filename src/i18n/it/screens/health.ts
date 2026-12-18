@@ -4,7 +4,7 @@ import type { Translation } from '../../en';
 export const health: Translation['health'] = {
   subtitle: 'Facoltativo, disattivato di default',
   connect: 'Collega {{platform}}',
-  connectDescription: 'Condividi allenamenti e peso corporeo tra Vyntro e Apple Salute.',
+  connectDescription: 'Condividi allenamenti e peso corporeo tra FitFour e Apple Salute.',
   whatToSync: 'Cosa sincronizzare',
   saveWorkouts: {
     title: 'Salva allenamenti',
@@ -12,7 +12,7 @@ export const health: Translation['health'] = {
   },
   saveWeight: {
     title: 'Salva peso corporeo',
-    description: 'Il peso che registri in Vyntro viene salvato anche in Apple Salute.',
+    description: 'Il peso che registri in FitFour viene salvato anche in Apple Salute.',
   },
   readWeight: {
     title: 'Leggi peso corporeo',
@@ -24,7 +24,7 @@ export const health: Translation['health'] = {
   checkedOnOpen: 'Le nuove pesate vengono controllate anche all’apertura dell’app.',
   privacySection: 'Privacy',
   privacyText:
-    'I dati sulla salute passano solo tra Vyntro e Apple Salute su questo dispositivo. Non vengono mai caricati, venduti o usati per pubblicità. Disattivando questa opzione la sincronizzazione si ferma; i dati già in Apple Salute restano lì e si gestiscono nell’app Salute.',
+    'I dati sulla salute passano solo tra FitFour e Apple Salute su questo dispositivo. Non vengono mai caricati, venduti o usati per pubblicità. Disattivando questa opzione la sincronizzazione si ferma; i dati già in Apple Salute restano lì e si gestiscono nell’app Salute.',
   openHealthSettings: 'Apri impostazioni di Salute',
   alerts: {
     connectedTitle: 'Apple Salute collegato',
@@ -32,14 +32,14 @@ export const health: Translation['health'] = {
       one: 'Importato {{count}} giorno di pesata. ',
       other: 'Importati {{count}} giorni di pesata. ',
     },
-    manageAccess: 'Puoi cambiare in qualsiasi momento cosa Vyntro può leggere e scrivere nell’app Salute → Profilo → App → Vyntro.',
+    manageAccess: 'Puoi cambiare in qualsiasi momento cosa FitFour può leggere e scrivere nell’app Salute → Profilo → App → FitFour.',
     couldNotConnect: 'Impossibile collegare',
     importFinished: 'Importazione completata',
     importedNewDays: {
       one: 'Importato {{count}} nuovo giorno di pesata.',
       other: 'Importati {{count}} nuovi giorni di pesata.',
     },
-    noNewWeighIns: 'Nessuna nuova pesata trovata. I giorni già registrati in Vyntro restano invariati.',
+    noNewWeighIns: 'Nessuna nuova pesata trovata. I giorni già registrati in FitFour restano invariati.',
     importFailed: 'Importazione non riuscita',
   },
 };

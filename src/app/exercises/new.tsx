@@ -13,18 +13,18 @@ import { exerciseRepository } from '../../repositories/exerciseRepository';
 import { dayProgramRepository } from '../../repositories/dayProgramRepository';
 import { planRepository } from '../../repositories/planRepository';
 import { workoutRepository } from '../../repositories/workoutRepository';
-import { useProfileStore } from '../../state/profileStore';
+import { useUnits } from '../../state/units';
 import { colors, spacing } from '../../theme';
 import { errorText, useT } from '../../i18n';
 
-const LOAD_TYPES: ExerciseLoadType[] = ['weighted', 'bodyweight', 'assisted', 'cardio'];
+const LOAD_TYPES: ExerciseLoadType[] = ['weighted', 'bodyweight', 'assisted', 'timed', 'cardio'];
 
 export default function NewExercise() {
   const db = useSQLiteContext();
   const t = useT();
   const params = useLocalSearchParams<{ pickFor?: 'plan' | 'workout' | 'program'; targetId?: string; name?: string; muscle?: string }>();
   const { pickFor, targetId } = params;
-  const units = useProfileStore((s) => s.profile?.unitSystem ?? 'metric');
+  const units = useUnits().weight;
   // Opened from the picker's search: the typed name and the selected category are filled in.
   const [name, setName] = useState(typeof params.name === 'string' ? params.name : '');
   const [primary, setPrimary] = useState<MuscleGroup | null>(
@@ -34,10 +34,10 @@ export default function NewExercise() {
   const [equipment, setEquipment] = useState<ExerciseEquipment>('machine');
   const [loadType, setLoadType] = useState<ExerciseLoadType>('weighted');
   const [mechanic, setMechanic] = useState<Mechanic>('isolation');
-  const [incText, setIncText] = useState(units === 'metric' ? '2.5' : '5');
+  const [incText, setIncText] = useState(units === 'kg' ? '2.5' : '5');
   const [saving, setSaving] = useState(false);
 
-  const inc = parseDecimal(incText, { min: 0.1, max: units === 'metric' ? 20 : 45 });
+  const inc = parseDecimal(incText, { min: 0.1, max: units === 'kg' ? 20 : 45 });
   const valid = name.trim().length >= 2 && primary !== null && inc !== null;
 
   const save = async () => {

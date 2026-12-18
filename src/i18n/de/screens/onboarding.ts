@@ -7,7 +7,7 @@ export const onboarding: Translation['onboarding'] = {
   getStarted: 'Los geht’s',
   language: 'Sprache',
   welcome: {
-    brand: 'VYNTRO',
+    brand: 'FITFOUR',
     headline: 'Trainiere mit Ziel.\nMiss echten Fortschritt.',
     pointTargets: 'Klare, erklärte Ziele für die nächste Einheit – aus deinem eigenen Verlauf.',
     pointMuscles: 'Sieh, welche Muskelgruppen pro Woche genug Training bekommen.',
@@ -107,11 +107,11 @@ export const onboarding: Translation['onboarding'] = {
     errorNumber: 'Gib eine Zahl bis {{max}} ein.',
     differ:
       'Deine Ziele weichen von der Schätzung für deine aktuellen Angaben ab (Protein {{protein}} g{{calories}}). Tippe auf „Schätzwerte nutzen“, um sie zu aktualisieren, oder behalte deine eigenen Werte.',
-    differCalories: ', {{calories}} kcal',
+    differCalories: ', {{calories}} {{energyUnit}}',
     howCalculated: 'So wird geschätzt',
     proteinCalc: 'Protein: {{perKg}} g pro kg × {{weight}} kg Körpergewicht ≈ {{protein}} g',
     caloriesCalc:
-      'Kalorien: Grundumsatz {{bmr}} kcal × Aktivität {{activity}} ({{days}} Trainingstage/Woche) = {{tdee}} kcal; Ziel {{goal}} kcal ≈ {{calories}} kcal',
+      'Kalorien: Grundumsatz {{bmr}} {{energyUnit}} × Aktivität {{activity}} ({{days}} Trainingstage/Woche) = {{tdee}} {{energyUnit}}; Ziel {{goal}} {{energyUnit}} ≈ {{calories}} {{energyUnit}}',
     fatCarbs: 'Fett ≈ 25 % der Kalorien ({{fat}} g); Kohlenhydrate füllen den Rest ({{carbs}} g).',
     useEstimate: 'Schätzwerte nutzen',
   },

@@ -1,7 +1,9 @@
 import type { ExerciseTextMap } from './types';
+import { exercisesMoreA_zh } from './more/zh-a';
+import { exercisesMoreB_zh } from './more/zh-b';
 
 /** Built-in exercise texts in this language, keyed by exercise id (see src/data/exercises.ts). */
-export const exercisesZh: ExerciseTextMap = {
+const core: ExerciseTextMap = {
   // ---------- 胸部 ----------
   bench_press: {
     name: '杠铃卧推',
@@ -333,3 +335,6 @@ export const exercisesZh: ExerciseTextMap = {
     safetyNotes: '在安全且有人看护的地方游泳，需要时随时在池边休息。',
   },
 };
+
+/** Core library plus the extended library (src/data/exercisesMore.ts). */
+export const exercisesZh: ExerciseTextMap = { ...core, ...exercisesMoreA_zh, ...exercisesMoreB_zh };

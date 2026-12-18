@@ -9,7 +9,7 @@ export const tour: Translation['tour'] = {
   replaySubtitle: 'Mostrar o tour guiado de novo',
   steps: {
     welcome: {
-      title: 'Boas-vindas ao Vyntro',
+      title: 'Boas-vindas ao FitFour',
       body: 'Um tour rápido pelas cinco seções. Leva cerca de 30 segundos.',
     },
     insights: {

@@ -7,7 +7,7 @@ export const onboarding: Translation['onboarding'] = {
   getStarted: 'Başlayalım',
   language: 'Dil',
   welcome: {
-    brand: 'VYNTRO',
+    brand: 'FITFOUR',
     headline: 'Amaçla antrenman yapın.\nGerçek ilerlemeyi takip edin.',
     pointTargets: 'Kendi geçmişinize dayanan, açık ve gerekçeli sonraki antrenman hedefleri.',
     pointMuscles: 'Hangi kas gruplarının her hafta yeterince çalıştığını görün.',
@@ -107,11 +107,11 @@ export const onboarding: Translation['onboarding'] = {
     errorNumber: 'En fazla {{max}} olacak şekilde bir sayı girin.',
     differ:
       'Hedefleriniz mevcut bilgilerinize göre yapılan tahminden farklı (protein {{protein}} g{{calories}}). Güncellemek için “Tahmini değerleri kullan”a dokunun veya kendi değerlerinizi koruyun.',
-    differCalories: ', kalori {{calories}} kcal',
+    differCalories: ', kalori {{calories}} {{energyUnit}}',
     howCalculated: 'Tahmin nasıl hesaplanır',
     proteinCalc: 'Protein: kg başına {{perKg}} g × {{weight}} kg vücut ağırlığı ≈ {{protein}} g',
     caloriesCalc:
-      'Kalori: dinlenme ihtiyacı {{bmr}} kcal × aktivite {{activity}} (haftada {{days}} antrenman günü) = {{tdee}} kcal; hedef {{goal}} kcal ≈ {{calories}} kcal',
+      'Kalori: dinlenme ihtiyacı {{bmr}} {{energyUnit}} × aktivite {{activity}} (haftada {{days}} antrenman günü) = {{tdee}} {{energyUnit}}; hedef {{goal}} {{energyUnit}} ≈ {{calories}} {{energyUnit}}',
     fatCarbs: 'Yağ ≈ kalorinin %25’i ({{fat}} g); kalanı karbonhidrat ({{carbs}} g).',
     useEstimate: 'Tahmini değerleri kullan',
   },

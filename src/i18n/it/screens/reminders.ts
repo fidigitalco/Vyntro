@@ -27,6 +27,6 @@ export const reminders: Translation['reminders'] = {
     'I promemoria sono informativi e facili da disattivare. Il timer di recupero può avvisarti anche quando l’app è in background, una volta consentite le notifiche.',
   permission: {
     title: 'Le notifiche sono disattivate',
-    message: 'Consenti le notifiche per Vyntro nelle Impostazioni per usare i promemoria.',
+    message: 'Consenti le notifiche per FitFour nelle Impostazioni per usare i promemoria.',
   },
 };

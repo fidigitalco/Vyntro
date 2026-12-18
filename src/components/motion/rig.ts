@@ -207,7 +207,7 @@ function capsule(out: Shape[], from: P, to: P, width: number, tone: 'near' | 'fa
 }
 
 /** Which bone a muscle sits on, and on which side of it (+1 front, -1 back). */
-const MUSCLE_ON: Record<MuscleGroup, { bone: 'torso' | 'ua' | 'th' | 'sh' | 'shoulder' | 'hip'; side: 1 | -1; from: number; to: number }> = {
+const MUSCLE_ON: Record<MuscleGroup, { bone: 'torso' | 'neck' | 'ua' | 'fa' | 'th' | 'sh' | 'shoulder' | 'hip'; side: 1 | -1; from: number; to: number }> = {
   chest: { bone: 'torso', side: 1, from: 0.6, to: 0.9 },
   core: { bone: 'torso', side: 1, from: 0.12, to: 0.55 },
   back: { bone: 'torso', side: -1, from: 0.35, to: 0.92 },
@@ -218,16 +218,20 @@ const MUSCLE_ON: Record<MuscleGroup, { bone: 'torso' | 'ua' | 'th' | 'sh' | 'sho
   hamstrings: { bone: 'th', side: -1, from: 0.2, to: 0.9 },
   glutes: { bone: 'hip', side: -1, from: 0, to: 0 },
   calves: { bone: 'sh', side: -1, from: 0.12, to: 0.6 },
+  forearms: { bone: 'fa', side: 1, from: 0.1, to: 0.75 },
+  adductors: { bone: 'th', side: 1, from: 0.08, to: 0.55 },
+  abductors: { bone: 'hip', side: 1, from: 0, to: 0 },
+  neck: { bone: 'neck', side: -1, from: 0, to: 0.42 },
 };
 
 /** The side of a bone that counts as its "front" (where biceps, quads and chest are). */
-function frontNormal(from: P, to: P, bone: 'torso' | 'ua' | 'th' | 'sh'): P {
+function frontNormal(from: P, to: P, bone: 'torso' | 'neck' | 'ua' | 'fa' | 'th' | 'sh'): P {
   const dx = to[0] - from[0];
   const dy = to[1] - from[1];
   const len = Math.hypot(dx, dy) || 1;
   const d: P = [dx / len, dy / len];
   // Torso points up from the hips; limbs point down from their joint.
-  return bone === 'torso' ? [-d[1], d[0]] : [d[1], -d[0]];
+  return bone === 'torso' || bone === 'neck' ? [-d[1], d[0]] : [d[1], -d[0]];
 }
 
 function muscle(out: Shape[], s: Skeleton, l: Limbs, m: MuscleGroup, level: 'primary' | 'secondary', front: boolean, far: boolean) {
@@ -247,8 +251,12 @@ function muscle(out: Shape[], s: Skeleton, l: Limbs, m: MuscleGroup, level: 'pri
   const [a, b, w] =
     spec.bone === 'torso'
       ? [s.hip, s.shoulder, WIDTH.torso]
+      : spec.bone === 'neck'
+        ? [s.shoulder, s.head, WIDTH.neck]
       : spec.bone === 'ua'
         ? [l.shoulder, l.elbow, WIDTH.ua]
+      : spec.bone === 'fa'
+        ? [l.elbow, l.wrist, WIDTH.fa]
         : spec.bone === 'th'
           ? [l.hip, l.knee, WIDTH.th]
           : [l.knee, l.ankle, WIDTH.sh];
@@ -334,7 +342,7 @@ export function drawing(m: Motion, t: number, primary: MuscleGroup, secondary: M
     capsule(out, l.elbow, l.wrist, WIDTH.fa, tone);
     out.push({ type: 'circle', at: l.wrist, r: 4.5, color: tone === 'near' ? SKIN.near : SKIN.far });
   };
-  const muscles = (l: Limbs, far: boolean, bones: ('torso' | 'ua' | 'th' | 'sh' | 'shoulder' | 'hip')[]) => {
+  const muscles = (l: Limbs, far: boolean, bones: (typeof MUSCLE_ON)[MuscleGroup]['bone'][]) => {
     for (const g of secondary) if (bones.includes(MUSCLE_ON[g].bone)) muscle(out, s, l, g, 'secondary', front, far);
     if (bones.includes(MUSCLE_ON[primary].bone)) muscle(out, s, l, primary, 'primary', front, far);
   };
@@ -344,23 +352,23 @@ export function drawing(m: Motion, t: number, primary: MuscleGroup, secondary: M
   muscles(s.far, !front, ['th', 'sh']);
   if (!front) {
     arm(s.far, 'far');
-    muscles(s.far, true, ['ua']);
+    muscles(s.far, true, ['ua', 'fa']);
   }
   capsule(out, s.hip, s.shoulder, WIDTH.torso, 'near');
   capsule(out, s.shoulder, s.head, WIDTH.neck, 'near');
   out.push({ type: 'circle', at: s.head, r: BONE.head, color: SKIN.near });
   out.push({ type: 'circle', at: [s.head[0] - 3, s.head[1] - 3], r: BONE.head * 0.45, color: SKIN.light, opacity: 0.35 });
-  muscles(s.near, false, ['torso', 'hip']);
+  muscles(s.near, false, ['torso', 'neck', 'hip']);
   if (front) {
     muscles(s.far, false, ['hip']);
     arm(s.far, 'near');
-    muscles(s.far, false, ['ua', 'shoulder']);
+    muscles(s.far, false, ['ua', 'fa', 'shoulder']);
   }
   for (const p of held.filter((x) => x.kind === 'barbell')) drawProp(out, p, s);
   limbs(s.near, 'near');
   muscles(s.near, false, ['th', 'sh']);
   arm(s.near, 'near');
-  muscles(s.near, false, ['ua', 'shoulder']);
+  muscles(s.near, false, ['ua', 'fa', 'shoulder']);
   for (const p of held.filter((x) => x.kind !== 'barbell')) {
     drawProp(out, p, s);
     if (front && !('one' in p && p.one)) drawProp(out, p, s, 'far');

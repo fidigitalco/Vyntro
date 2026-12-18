@@ -411,6 +411,459 @@ const SWIMMING: Motion = {
   props: [{ kind: 'rod', from: [0, 104], to: [200, 104], width: 2 }],
 };
 
+// ---------- Extended library ----------
+// Lying on the back: torso -90 (head to the left), anchored at the hip on the floor.
+const FLOOR_HIP: Pose['at'] = ['hip', 104, 176];
+
+const CRUNCH: Motion = {
+  view: 'side',
+  a: { torso: -90, ua: 60, fa: 150, th: 135, sh: -10, at: FLOOR_HIP },
+  b: { torso: -122, ua: 60, fa: 150, th: 135, sh: -10, at: FLOOR_HIP },
+};
+
+const SIT_UP: Motion = { ...CRUNCH, b: { torso: -186, ua: 60, fa: 150, th: 135, sh: -10, at: FLOOR_HIP } };
+
+const REVERSE_CRUNCH: Motion = {
+  view: 'side',
+  a: { torso: -90, ua: 92, fa: 92, th: 120, sh: 45, at: FLOOR_HIP },
+  b: { torso: -90, ua: 92, fa: 92, th: 170, sh: 80, at: FLOOR_HIP },
+};
+
+const LEG_RAISE: Motion = {
+  view: 'side',
+  a: { torso: -90, ua: 92, fa: 92, th: 96, sh: 96, foot: 180, at: FLOOR_HIP },
+  b: { torso: -90, ua: 92, fa: 92, th: 176, sh: 176, foot: 270, at: FLOOR_HIP },
+};
+
+const V_UP: Motion = {
+  view: 'side',
+  scale: 0.84,
+  a: { torso: -96, ua: -92, fa: -92, th: 98, sh: 98, foot: 180, at: ['hip', 100, 176] },
+  b: { torso: -138, ua: -222, fa: -222, th: 140, sh: 140, foot: 230, at: ['hip', 100, 176] },
+};
+
+const HOLLOW_HOLD: Motion = {
+  view: 'side',
+  scale: 0.84,
+  a: { torso: -106, ua: -104, fa: -104, th: 110, sh: 110, foot: 200, at: FLOOR_HIP },
+  b: { torso: -110, ua: -108, fa: -108, th: 114, sh: 114, foot: 204, at: FLOOR_HIP },
+};
+
+const FLUTTER_KICK: Motion = {
+  view: 'side',
+  a: { torso: -100, ua: 92, fa: 92, th: 100, sh: 100, th2: 120, sh2: 120, foot: 190, at: FLOOR_HIP },
+  b: { torso: -100, ua: 92, fa: 92, th: 120, sh: 120, th2: 100, sh2: 100, foot: 210, at: FLOOR_HIP },
+};
+
+const BICYCLE: Motion = {
+  view: 'side',
+  a: { torso: -122, ua: -150, fa: 40, th: 160, sh: 70, th2: 105, sh2: 100, at: FLOOR_HIP },
+  b: { torso: -122, ua: -150, fa: 40, th: 105, sh: 100, th2: 160, sh2: 70, at: FLOOR_HIP },
+};
+
+const DEAD_BUG: Motion = {
+  view: 'side',
+  scale: 0.9,
+  a: { torso: -90, ua: 180, fa: 180, th: 180, sh: 90, at: FLOOR_HIP },
+  b: { torso: -90, ua: 264, fa: 264, ua2: 180, fa2: 180, th: 180, sh: 90, th2: 98, sh2: 98, at: FLOOR_HIP },
+};
+
+const RUSSIAN_TWIST: Motion = {
+  view: 'side',
+  a: { torso: -160, ua: 40, fa: 70, th: 125, sh: 30, at: ['hip', 92, 176] },
+  b: { torso: -160, ua: 85, fa: 120, th: 125, sh: 30, at: ['hip', 92, 176] },
+  props: [{ kind: 'kettlebell' }],
+};
+
+// On hands and knees, facing right.
+const BIRD_DOG: Motion = {
+  view: 'side',
+  scale: 0.88,
+  a: { torso: 90, ua: 0, fa: 0, th: 0, sh: -90, foot: -90, at: ['knee', 90, 177] },
+  b: { torso: 90, ua: 92, fa: 92, ua2: 0, fa2: 0, th: 0, sh: -90, th2: -92, sh2: -92, foot: -90, at: ['knee', 90, 177] },
+};
+
+const DONKEY_KICK: Motion = {
+  view: 'side',
+  a: { torso: 90, ua: 0, fa: 0, th: 0, sh: -90, foot: -90, at: ['knee', 76, 177] },
+  b: { torso: 90, ua: 0, fa: 0, th: 0, sh: -90, th2: -100, sh2: -190, foot: -90, foot2: -100, at: ['knee', 76, 177] },
+};
+
+// Face down, head to the right.
+const SUPERMAN: Motion = {
+  view: 'side',
+  scale: 0.84,
+  a: { torso: 90, ua: 92, fa: 92, th: -90, sh: -90, foot: 180, at: ['hip', 86, 176] },
+  b: { torso: 104, ua: 108, fa: 108, th: -102, sh: -102, foot: 170, at: ['hip', 86, 176] },
+};
+
+const MOUNTAIN_CLIMBER: Motion = {
+  view: 'side',
+  scale: 0.88,
+  a: { torso: 112, ua: 0, fa: 0, th: 40, sh: -62, th2: -66, sh2: -66, foot: -20, foot2: -20, at: ['wrist', 162, 168] },
+  b: { torso: 112, ua: 0, fa: 0, th: -66, sh: -66, th2: 40, sh2: -62, foot: -20, foot2: -20, at: ['wrist', 162, 168] },
+};
+
+const KNEE_PUSH_UP: Motion = {
+  view: 'side',
+  a: { torso: 112, ua: 0, fa: 0, th: -68, sh: -90, foot: -90, at: ['wrist', 150, 179] },
+  b: { torso: 102, ua: -48, fa: 32, th: -78, sh: -90, foot: -90, at: ['wrist', 150, 179] },
+};
+
+const WALL_PUSH_UP: Motion = {
+  view: 'side',
+  a: { torso: 160, ua: 90, fa: 90, th: -18, sh: -18, foot: 70, at: ['ankle', 74, ANKLE_Y] },
+  b: { torso: 152, ua: 40, fa: 120, th: -26, sh: -26, foot: 62, at: ['ankle', 74, ANKLE_Y] },
+  props: [rect(150, 30, 8, 154, 'frame')],
+};
+
+const BURPEE: Motion = {
+  view: 'side',
+  a: stand(92, { ua: 135, fa: 140 }),
+  b: { torso: 120, ua: 0, fa: 0, th: 100, sh: -30, at: ['ankle', 92, ANKLE_Y] },
+};
+
+const JUMPING_JACK: Motion = {
+  view: 'front',
+  a: { torso: 180, ua: 10, fa: 12, th: 4, sh: 0, at: ['hip', 100, 92] },
+  b: { torso: 180, ua: 140, fa: 146, th: 20, sh: 14, at: ['hip', 100, 92] },
+};
+
+const BAND_WALK: Motion = {
+  view: 'front',
+  a: { torso: 176, ua: 20, fa: 60, th: 18, sh: -8, th2: 8, sh2: -2, at: ['hip', 100, 100] },
+  b: { torso: 176, ua: 20, fa: 60, th: 8, sh: -2, th2: 18, sh2: -8, at: ['hip', 100, 100] },
+};
+
+const HIGH_KNEES: Motion = {
+  view: 'side',
+  a: { torso: 178, ua: -30, fa: 60, ua2: 40, fa2: 130, th: 95, sh: 0, th2: 0, sh2: -10, at: ['hip', 96, 94] },
+  b: { torso: 178, ua: 40, fa: 130, ua2: -30, fa2: 60, th: 0, sh: -10, th2: 95, sh2: 0, at: ['hip', 96, 94] },
+};
+
+const FARMER_CARRY: Motion = {
+  view: 'side',
+  a: { torso: 180, ua: 2, fa: 2, th: 18, sh: 8, th2: -16, sh2: -30, foot2: 60, at: ['hip', 96, 93] },
+  b: { torso: 180, ua: 2, fa: 2, th: -16, sh: -30, foot: 60, th2: 18, sh2: 8, at: ['hip', 96, 93] },
+  props: [{ kind: 'dumbbell' }],
+};
+
+const FRONT_RAISE: Motion = {
+  view: 'side',
+  a: stand(95, { ua: 4, fa: 6 }),
+  b: stand(95, { ua: 92, fa: 94 }),
+  props: [{ kind: 'dumbbell' }],
+};
+
+const UPRIGHT_ROW: Motion = {
+  view: 'side',
+  a: stand(95, { ua: 4, fa: 4 }),
+  b: stand(95, { ua: 60, fa: 168 }),
+  props: [{ kind: 'barbell' }],
+};
+
+const WRIST_CURL: Motion = {
+  view: 'side',
+  a: { torso: 160, ua: 30, fa: 84, th: 90, sh: 0, at: ['hip', 80, 132] },
+  b: { torso: 160, ua: 30, fa: 106, th: 90, sh: 0, at: ['hip', 80, 132] },
+  props: [...seat(58, 104, 145), { kind: 'dumbbell' }],
+};
+
+const TRICEPS_KICKBACK: Motion = {
+  view: 'side',
+  a: { torso: 110, ua: -80, fa: 0, th: 20, sh: -10, at: ['ankle', 92, ANKLE_Y] },
+  b: { torso: 110, ua: -80, fa: -82, th: 20, sh: -10, at: ['ankle', 92, ANKLE_Y] },
+  props: [{ kind: 'dumbbell' }],
+};
+
+const DB_PULLOVER: Motion = {
+  view: 'side',
+  a: { torso: -90, ua: -98, fa: -100, th: 60, sh: 0, at: ['hip', 128, 112] },
+  b: { torso: -90, ua: -184, fa: -182, th: 60, sh: 0, at: ['hip', 128, 112] },
+  props: [...flatBench(42, 142, 125), { kind: 'dumbbell' }],
+};
+
+const STRAIGHT_ARM: Motion = {
+  view: 'side',
+  a: stand(80, { torso: 162, ua: 118, fa: 118 }),
+  b: stand(80, { torso: 162, ua: -6, fa: -6 }),
+  props: [{ kind: 'cable', from: [176, 12] }, post(186, 8), { kind: 'handle' }],
+};
+
+const WOODCHOPPER: Motion = {
+  view: 'side',
+  a: stand(84, { torso: 176, ua: 128, fa: 128 }),
+  b: stand(84, { torso: 166, ua: 20, fa: 20, th: 12, sh: -8 }),
+  props: [{ kind: 'cable', from: [180, 24] }, post(186, 16), { kind: 'handle' }],
+};
+
+const PALLOF: Motion = {
+  view: 'side',
+  a: stand(84, { ua: 0, fa: 90, th: 10, sh: -8 }),
+  b: stand(84, { ua: 90, fa: 90, th: 10, sh: -8 }),
+  props: [{ kind: 'cable', from: [184, 104] }, post(188, 96), { kind: 'handle' }],
+};
+
+const SIDE_BEND: Motion = {
+  view: 'front',
+  a: { torso: 180, ua: 4, fa: 4, th: 6, sh: 0, at: ['hip', 100, 92] },
+  b: { torso: 164, ua: 4, fa: 4, th: 6, sh: 0, at: ['hip', 100, 92] },
+  props: [{ kind: 'dumbbell', one: true }],
+};
+
+const STEP_UP: Motion = {
+  view: 'side',
+  a: { torso: 172, ua: 6, fa: 10, th: 70, sh: -5, th2: 0, sh2: 0, at: ['ankle', 110, 158] },
+  b: { torso: 180, ua: 2, fa: 4, th: 0, sh: 0, th2: -12, sh2: -70, at: ['ankle', 110, 158] },
+  props: [rect(92, 165, 52, 19, 'frame')],
+};
+
+const LATERAL_LUNGE: Motion = {
+  view: 'front',
+  a: { torso: 180, ua: 20, fa: 20, th: 14, sh: 0, at: ['hip', 100, 92] },
+  b: { torso: 176, ua: 20, fa: 20, th: 40, sh: -12, th2: 52, sh2: 52, at: ['hip', 100, 118] },
+};
+
+const WALL_SIT: Motion = {
+  view: 'side',
+  a: { torso: 180, ua: 4, fa: 6, th: 90, sh: 0, at: ['hip', 62, 136] },
+  b: { torso: 180, ua: 4, fa: 6, th: 88, sh: -2, at: ['hip', 62, 136] },
+  props: [rect(40, 30, 8, 154, 'frame')],
+};
+
+const NORDIC: Motion = {
+  view: 'side',
+  a: { torso: 180, ua: 20, fa: 60, th: 0, sh: -90, foot: -90, at: ['knee', 66, 177] },
+  b: { torso: 126, ua: 70, fa: 90, th: -54, sh: -90, foot: -90, at: ['knee', 66, 177] },
+  props: [rect(14, 172, 30, 8, 'pad')],
+};
+
+const STANDING_LEG_CURL: Motion = {
+  view: 'side',
+  a: stand(92, { torso: 170, ua: 40, fa: 80 }),
+  b: stand(92, { torso: 170, ua: 40, fa: 80, th2: -4, sh2: -110 }),
+  props: [post(150, 70), { kind: 'handle', on: 'ankle' }],
+};
+
+const TIBIALIS_RAISE: Motion = {
+  view: 'side',
+  a: stand(78, { torso: 186, foot: 90 }),
+  b: stand(78, { torso: 186, foot: 128 }),
+  props: [rect(50, 30, 8, 154, 'frame')],
+};
+
+const DEAD_HANG: Motion = {
+  view: 'side',
+  scale: 0.84,
+  a: { torso: 180, ua: 180, fa: 180, th: 14, sh: -40, at: ['wrist', 100, 16] },
+  b: { torso: 182, ua: 180, fa: 180, th: 10, sh: -46, at: ['wrist', 100, 16] },
+  props: pullUpBar(16),
+};
+
+const NECK: Motion = {
+  view: 'side',
+  a: { torso: 182, ua: 20, fa: 60, th: 90, sh: 0, at: ['hip', 80, 132] },
+  b: { torso: 172, ua: 20, fa: 60, th: 90, sh: 0, at: ['hip', 80, 132] },
+  props: seat(58, 104, 145),
+};
+
+const HIP_ADDUCTION: Motion = { ...HIP_ABDUCTION, a: HIP_ABDUCTION.b, b: HIP_ABDUCTION.a };
+
+/** The extended library: its own movement where it differs, otherwise the closest one. */
+const MORE_MOTIONS: Record<string, Motion> = {
+  // Chest
+  decline_bench_press: lyingPress('barbell'),
+  decline_db_press: lyingPress('dumbbell'),
+  db_fly: lyingPress('dumbbell'),
+  incline_db_fly: inclinePress('dumbbell'),
+  high_low_cable_fly: CABLE_FLY,
+  low_high_cable_fly: CABLE_FLY,
+  pec_deck: CABLE_FLY,
+  incline_machine_press: MACHINE_PRESS,
+  smith_bench_press: lyingPress('barbell'),
+  wide_push_up: PUSH_UP,
+  incline_push_up: WALL_PUSH_UP,
+  decline_push_up: PUSH_UP,
+  knee_push_up: KNEE_PUSH_UP,
+  wall_push_up: WALL_PUSH_UP,
+  archer_push_up: PUSH_UP,
+  diamond_push_up: PUSH_UP,
+  // Back
+  chin_up: PULL_UP,
+  wide_pull_up: PULL_UP,
+  close_grip_pulldown: LAT_PULLDOWN,
+  neutral_grip_pulldown: LAT_PULLDOWN,
+  single_arm_pulldown: LAT_PULLDOWN,
+  straight_arm_pulldown: STRAIGHT_ARM,
+  db_pullover: DB_PULLOVER,
+  machine_pullover: STRAIGHT_ARM,
+  pendlay_row: bentRow('barbell'),
+  t_bar_row: bentRow('barbell'),
+  machine_row: SEATED_ROW,
+  meadows_row: DB_ROW,
+  trx_row: INVERTED_ROW,
+  band_row: SEATED_ROW,
+  db_shrug: FARMER_CARRY,
+  barbell_shrug: UPRIGHT_ROW,
+  cable_shrug: FARMER_CARRY,
+  prone_y_raise: SUPERMAN,
+  prone_t_raise: SUPERMAN,
+  prone_w_raise: SUPERMAN,
+  reverse_snow_angel: SUPERMAN,
+  farmers_carry: FARMER_CARRY,
+  rack_pull: DEADLIFT,
+  back_extension: hinge('dumbbell', false),
+  good_morning: { ...hinge('barbell', false), a: stand(92, { ua: -62, fa: 118 }), b: { torso: 102, ua: -62, fa: 118, th: 14, sh: -10, at: ['ankle', 92, ANKLE_Y] } },
+  superman: SUPERMAN,
+  reverse_hyper: SUPERMAN,
+  // Shoulders
+  arnold_press: SEATED_DB_PRESS,
+  front_raise: FRONT_RAISE,
+  cable_front_raise: { ...FRONT_RAISE, props: [{ kind: 'cable', from: [60, 178] }, post(60, 170), { kind: 'handle' }] },
+  machine_shoulder_press: SEATED_DB_PRESS,
+  landmine_press: OVERHEAD_PRESS,
+  leaning_cable_lateral: CABLE_LATERAL,
+  machine_lateral_raise: LATERAL_RAISE,
+  upright_row: UPRIGHT_ROW,
+  lu_raise: LATERAL_RAISE,
+  bent_over_reverse_fly: REAR_DELT_FLY,
+  cable_rear_delt_fly: REAR_DELT_FLY,
+  rear_delt_row: bentRow('dumbbell'),
+  pike_push_up: PUSH_UP,
+  external_rotation: FACE_PULL,
+  internal_rotation: FACE_PULL,
+  cable_external_rotation: FACE_PULL,
+  side_lying_external_rotation: FACE_PULL,
+  band_pull_apart: REAR_DELT_FLY,
+  cuban_rotation: UPRIGHT_ROW,
+  // Arms
+  ez_bar_curl: curl({ kind: 'barbell' }),
+  alternating_db_curl: curl({ kind: 'dumbbell' }),
+  cross_body_hammer_curl: curl({ kind: 'dumbbell' }),
+  incline_db_curl: curl({ kind: 'dumbbell' }),
+  preacher_curl: curl({ kind: 'barbell' }),
+  concentration_curl: curl({ kind: 'dumbbell' }),
+  bayesian_curl: curl({ kind: 'handle' }),
+  spider_curl: curl({ kind: 'dumbbell' }),
+  machine_curl: curl({ kind: 'handle' }),
+  zottman_curl: curl({ kind: 'dumbbell' }),
+  band_curl: curl({ kind: 'handle' }),
+  rope_pushdown: PUSHDOWN,
+  straight_bar_pushdown: PUSHDOWN,
+  reverse_grip_pushdown: PUSHDOWN,
+  single_arm_cable_ext: PUSHDOWN,
+  lying_triceps_ext: { ...SKULL_CRUSHER, props: [...flatBench(42, 142, 125), { kind: 'dumbbell' }] },
+  db_overhead_ext: OVERHEAD_EXT,
+  triceps_kickback: TRICEPS_KICKBACK,
+  bench_dip: DIP,
+  band_triceps_ext: PUSHDOWN,
+  // Forearms
+  wrist_curl: WRIST_CURL,
+  reverse_wrist_curl: WRIST_CURL,
+  reverse_curl: curl({ kind: 'barbell' }),
+  plate_pinch: FARMER_CARRY,
+  dead_hang: DEAD_HANG,
+  wrist_roller: FRONT_RAISE,
+  finger_curl: WRIST_CURL,
+  grip_squeeze: WRIST_CURL,
+  // Core
+  crunch: CRUNCH,
+  decline_crunch: CRUNCH,
+  reverse_crunch: REVERSE_CRUNCH,
+  hanging_leg_raise: KNEE_RAISE,
+  captains_chair_raise: KNEE_RAISE,
+  lying_leg_raise: LEG_RAISE,
+  v_up: V_UP,
+  sit_up: SIT_UP,
+  machine_crunch: CABLE_CRUNCH,
+  flutter_kick: FLUTTER_KICK,
+  scissor_kick: FLUTTER_KICK,
+  russian_twist: RUSSIAN_TWIST,
+  bicycle_crunch: BICYCLE,
+  side_plank: PLANK,
+  cable_woodchopper: WOODCHOPPER,
+  low_high_woodchopper: { ...WOODCHOPPER, a: WOODCHOPPER.b, b: WOODCHOPPER.a },
+  side_bend: SIDE_BEND,
+  heel_touch: CRUNCH,
+  dead_bug: DEAD_BUG,
+  bird_dog: BIRD_DOG,
+  hollow_hold: HOLLOW_HOLD,
+  stomach_vacuum: NECK,
+  bear_hold: BIRD_DOG,
+  pallof_press: PALLOF,
+  ball_rollout: AB_WHEEL,
+  plank_shoulder_tap: MOUNTAIN_CLIMBER,
+  mountain_climber: MOUNTAIN_CLIMBER,
+  suitcase_carry: FARMER_CARRY,
+  // Glutes
+  smith_hip_thrust: HIP_THRUST,
+  db_hip_thrust: HIP_THRUST,
+  single_leg_glute_bridge: GLUTE_BRIDGE,
+  sumo_deadlift: DEADLIFT,
+  machine_glute_kickback: KICKBACK,
+  donkey_kick: DONKEY_KICK,
+  standing_kickback: KICKBACK,
+  frog_pump: GLUTE_BRIDGE,
+  reverse_lunge: LUNGE,
+  step_up: STEP_UP,
+  lateral_step_up: STEP_UP,
+  curtsy_lunge: LUNGE,
+  clamshell: HIP_ABDUCTION,
+  fire_hydrant: DONKEY_KICK,
+  banded_lateral_walk: BAND_WALK,
+  monster_walk: BAND_WALK,
+  // Legs
+  smith_squat: BACK_SQUAT,
+  narrow_leg_press: LEG_PRESS,
+  forward_lunge: LUNGE,
+  sissy_squat: BODYWEIGHT_SQUAT,
+  wall_sit: WALL_SIT,
+  spanish_squat: BODYWEIGHT_SQUAT,
+  jump_squat: BODYWEIGHT_SQUAT,
+  chair_squat: BODYWEIGHT_SQUAT,
+  burpee: BURPEE,
+  stiff_leg_deadlift: hinge('barbell', true),
+  standing_leg_curl: STANDING_LEG_CURL,
+  nordic_curl: NORDIC,
+  glute_ham_raise: NORDIC,
+  single_leg_rdl: hinge('dumbbell', true),
+  cable_pull_through: KB_SWING,
+  ball_hamstring_curl: GLUTE_BRIDGE,
+  slider_hamstring_curl: GLUTE_BRIDGE,
+  inchworm: { ...hinge('dumbbell', true), props: [] },
+  hip_adduction: HIP_ADDUCTION,
+  cable_adduction: HIP_ADDUCTION,
+  side_lying_adduction: HIP_ADDUCTION,
+  copenhagen_plank: PLANK,
+  sumo_squat: GOBLET_SQUAT,
+  cossack_squat: LATERAL_LUNGE,
+  lateral_lunge: LATERAL_LUNGE,
+  band_adduction: HIP_ADDUCTION,
+  cable_abduction: HIP_ABDUCTION,
+  side_lying_leg_raise: HIP_ABDUCTION,
+  side_plank_abduction: HIP_ABDUCTION,
+  band_abduction: HIP_ABDUCTION,
+  // Calves
+  leg_press_calf_raise: CALF_RAISE,
+  smith_calf_raise: CALF_RAISE,
+  single_leg_calf_raise: CALF_RAISE,
+  donkey_calf_raise: CALF_RAISE,
+  bodyweight_calf_raise: CALF_RAISE,
+  tibialis_raise: TIBIALIS_RAISE,
+  farmers_walk_toes: FARMER_CARRY,
+  // Neck
+  neck_flexion: NECK,
+  neck_extension: NECK,
+  lateral_neck_flexion: NECK,
+  neck_isometric: NECK,
+  neck_rotation: NECK,
+  chin_tuck: NECK,
+  // Conditioning
+  jumping_jack: JUMPING_JACK,
+  high_knees: HIGH_KNEES,
+  bear_crawl: BIRD_DOG,
+};
+
 export const MOTIONS: Record<string, Motion> = {
   bench_press: lyingPress('barbell'),
   db_bench_press: lyingPress('dumbbell'),
@@ -476,6 +929,7 @@ export const MOTIONS: Record<string, Motion> = {
   stair_climber: STAIR_CLIMBER,
   jump_rope: JUMP_ROPE,
   swimming: SWIMMING,
+  ...MORE_MOTIONS,
 };
 
 /** A typical movement for the muscle and equipment, for exercises you wrote yourself. */
@@ -490,6 +944,10 @@ const BY_MUSCLE: Record<MuscleGroup, (eq: Exercise['equipment']) => Motion> = {
   glutes: (eq) => (eq === 'cable' ? KICKBACK : eq === 'bodyweight' ? GLUTE_BRIDGE : HIP_THRUST),
   calves: (eq) => (eq === 'machine' ? SEATED_CALF : CALF_RAISE),
   core: (eq) => (eq === 'cable' ? CABLE_CRUNCH : eq === 'bodyweight' ? PLANK : KNEE_RAISE),
+  forearms: () => WRIST_CURL,
+  adductors: (eq) => (eq === 'machine' || eq === 'cable' ? HIP_ADDUCTION : LATERAL_LUNGE),
+  abductors: () => HIP_ABDUCTION,
+  neck: () => NECK,
 };
 
 export function motionFor(e: Pick<Exercise, 'id' | 'primaryMuscle' | 'equipment'> & { loadType?: Exercise['loadType'] }): Motion {

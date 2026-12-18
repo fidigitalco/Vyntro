@@ -15,4 +15,5 @@ export const water: Translation['water'] = {
   progress: "Su ilerlemesi",
   ml: "ml",
   flOz: "sıvı ons",
+  l: 'L',
 };

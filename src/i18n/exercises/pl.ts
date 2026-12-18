@@ -1,7 +1,9 @@
 import type { ExerciseTextMap } from './types';
+import { exercisesMoreA_pl } from './more/pl-a';
+import { exercisesMoreB_pl } from './more/pl-b';
 
 /** Built-in exercise texts in this language, keyed by exercise id (see src/data/exercises.ts). */
-export const exercisesPl: ExerciseTextMap = {
+const core: ExerciseTextMap = {
   // ---------- Klatka ----------
   bench_press: {
     name: 'Wyciskanie sztangi leżąc',
@@ -342,3 +344,6 @@ export const exercisesPl: ExerciseTextMap = {
     safetyNotes: 'Pływaj tam, gdzie jest bezpiecznie i jest nadzór, i odpoczywaj przy brzegu basenu, kiedy tylko potrzebujesz.',
   },
 };
+
+/** Core library plus the extended library (src/data/exercisesMore.ts). */
+export const exercisesPl: ExerciseTextMap = { ...core, ...exercisesMoreA_pl, ...exercisesMoreB_pl };

@@ -49,9 +49,9 @@ describe('units', () => {
   });
 
   it('round-trips weight between units', () => {
-    expect(toDisplayWeight(100, 'imperial')).toBe(220.5);
-    expect(fromDisplayWeight(220.462, 'imperial')).toBeCloseTo(100, 2);
-    expect(toDisplayWeight(100, 'metric')).toBe(100);
-    expect(toDisplayLength(180, 'imperial')).toBe(70.9);
+    expect(toDisplayWeight(100, 'lb')).toBe(220.5);
+    expect(fromDisplayWeight(220.462, 'lb')).toBeCloseTo(100, 2);
+    expect(toDisplayWeight(100, 'kg')).toBe(100);
+    expect(toDisplayLength(180, 'in')).toBe(70.9);
   });
 });

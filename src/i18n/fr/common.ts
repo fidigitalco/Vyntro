@@ -2,7 +2,7 @@ import type { Translation } from '../en';
 
 /** Shared vocabulary used across many screens. */
 export const common: Translation['common'] = {
-  appName: "Vyntro",
+  appName: "FitFour",
   actions: {
     ok: "OK",
     cancel: "Annuler",
@@ -26,7 +26,7 @@ export const common: Translation['common'] = {
     showAll: "Tout afficher",
     showFewer: "Afficher moins",
     seePro: "Voir Pro",
-    seeVyntroPro: "Voir Vyntro Pro",
+    seeVyntroPro: "Voir FitFour Pro",
     moveUp: "Monter",
     moveDown: "Descendre",
     decrease: "Diminuer {{label}}",
@@ -50,6 +50,7 @@ export const common: Translation['common'] = {
     sec: "s",
     km: "km",
     mi: "mi",
+    kj: 'kJ',
   },
   unitSystem: {
     metric: "kg / cm",
@@ -94,6 +95,10 @@ export const common: Translation['common'] = {
     glutes: "Fessiers",
     calves: "Mollets",
     core: "Abdos / gainage",
+    forearms: 'Avant-bras',
+    adductors: 'Adducteurs',
+    abductors: 'Abducteurs',
+    neck: 'Cou',
   },
   allMuscleGroups: "Tous les groupes musculaires",
   equipment: {
@@ -104,6 +109,11 @@ export const common: Translation['common'] = {
     bodyweight: "Poids du corps",
     kettlebell: "Kettlebell",
     band: "Élastique",
+    smith: 'Machine Smith',
+    trx: 'TRX',
+    ball: 'Ballon de gym',
+    medicine_ball: 'Médecine-ball',
+    pullup_bar: 'Barre de traction',
     other: "Autre",
   },
   loadType: {
@@ -111,12 +121,14 @@ export const common: Translation['common'] = {
     bodyweight: "Poids du corps (+ lest facultatif)",
     assisted: "Assisté (poids = assistance)",
     cardio: "Cardio (durée et distance)",
+    timed: 'Gainage (secondes)',
   },
   loadTypeShort: {
     weighted: "Avec charge",
     bodyweight: "Poids du corps",
     assisted: "Assisté",
     cardio: "Cardio",
+    timed: 'Gainage',
   },
   mechanic: {
     compound: "Polyarticulaire",
@@ -155,7 +167,7 @@ export const common: Translation['common'] = {
     all: "Tout",
   },
   disclaimer:
-    "Vyntro sert au suivi général de la forme physique. L’app ne donne pas de conseils médicaux et ne remplace pas un médecin, un diététicien ou un coach qualifié. Les calories et macros sont des estimations de départ — ajuste-les selon ta progression.",
+    "FitFour sert au suivi général de la forme physique. L’app ne donne pas de conseils médicaux et ne remplace pas un médecin, un diététicien ou un coach qualifié. Les calories et macros sont des estimations de départ — ajuste-les selon ta progression.",
   count: {
     sets: { one: "{{count}} série", other: "{{count}} séries" },
     workingSets: { one: "{{count}} série effective", other: "{{count}} séries effectives" },

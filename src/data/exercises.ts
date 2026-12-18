@@ -1,4 +1,5 @@
 import type { Exercise } from '../domain/models';
+import { EXERCISE_SEED_MORE } from './exercisesMore';
 
 /**
  * Curated starter library. IDs are stable strings so plans/templates can
@@ -10,7 +11,7 @@ type Seed = Omit<Exercise, 'isCustom' | 'imageRef'>;
 const BB = 2.5; // barbell / machine / cable increment (kg)
 const DB = 2; // dumbbell increment per hand (kg)
 
-export const EXERCISE_SEED: Seed[] = [
+const CORE_SEED: Seed[] = [
   // ---------- Chest ----------
   {
     id: 'bench_press', name: 'Barbell Bench Press', primaryMuscle: 'chest', secondaryMuscles: ['triceps', 'shoulders'],
@@ -338,8 +339,8 @@ export const EXERCISE_SEED: Seed[] = [
   // ---------- Core ----------
   {
     id: 'plank', name: 'Plank', primaryMuscle: 'core', secondaryMuscles: [],
-    equipment: 'bodyweight', loadType: 'bodyweight', mechanic: 'isolation', weightIncrementKg: 2.5,
-    instructions: 'Forearms on the floor, body straight from head to heels. Hold while breathing steadily. Log seconds as reps.',
+    equipment: 'bodyweight', loadType: 'timed', mechanic: 'isolation', weightIncrementKg: 2.5,
+    instructions: 'Forearms on the floor, body straight from head to heels. Hold while breathing steadily. Log the seconds you hold.',
     safetyNotes: 'Stop when you can’t keep the hips level.',
   },
   {
@@ -417,3 +418,6 @@ export const EXERCISE_SEED: Seed[] = [
     safetyNotes: 'Swim where it is safe and supervised, and rest at the wall whenever you need to.',
   },
 ];
+
+/** The whole built-in library: the starter set above plus the extended one. */
+export const EXERCISE_SEED: Seed[] = [...CORE_SEED, ...EXERCISE_SEED_MORE];

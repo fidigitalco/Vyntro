@@ -4,7 +4,7 @@ import type { Translation } from '../../en';
 export const health: Translation['health'] = {
   subtitle: "Facultatif — désactivé par défaut",
   connect: "Connecter {{platform}}",
-  connectDescription: "Partage séances et poids entre Vyntro et Apple Santé.",
+  connectDescription: "Partage séances et poids entre FitFour et Apple Santé.",
   whatToSync: "Quoi synchroniser",
   saveWorkouts: {
     title: "Enregistrer les séances",
@@ -12,7 +12,7 @@ export const health: Translation['health'] = {
   },
   saveWeight: {
     title: "Enregistrer le poids",
-    description: "Les poids notés dans Vyntro sont aussi enregistrés dans Apple Santé.",
+    description: "Les poids notés dans FitFour sont aussi enregistrés dans Apple Santé.",
   },
   readWeight: {
     title: "Lire le poids",
@@ -24,7 +24,7 @@ export const health: Translation['health'] = {
   checkedOnOpen: "Les nouvelles pesées sont aussi vérifiées à l’ouverture de l’app.",
   privacySection: "Confidentialité",
   privacyText:
-    "Les données de santé circulent uniquement entre Vyntro et Apple Santé sur cet appareil. Elles ne sont jamais envoyées en ligne, vendues ni utilisées pour la publicité. Désactiver cette option arrête la synchro ; les données déjà dans Apple Santé y restent et se gèrent dans l’app Santé.",
+    "Les données de santé circulent uniquement entre FitFour et Apple Santé sur cet appareil. Elles ne sont jamais envoyées en ligne, vendues ni utilisées pour la publicité. Désactiver cette option arrête la synchro ; les données déjà dans Apple Santé y restent et se gèrent dans l’app Santé.",
   openHealthSettings: "Ouvrir les réglages de Santé",
   alerts: {
     connectedTitle: "Apple Santé connecté",
@@ -32,14 +32,14 @@ export const health: Translation['health'] = {
       one: "{{count}} jour de pesée importé. ",
       other: "{{count}} jours de pesée importés. ",
     },
-    manageAccess: "Tu peux changer à tout moment ce que Vyntro peut lire et écrire dans l’app Santé → Profil → Apps → Vyntro.",
+    manageAccess: "Tu peux changer à tout moment ce que FitFour peut lire et écrire dans l’app Santé → Profil → Apps → FitFour.",
     couldNotConnect: "Connexion impossible",
     importFinished: "Import terminé",
     importedNewDays: {
       one: "{{count}} nouveau jour de pesée importé.",
       other: "{{count}} nouveaux jours de pesée importés.",
     },
-    noNewWeighIns: "Aucune nouvelle pesée trouvée. Les jours déjà notés dans Vyntro restent inchangés.",
+    noNewWeighIns: "Aucune nouvelle pesée trouvée. Les jours déjà notés dans FitFour restent inchangés.",
     importFailed: "Échec de l’import",
   },
 };

@@ -7,7 +7,7 @@ export const onboarding: Translation['onboarding'] = {
   getStarted: 'Mulai',
   language: 'Bahasa',
   welcome: {
-    brand: 'VYNTRO',
+    brand: 'FITFOUR',
     headline: 'Latihan dengan tujuan.\nPantau progres nyata.',
     pointTargets: 'Target sesi berikutnya yang jelas, dari riwayat Anda sendiri.',
     pointMuscles: 'Lihat kelompok otot mana yang cukup dilatih tiap minggu.',
@@ -107,11 +107,11 @@ export const onboarding: Translation['onboarding'] = {
     errorNumber: 'Masukkan angka hingga {{max}}.',
     differ:
       'Target Anda berbeda dari perkiraan untuk data Anda saat ini (protein {{protein}} g{{calories}}). Ketuk “Pakai nilai perkiraan” untuk memperbaruinya, atau pertahankan angka Anda.',
-    differCalories: ', {{calories}} kkal',
+    differCalories: ', {{calories}} {{energyUnit}}',
     howCalculated: 'Cara perkiraan dihitung',
     proteinCalc: 'Protein: {{perKg}} g per kg × {{weight}} kg berat badan ≈ {{protein}} g',
     caloriesCalc:
-      'Kalori: kebutuhan istirahat {{bmr}} kkal × aktivitas {{activity}} ({{days}} hari latihan/minggu) = {{tdee}} kkal; tujuan {{goal}} kkal ≈ {{calories}} kkal',
+      'Kalori: kebutuhan istirahat {{bmr}} {{energyUnit}} × aktivitas {{activity}} ({{days}} hari latihan/minggu) = {{tdee}} {{energyUnit}}; tujuan {{goal}} {{energyUnit}} ≈ {{calories}} {{energyUnit}}',
     fatCarbs: 'Lemak ≈ 25% kalori ({{fat}} g); karbohidrat mengisi sisanya ({{carbs}} g).',
     useEstimate: 'Pakai nilai perkiraan',
   },

@@ -11,6 +11,7 @@ export const exercises: Translation['exercises'] = {
     searchPlaceholder: 'ex.: agachamento, remada, rosca',
     all: 'Todos',
     cardio: 'Cardio',
+    home: 'Em casa',
     customName: '{{name}} (personalizado)',
     rowSubtitle: '{{muscle}} · {{equipment}} · {{mechanic}}',
     noMatch: 'Nenhum exercício encontrado. Tente outra busca ou crie um exercício personalizado.',

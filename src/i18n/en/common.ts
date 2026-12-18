@@ -1,6 +1,6 @@
 /** Shared vocabulary used across many screens. */
 export const common = {
-  appName: 'Vyntro',
+  appName: 'FitFour',
   actions: {
     ok: 'OK',
     cancel: 'Cancel',
@@ -24,7 +24,7 @@ export const common = {
     showAll: 'Show all',
     showFewer: 'Show fewer',
     seePro: 'See Pro',
-    seeVyntroPro: 'See Vyntro Pro',
+    seeVyntroPro: 'See FitFour Pro',
     moveUp: 'Move up',
     moveDown: 'Move down',
     decrease: 'Decrease {{label}}',
@@ -48,6 +48,7 @@ export const common = {
     sec: 's',
     km: 'km',
     mi: 'mi',
+    kj: 'kJ',
   },
   unitSystem: {
     metric: 'kg / cm',
@@ -92,6 +93,10 @@ export const common = {
     glutes: 'Glutes',
     calves: 'Calves',
     core: 'Core',
+    forearms: 'Forearms',
+    adductors: 'Inner thighs',
+    abductors: 'Outer hips',
+    neck: 'Neck',
   },
   allMuscleGroups: 'All muscle groups',
   equipment: {
@@ -102,6 +107,11 @@ export const common = {
     bodyweight: 'Bodyweight',
     kettlebell: 'Kettlebell',
     band: 'Band',
+    smith: 'Smith machine',
+    trx: 'TRX',
+    ball: 'Stability ball',
+    medicine_ball: 'Medicine ball',
+    pullup_bar: 'Pull-up bar',
     other: 'Other',
   },
   loadType: {
@@ -109,12 +119,14 @@ export const common = {
     bodyweight: 'Bodyweight (+ optional load)',
     assisted: 'Assisted (weight = assistance)',
     cardio: 'Cardio (time and distance)',
+    timed: 'Hold (seconds)',
   },
   loadTypeShort: {
     weighted: 'Weighted',
     bodyweight: 'Bodyweight',
     assisted: 'Assisted',
     cardio: 'Cardio',
+    timed: 'Hold',
   },
   mechanic: {
     compound: 'Compound',
@@ -153,7 +165,7 @@ export const common = {
     all: 'All time',
   },
   disclaimer:
-    'Vyntro is for general fitness tracking. It does not provide medical advice and does not replace a qualified doctor, dietitian or coach. Calorie and macro figures are starting estimates — adjust them based on how you progress.',
+    'FitFour is for general fitness tracking. It does not provide medical advice and does not replace a qualified doctor, dietitian or coach. Calorie and macro figures are starting estimates — adjust them based on how you progress.',
   count: {
     sets: { one: '{{count}} set', other: '{{count}} sets' },
     workingSets: { one: '{{count}} working set', other: '{{count}} working sets' },

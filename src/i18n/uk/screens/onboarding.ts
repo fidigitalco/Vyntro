@@ -7,7 +7,7 @@ export const onboarding: Translation['onboarding'] = {
   getStarted: 'Почати',
   language: 'Мова',
   welcome: {
-    brand: 'VYNTRO',
+    brand: 'FITFOUR',
     headline: 'Тренуйтеся з метою.\nБачте реальний прогрес.',
     pointTargets: 'Зрозумілі цілі на наступне тренування на основі вашої історії.',
     pointMuscles: 'Бачте, які групи мʼязів отримують достатньо роботи щотижня.',
@@ -114,11 +114,11 @@ export const onboarding: Translation['onboarding'] = {
     errorNumber: 'Введіть число до {{max}}.',
     differ:
       'Ваші цілі відрізняються від оцінки для поточних даних (білок {{protein}} г{{calories}}). Натисніть «Використати оцінку», щоб оновити їх, або залиште свої значення.',
-    differCalories: ', {{calories}} ккал',
+    differCalories: ', {{calories}} {{energyUnit}}',
     howCalculated: 'Як розраховується оцінка',
     proteinCalc: 'Білок: {{perKg}} г на кг × {{weight}} кг ваги тіла ≈ {{protein}} г',
     caloriesCalc:
-      'Калорії: базові потреби {{bmr}} ккал × активність {{activity}} ({{days}} тренувальних днів/тиж.) = {{tdee}} ккал; ціль {{goal}} ккал ≈ {{calories}} ккал',
+      'Калорії: базові потреби {{bmr}} {{energyUnit}} × активність {{activity}} ({{days}} тренувальних днів/тиж.) = {{tdee}} {{energyUnit}}; ціль {{goal}} {{energyUnit}} ≈ {{calories}} {{energyUnit}}',
     fatCarbs: 'Жири ≈ 25% калорій ({{fat}} г); решта — вуглеводи ({{carbs}} г).',
     useEstimate: 'Використати оцінку',
   },

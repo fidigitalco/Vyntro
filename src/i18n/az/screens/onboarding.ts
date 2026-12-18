@@ -7,7 +7,7 @@ export const onboarding: Translation['onboarding'] = {
   getStarted: 'Başlayaq',
   language: 'Dil',
   welcome: {
-    brand: 'VYNTRO',
+    brand: 'FITFOUR',
     headline: 'Məqsədlə məşq edin.\nReal irəliləyişi izləyin.',
     pointTargets: 'Öz tarixçənizə əsaslanan, aydın izahlı növbəti məşq hədəfləri.',
     pointMuscles: 'Hər həftə hansı əzələ qruplarının kifayət qədər işləndiyini görün.',
@@ -110,11 +110,11 @@ export const onboarding: Translation['onboarding'] = {
     errorNumber: 'Ən çoxu {{max}} olan ədəd daxil edin.',
     differ:
       'Hədəfləriniz hazırkı məlumatlarınıza görə hesablanmış təxmindən fərqlənir (zülal {{protein}} q{{calories}}). Onları yeniləmək üçün “Təxmini dəyərlərdən istifadə et” düyməsinə toxunun və ya öz rəqəmlərinizi saxlayın.',
-    differCalories: ', {{calories}} kkal',
+    differCalories: ', {{calories}} {{energyUnit}}',
     howCalculated: 'Təxmin necə hesablanır',
     proteinCalc: 'Zülal: hər kq üçün {{perKg}} q × {{weight}} kq bədən çəkisi ≈ {{protein}} q',
     caloriesCalc:
-      'Kalori: istirahət halında tələbat {{bmr}} kkal × aktivlik {{activity}} (həftədə {{days}} məşq günü) = {{tdee}} kkal; məqsəd {{goal}} kkal ≈ {{calories}} kkal',
+      'Kalori: istirahət halında tələbat {{bmr}} {{energyUnit}} × aktivlik {{activity}} (həftədə {{days}} məşq günü) = {{tdee}} {{energyUnit}}; məqsəd {{goal}} {{energyUnit}} ≈ {{calories}} {{energyUnit}}',
     fatCarbs: 'Yağlar ≈ kalorinin 25%-i ({{fat}} q); qalanını karbohidratlar təşkil edir ({{carbs}} q).',
     useEstimate: 'Təxmini dəyərlərdən istifadə et',
   },

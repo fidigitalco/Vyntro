@@ -27,6 +27,6 @@ export const reminders: Translation['reminders'] = {
     'Los recordatorios son informativos y fáciles de desactivar. El temporizador de descanso también puede avisarte cuando la app está en segundo plano, una vez que permitas las notificaciones.',
   permission: {
     title: 'Las notificaciones están desactivadas',
-    message: 'Permite las notificaciones de Vyntro en Ajustes para usar los recordatorios.',
+    message: 'Permite las notificaciones de FitFour en Ajustes para usar los recordatorios.',
   },
 };

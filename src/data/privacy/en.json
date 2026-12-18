@@ -1,21 +1,21 @@
 {
-  "title": "Vyntro Privacy Policy",
-  "effectiveDate": "December 3, 2026",
+  "title": "FitFour Privacy Policy",
+  "effectiveDate": "December 18, 2026",
   "effectiveLabel": "Effective",
   "developerName": "Fabo Soft",
   "contactEmail": "info@fabo-soft.com",
-  "intro": "Vyntro is a fitness tracking app that works offline and stores your information on your device. This policy explains what information the app handles, where it is kept, and the choices you have. In short: you need an account to use the app, but your training, body and nutrition data stay on your device and are not uploaded to it. Only when you use the AI coach or the AI food scanner is a short summary or a photo sent to answer your request (section 9); there is no advertising and no tracking. Your training, body and nutrition data stay on your device unless you choose to export or share them.",
+  "intro": "FitFour is a fitness tracking app that works offline and stores your information on your device. This policy explains what information the app handles, where it is kept, and the choices you have. In short: you need an account to use the app, but your training, body and nutrition data stay on your device and are not uploaded to it. Only when you use the AI coach or the AI food scanner is a short summary or a photo sent to answer your request (section 9); there is no advertising and no tracking. Your training, body and nutrition data stay on your device unless you choose to export or share them.",
   "sections": [
     {
       "heading": "1. Who we are",
       "paragraphs": [
-        "Vyntro is developed by {developerName} (“we”, “us”). You can contact us at {contactEmail}."
+        "FitFour is developed by {developerName} (“we”, “us”). You can contact us at {contactEmail}."
       ]
     },
     {
       "heading": "2. Information stored on your device",
       "paragraphs": [
-        "When you use Vyntro, the following information is stored locally in the app’s private storage on your device:"
+        "When you use FitFour, the following information is stored locally in the app’s private storage on your device:"
       ],
       "bullets": [
         "Profile and goals: training goal, experience level, training days, equipment, preferred units, and — only if you enter them — age (stored as birth year), height, sex for the calorie formula, current and target body weight, and focus muscle groups.",
@@ -32,8 +32,8 @@
     {
       "heading": "3. Your account",
       "paragraphs": [
-        "To use Vyntro you need an account. On first launch, after a short intro tour, you sign up or sign in with Apple (“Sign in with Apple”), Google, or an email address and password.",
-        "Accounts are stored on Vyntro’s own server, which we operate ourselves. The following is stored there:"
+        "To use FitFour you need an account. On first launch, after a short intro tour, you sign up or sign in with Apple (“Sign in with Apple”), Google, or an email address and password.",
+        "Accounts are stored on FitFour’s own server, which we operate ourselves. The following is stored there:"
       ],
       "bullets": [
         "your account’s email address (with Sign in with Apple this may be a private relay address provided by Apple);",
@@ -44,44 +44,45 @@
       "after": [
         "Your training, body and nutrition data and your progress photos are not uploaded to your account; they stay on your device. If you turn on iCloud backup (section 4), a copy is kept in your own private iCloud storage — never on our servers.",
         "Our server also processes your IP address and basic request information to keep the service secure, for example to block repeated failed sign-in attempts. These technical logs are kept only briefly.",
+        "To improve the app, it sends basic usage statistics and crash reports to our own analytics server (DevPulse, which we operate ourselves): your account identifier, sign-in method, app language, Pro status, app version, device model and system version, when you open the app, and a few events such as finishing a workout or opening the Pro screen. It never sends your email, your name, or your training, body, nutrition or health data. This data is not shared with third parties or used for advertising. It is erased when you delete your account; events and crash reports are deleted after at most 180 days.",
         "If you sign in with Apple or Google, that company processes the sign-in under its own privacy policy (Apple: https://www.apple.com/legal/privacy/, Google: https://policies.google.com/privacy).",
-        "Signing out (Log out) never deletes the data on your device. If a different account signs in on the same device, the app first asks you to delete the previous account’s data on the device before continuing, so one account never sees another account’s data. You can delete your account in the app at Profile → Account → Delete account; this deletes your account record on our server and all Vyntro data on your device. If you only want to remove the data on your device, use Profile → Data & backup → Delete all data."
+        "Signing out (Log out) never deletes the data on your device. If a different account signs in on the same device, the app first asks you to delete the previous account’s data on the device before continuing, so one account never sees another account’s data. You can delete your account in the app at Profile → Account → Delete account; this deletes your account record on our server and all FitFour data on your device. If you only want to remove the data on your device, use Profile → Data & backup → Delete all data."
       ]
     },
     {
       "heading": "4. iCloud and Google Drive backup (optional, iPhone)",
       "paragraphs": [
         "On iPhone you can turn on automatic backups to iCloud Drive (daily, weekly or monthly) in Profile → Data & backup. It is off by default.",
-        "When it is on, Vyntro saves a backup file of your profile, plans, workouts, body weight, measurements, food and water log and app settings in your own iCloud Drive (Files → iCloud Drive → Vyntro). The newest 10 backups are kept. Progress photos and Apple Health data are not included.",
+        "When it is on, FitFour saves a backup file of your profile, plans, workouts, body weight, measurements, food and water log and app settings in your own iCloud Drive (Files → iCloud Drive → FitFour). The newest 10 backups are kept. Progress photos and Apple Health data are not included.",
         "These files are stored in your own iCloud account and count toward your iCloud storage. We cannot see them, and they are never sent to our servers. Apple’s privacy policy: https://www.apple.com/legal/privacy/.",
-        "You can turn automatic backups off at any time. Existing backup files stay in iCloud Drive until you delete them in the Files app or in Settings → [your name] → iCloud → Manage Storage → Vyntro. “Delete account” does not remove them.",
+        "You can turn automatic backups off at any time. Existing backup files stay in iCloud Drive until you delete them in the Files app or in Settings → [your name] → iCloud → Manage Storage → FitFour. “Delete account” does not remove them.",
         "On iPhone you can also connect your own Google Drive in Profile → Data & backup and turn on automatic backups there (daily, weekly or monthly). It is off until you connect it.",
-        "Google asks for your permission first. Vyntro gets access only to the files it creates itself (the “Vyntro” folder), not to the rest of your Drive, plus your Google email address so the app can show which account is connected. The access token is kept in this device’s secure Keychain. The backup file contains the same data as the iCloud backup above, goes straight from your device to Google and never passes through our servers. Google’s privacy policy: https://policies.google.com/privacy.",
-        "“Disconnect” stops the backups and withdraws Vyntro’s access in Google. Files already in Drive stay until you delete them; you can also remove Vyntro’s access at https://myaccount.google.com/permissions."
+        "Google asks for your permission first. FitFour gets access only to the files it creates itself (the “FitFour” folder), not to the rest of your Drive, plus your Google email address so the app can show which account is connected. The access token is kept in this device’s secure Keychain. The backup file contains the same data as the iCloud backup above, goes straight from your device to Google and never passes through our servers. Google’s privacy policy: https://policies.google.com/privacy.",
+        "“Disconnect” stops the backups and withdraws FitFour’s access in Google. Files already in Drive stay until you delete them; you can also remove FitFour’s access at https://myaccount.google.com/permissions."
       ]
     },
     {
       "heading": "5. Apple Health (optional)",
       "paragraphs": [
-        "On iPhone you can choose to connect Vyntro to Apple Health. This is off by default and you decide which permissions to grant in the system permission screen. If enabled, Vyntro can:"
+        "On iPhone you can choose to connect FitFour to Apple Health. This is off by default and you decide which permissions to grant in the system permission screen. If enabled, FitFour can:"
       ],
       "bullets": [
         "write completed workouts (as Strength Training, with start and end time) to Apple Health;",
-        "write body-weight entries you log in Vyntro to Apple Health;",
-        "read body-weight samples from Apple Health and save them in Vyntro’s local storage (at most one per day) so your weight trend is complete."
+        "write body-weight entries you log in FitFour to Apple Health;",
+        "read body-weight samples from Apple Health and save them in FitFour’s local storage (at most one per day) so your weight trend is complete."
       ],
       "after": [
-        "Data obtained from Apple Health stays on your device. It is never uploaded to a server, never shared with third parties, and never used for advertising, marketing or data mining. You can turn the connection off in Vyntro, and change or revoke permissions at any time in the Health app (Profile → Apps → Vyntro). Data already written to Apple Health remains there until you delete it in the Health app."
+        "Data obtained from Apple Health stays on your device. It is never uploaded to a server, never shared with third parties, and never used for advertising, marketing or data mining. You can turn the connection off in FitFour, and change or revoke permissions at any time in the Health app (Profile → Apps → FitFour). Data already written to Apple Health remains there until you delete it in the Health app."
       ]
     },
     {
       "heading": "6. Camera and photo library",
       "paragraphs": [
-        "Vyntro asks for camera or photo-library access only when you use a feature that needs it.",
+        "FitFour asks for camera or photo-library access only when you use a feature that needs it.",
         "Progress photos: only the photos you select are copied into the app. They are never uploaded.",
         "Meal photos (AI food scanner): the photo you take or choose is sent to our server for a nutrition estimate, as described in section 9. It is not stored.",
         "Barcode scanner: the camera reads the barcode on the device; no image leaves your phone. Only the barcode number is sent to Open Food Facts (world.openfoodfacts.org), a free, open food database, to look up the product's nutrition. No account or personal data is sent with it. Open Food Facts' privacy policy: https://world.openfoodfacts.org/privacy. A product you add is saved in your foods on this device, so scanning it again works offline.",
-        "Microphone (AI coach voice input): the microphone is used only while you dictate a question. Your phone's speech recognition (Apple on iPhone, Google on Android) turns the speech into text and may process the audio on its servers. Vyntro does not record or keep audio. Your AI coach chats are saved only on this device; you can delete them in the chat history."
+        "Microphone (AI coach voice input): the microphone is used only while you dictate a question. Your phone's speech recognition (Apple on iPhone, Google on Android) turns the speech into text and may process the audio on its servers. FitFour does not record or keep audio. Your AI coach chats are saved only on this device; you can delete them in the chat history."
       ]
     },
     {
@@ -91,9 +92,9 @@
       ]
     },
     {
-      "heading": "8. Purchases (Vyntro Pro)",
+      "heading": "8. Purchases (FitFour Pro)",
       "paragraphs": [
-        "Payments for Vyntro Pro are processed by Apple (App Store) or Google (Google Play). We never receive your payment card details.",
+        "Payments for FitFour Pro are processed by Apple (App Store) or Google (Google Play). We never receive your payment card details.",
         "To verify and restore purchases we use RevenueCat, a subscription management service. When you view purchase options, buy or restore Pro, RevenueCat receives your account’s identifier (a random ID, not your name or email address, so your Pro access follows your account), purchase and transaction information from the store, and basic technical information such as device type, operating system, app version, country/region and IP address. This information is used only to provide and verify your Pro access. Our server asks RevenueCat whether your account has Pro, to apply the monthly AI limits (section 9). RevenueCat does not receive your workouts, body data, photos, health data or food diary. See RevenueCat’s privacy policy at https://www.revenuecat.com/privacy, Apple’s at https://www.apple.com/legal/privacy/ and Google’s at https://policies.google.com/privacy.",
         "Free-version limits never delete your data. Anything over a limit stays on your device — for example, workouts older than 30 days are hidden in the free version and shown again with Pro."
       ]
@@ -126,21 +127,21 @@
     {
       "heading": "11. Shop (affiliate links)",
       "paragraphs": [
-        "The product list is loaded from our server; to show the right products, the app sends only your language and region. Products link to partner websites. These are affiliate links: if you buy something after opening one, the partner may pay us a commission and may learn that you came from Vyntro. The partner’s own privacy policy applies on its website. We do not share your personal data with partners."
+        "The product list is loaded from our server; to show the right products, the app sends only your language and region. Products link to partner websites. These are affiliate links: if you buy something after opening one, the partner may pay us a commission and may learn that you came from FitFour. The partner’s own privacy policy applies on its website. We do not share your personal data with partners."
       ]
     },
     {
       "heading": "12. Backups and exports",
       "paragraphs": [
         "You can export a backup file (JSON) or spreadsheet files (CSV). These files contain your personal data, including body and nutrition information. They are created only when you ask, and you choose where to save or send them (for example Files, iCloud Drive, Google Drive or email). Once exported, the file is handled by the service you chose and that service’s privacy policy applies. Progress photos are not included in backups.",
-        "Your device’s own backup system (for example iCloud Backup or Google backup) may include Vyntro’s app data, depending on your device settings."
+        "Your device’s own backup system (for example iCloud Backup or Google backup) may include FitFour’s app data, depending on your device settings."
       ]
     },
     {
       "heading": "13. What we do not do",
       "bullets": [
         "No upload of your training, body or nutrition data or photos to your account — it only holds your sign-in details. A summary or a photo is sent only when you use the AI features, and is not stored (section 9).",
-        "No analytics, crash-reporting or advertising SDKs.",
+        "No advertising SDKs and no third-party analytics. Usage statistics and crash reports go only to our own server (section 3).",
         "No tracking across apps or websites, and no data brokers.",
         "No sale or sharing of your personal data."
       ]
@@ -148,7 +149,7 @@
     {
       "heading": "14. Retention and deletion",
       "paragraphs": [
-        "Your data stays on your device until you delete it. You can delete individual entries in the app, delete everything at Profile → Data & backup → Delete all data, or uninstall the app, which removes its local data. Your account record is kept on our server until you delete the account in the app (Profile → Account → Delete account), which also deletes all Vyntro data on your device. Because we do not hold copies of your training, body or nutrition data on servers, we cannot recover deleted data for you — export a backup if you want to keep it. AI request counts are kept per month and deleted with your account. Invite code records are kept while the invite program runs; you can ask us to delete them at {contactEmail}."
+        "Your data stays on your device until you delete it. You can delete individual entries in the app, delete everything at Profile → Data & backup → Delete all data, or uninstall the app, which removes its local data. Your account record is kept on our server until you delete the account in the app (Profile → Account → Delete account), which also deletes all FitFour data on your device. Because we do not hold copies of your training, body or nutrition data on servers, we cannot recover deleted data for you — export a backup if you want to keep it. AI request counts are kept per month and deleted with your account. Invite code records are kept while the invite program runs; you can ask us to delete them at {contactEmail}."
       ]
     },
     {
@@ -160,19 +161,19 @@
     {
       "heading": "16. Children",
       "paragraphs": [
-        "Vyntro is not directed at children under 13 and is not intended for use by them."
+        "FitFour is not directed at children under 13 and is not intended for use by them."
       ]
     },
     {
       "heading": "17. Health information disclaimer",
       "paragraphs": [
-        "Vyntro is for general fitness tracking. It is not a medical device and does not provide medical advice. Calorie and macro figures are estimates."
+        "FitFour is for general fitness tracking. It is not a medical device and does not provide medical advice. Calorie and macro figures are estimates."
       ]
     },
     {
       "heading": "18. Changes to this policy",
       "paragraphs": [
-        "If we change how Vyntro handles information, we will update this policy and its effective date, and describe significant changes in the app’s release notes."
+        "If we change how FitFour handles information, we will update this policy and its effective date, and describe significant changes in the app’s release notes."
       ]
     },
     {

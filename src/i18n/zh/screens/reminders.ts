@@ -26,6 +26,6 @@ export const reminders: Translation['reminders'] = {
   footer: '提醒仅供参考，可随时关闭。允许通知后，应用在后台时休息计时器也可以提醒你。',
   permission: {
     title: '通知已关闭',
-    message: '请在设置中允许 Vyntro 发送通知以使用提醒。',
+    message: '请在设置中允许 FitFour 发送通知以使用提醒。',
   },
 };

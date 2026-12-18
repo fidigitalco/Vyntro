@@ -95,10 +95,10 @@ describe('backup', () => {
   });
 
   it('rejects files that are not Vyntro backups or are from a newer version', () => {
-    expect(() => parseBackup('nope')).toThrow(/isn’t a Vyntro backup/);
+    expect(() => parseBackup('nope')).toThrow(/isn’t a FitFour backup/);
     expect(() => parseBackup('{broken')).toThrow(/not JSON/);
     expect(() => parseBackup('#Vyntro backup,format=1,schema=999,exported=x\n')).toThrow(/newer version/);
-    expect(() => parseBackup('{"app":"Other"}')).toThrow(/isn’t a Vyntro backup/);
+    expect(() => parseBackup('{"app":"Other"}')).toThrow(/isn’t a FitFour backup/);
     expect(() => parseBackup(JSON.stringify({ app: 'Vyntro', format: 1, schemaVersion: 999, tables: {} }))).toThrow(/newer version/);
   });
 

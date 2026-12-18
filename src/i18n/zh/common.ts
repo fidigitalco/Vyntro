@@ -2,7 +2,7 @@ import type { Translation } from '../en';
 
 /** Shared vocabulary used across many screens. */
 export const common: Translation['common'] = {
-  appName: 'Vyntro',
+  appName: 'FitFour',
   actions: {
     ok: '好',
     cancel: '取消',
@@ -26,7 +26,7 @@ export const common: Translation['common'] = {
     showAll: '全部显示',
     showFewer: '收起',
     seePro: '查看 Pro',
-    seeVyntroPro: '查看 Vyntro Pro',
+    seeVyntroPro: '查看 FitFour Pro',
     moveUp: '上移',
     moveDown: '下移',
     decrease: '减少{{label}}',
@@ -50,6 +50,7 @@ export const common: Translation['common'] = {
     sec: '秒',
     km: '公里',
     mi: '英里',
+    kj: 'kJ',
   },
   unitSystem: {
     metric: 'kg / cm',
@@ -94,6 +95,10 @@ export const common: Translation['common'] = {
     glutes: '臀部',
     calves: '小腿',
     core: '核心',
+    forearms: '前臂',
+    adductors: '大腿内侧',
+    abductors: '髋外侧',
+    neck: '颈部',
   },
   allMuscleGroups: '所有肌群',
   equipment: {
@@ -104,6 +109,11 @@ export const common: Translation['common'] = {
     bodyweight: '自重',
     kettlebell: '壶铃',
     band: '弹力带',
+    smith: '史密斯机',
+    trx: 'TRX',
+    ball: '健身球',
+    medicine_ball: '药球',
+    pullup_bar: '引体向上杆',
     other: '其他',
   },
   loadType: {
@@ -111,12 +121,14 @@ export const common: Translation['common'] = {
     bodyweight: '自重（可额外负重）',
     assisted: '助力（重量 = 助力）',
     cardio: '有氧（时间和距离）',
+    timed: '静力保持（秒）',
   },
   loadTypeShort: {
     weighted: '负重',
     bodyweight: '自重',
     assisted: '助力',
     cardio: '有氧',
+    timed: '静力保持',
   },
   mechanic: {
     compound: '复合动作',
@@ -155,7 +167,7 @@ export const common: Translation['common'] = {
     all: '全部',
   },
   disclaimer:
-    'Vyntro 用于一般健身记录，不提供医疗建议，也不能替代专业医生、营养师或教练。热量和宏量营养素数值只是初始估算，请根据你的进展进行调整。',
+    'FitFour 用于一般健身记录，不提供医疗建议，也不能替代专业医生、营养师或教练。热量和宏量营养素数值只是初始估算，请根据你的进展进行调整。',
   count: {
     sets: { one: '{{count}} 组', other: '{{count}} 组' },
     workingSets: { one: '{{count}} 个正式组', other: '{{count}} 个正式组' },

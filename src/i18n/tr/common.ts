@@ -2,7 +2,7 @@ import type { Translation } from '../en';
 
 /** Shared vocabulary used across many screens. */
 export const common: Translation['common'] = {
-  appName: 'Vyntro',
+  appName: 'FitFour',
   actions: {
     ok: 'Tamam',
     cancel: 'İptal',
@@ -26,7 +26,7 @@ export const common: Translation['common'] = {
     showAll: 'Tümünü göster',
     showFewer: 'Daha az göster',
     seePro: 'Pro’yu incele',
-    seeVyntroPro: 'Vyntro Pro’yu incele',
+    seeVyntroPro: 'FitFour Pro’yu incele',
     moveUp: 'Yukarı taşı',
     moveDown: 'Aşağı taşı',
     decrease: '{{label}} azalt',
@@ -50,6 +50,7 @@ export const common: Translation['common'] = {
     sec: 'sn',
     km: 'km',
     mi: 'mil',
+    kj: 'kJ',
   },
   unitSystem: {
     metric: 'kg / cm',
@@ -94,6 +95,10 @@ export const common: Translation['common'] = {
     glutes: 'Kalça',
     calves: 'Baldır',
     core: 'Karın',
+    forearms: 'Ön kollar',
+    adductors: 'İç bacak',
+    abductors: 'Dış kalça',
+    neck: 'Boyun',
   },
   allMuscleGroups: 'Tüm kas grupları',
   equipment: {
@@ -104,6 +109,11 @@ export const common: Translation['common'] = {
     bodyweight: 'Vücut ağırlığı',
     kettlebell: 'Kettlebell',
     band: 'Direnç bandı',
+    smith: 'Smith makinesi',
+    trx: 'TRX',
+    ball: 'Pilates topu',
+    medicine_ball: 'Sağlık topu',
+    pullup_bar: 'Barfiks barı',
     other: 'Diğer',
   },
   loadType: {
@@ -111,12 +121,14 @@ export const common: Translation['common'] = {
     bodyweight: 'Vücut ağırlığı (+ isteğe bağlı ek ağırlık)',
     assisted: 'Destekli (ağırlık = destek)',
     cardio: 'Kardiyo (süre ve mesafe)',
+    timed: 'Tutuş (saniye)',
   },
   loadTypeShort: {
     weighted: 'Ağırlıklı',
     bodyweight: 'Vücut ağırlığı',
     assisted: 'Destekli',
     cardio: 'Kardiyo',
+    timed: 'Tutuş',
   },
   mechanic: {
     compound: 'Bileşik',
@@ -155,7 +167,7 @@ export const common: Translation['common'] = {
     all: 'Tüm zamanlar',
   },
   disclaimer:
-    'Vyntro genel fitness takibi içindir. Tıbbi tavsiye vermez ve yetkin bir doktorun, diyetisyenin veya antrenörün yerini tutmaz. Kalori ve makro değerleri başlangıç için tahmini değerlerdir — ilerlemenize göre ayarlayın.',
+    'FitFour genel fitness takibi içindir. Tıbbi tavsiye vermez ve yetkin bir doktorun, diyetisyenin veya antrenörün yerini tutmaz. Kalori ve makro değerleri başlangıç için tahmini değerlerdir — ilerlemenize göre ayarlayın.',
   count: {
     sets: { one: 'bir set', other: '{{count}} set' },
     workingSets: { one: '{{count}} çalışma seti', other: '{{count}} çalışma seti' },

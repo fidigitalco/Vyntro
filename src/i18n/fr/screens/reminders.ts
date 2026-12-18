@@ -27,6 +27,6 @@ export const reminders: Translation['reminders'] = {
     "Les rappels sont informatifs et faciles à désactiver. Le minuteur de repos peut aussi te prévenir quand l’app est en arrière-plan, une fois les notifications autorisées.",
   permission: {
     title: "Notifications désactivées",
-    message: "Autorise les notifications de Vyntro dans Réglages pour utiliser les rappels.",
+    message: "Autorise les notifications de FitFour dans Réglages pour utiliser les rappels.",
   },
 };

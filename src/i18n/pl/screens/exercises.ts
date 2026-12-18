@@ -16,6 +16,7 @@ export const exercises: Translation['exercises'] = {
     searchPlaceholder: 'np. przysiad, wiosłowanie, uginanie',
     all: 'Wszystkie',
     cardio: 'Cardio',
+    home: 'W domu',
     customName: '{{name}} (własne)',
     rowSubtitle: '{{muscle}} · {{equipment}} · {{mechanic}}',
     noMatch: 'Brak pasujących ćwiczeń. Spróbuj innego wyszukiwania lub utwórz własne ćwiczenie.',

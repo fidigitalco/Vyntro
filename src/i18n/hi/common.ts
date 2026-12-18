@@ -2,7 +2,7 @@ import type { Translation } from '../en';
 
 /** Shared vocabulary used across many screens. */
 export const common: Translation['common'] = {
-  appName: 'Vyntro',
+  appName: 'FitFour',
   actions: {
     ok: 'ठीक है',
     cancel: 'रद्द करें',
@@ -26,7 +26,7 @@ export const common: Translation['common'] = {
     showAll: 'सब दिखाएँ',
     showFewer: 'कम दिखाएँ',
     seePro: 'Pro देखें',
-    seeVyntroPro: 'Vyntro Pro देखें',
+    seeVyntroPro: 'FitFour Pro देखें',
     moveUp: 'ऊपर ले जाएँ',
     moveDown: 'नीचे ले जाएँ',
     decrease: '{{label}} घटाएँ',
@@ -50,6 +50,7 @@ export const common: Translation['common'] = {
     sec: 'से.',
     km: 'km',
     mi: 'mi',
+    kj: 'kJ',
   },
   unitSystem: {
     metric: 'kg / cm',
@@ -102,6 +103,10 @@ export const common: Translation['common'] = {
     glutes: 'ग्लूट्स',
     calves: 'पिंडलियाँ',
     core: 'कोर',
+    forearms: 'फोरआर्म्स',
+    adductors: 'जांघ का अंदरूनी हिस्सा',
+    abductors: 'कूल्हे का बाहरी हिस्सा',
+    neck: 'गर्दन',
   },
   allMuscleGroups: 'सभी मसल ग्रुप',
   equipment: {
@@ -112,6 +117,11 @@ export const common: Translation['common'] = {
     bodyweight: 'बॉडीवेट',
     kettlebell: 'केटलबेल',
     band: 'बैंड',
+    smith: 'स्मिथ मशीन',
+    trx: 'TRX',
+    ball: 'स्टेबिलिटी बॉल',
+    medicine_ball: 'मेडिसिन बॉल',
+    pullup_bar: 'पुल-अप बार',
     other: 'अन्य',
   },
   loadType: {
@@ -119,12 +129,14 @@ export const common: Translation['common'] = {
     bodyweight: 'बॉडीवेट (+ चाहें तो अतिरिक्त वज़न)',
     assisted: 'असिस्टेड (वज़न = सहायता)',
     cardio: 'कार्डियो (समय और दूरी)',
+    timed: 'होल्ड (सेकंड)',
   },
   loadTypeShort: {
     weighted: 'वज़न के साथ',
     bodyweight: 'बॉडीवेट',
     assisted: 'असिस्टेड',
     cardio: 'कार्डियो',
+    timed: 'होल्ड',
   },
   mechanic: {
     compound: 'कंपाउंड',
@@ -163,7 +175,7 @@ export const common: Translation['common'] = {
     all: 'पूरा समय',
   },
   disclaimer:
-    'Vyntro सामान्य फ़िटनेस ट्रैकिंग के लिए है। यह मेडिकल सलाह नहीं देता और किसी योग्य डॉक्टर, डाइटीशियन या कोच की जगह नहीं लेता। कैलोरी और मैक्रो के आंकड़े शुरुआती अनुमान हैं — अपनी प्रगति के हिसाब से इन्हें बदलें।',
+    'FitFour सामान्य फ़िटनेस ट्रैकिंग के लिए है। यह मेडिकल सलाह नहीं देता और किसी योग्य डॉक्टर, डाइटीशियन या कोच की जगह नहीं लेता। कैलोरी और मैक्रो के आंकड़े शुरुआती अनुमान हैं — अपनी प्रगति के हिसाब से इन्हें बदलें।',
   count: {
     sets: { one: '{{count}} सेट', other: '{{count}} सेट' },
     workingSets: { one: '{{count}} वर्किंग सेट', other: '{{count}} वर्किंग सेट' },

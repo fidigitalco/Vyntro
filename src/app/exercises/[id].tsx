@@ -7,7 +7,7 @@ import { Pill, ProGate, ScreenHeader } from '../../components/common';
 import { ExerciseMotion } from '../../components/ExerciseMotion';
 import { MuscleMap } from '../../components/MuscleMap';
 import { AppText, Button, Card, Divider, Row, Screen, SectionHeader, SegmentedControl } from '../../components/ui';
-import { formatCardioSet, isCardio } from '../../domain/cardio';
+import { formatSet, isCardio } from '../../domain/cardio';
 import { exerciseEquipmentLabel, loadTypeLabel, mechanicLabel, muscleLabel } from '../../domain/labels';
 import type { Exercise } from '../../domain/models';
 import { ALL_CHART_RANGES, RANGE_DAYS, type ChartRange } from '../../domain/pro';
@@ -18,6 +18,7 @@ import { estimateOneRepMax } from '../../domain/workoutStats';
 import { exerciseRepository } from '../../repositories/exerciseRepository';
 import { workoutRepository } from '../../repositories/workoutRepository';
 import { useProfileStore } from '../../state/profileStore';
+import { useUnits } from '../../state/units';
 import { useProStore } from '../../state/proStore';
 import { colors, spacing } from '../../theme';
 import { formatDate, useT } from '../../i18n';
@@ -27,7 +28,8 @@ export default function ExerciseDetail() {
   const db = useSQLiteContext();
   const t = useT();
   const { id } = useLocalSearchParams<{ id: string }>();
-  const units = useProfileStore((s) => s.profile?.unitSystem ?? 'metric');
+  const allUnits = useUnits();
+  const units = allUnits.weight;
   const limitations = useProfileStore((s) => s.profile?.limitations);
   const isPro = useProStore((s) => s.isPro);
   const [exercise, setExercise] = useState<Exercise | null>(null);
@@ -48,7 +50,7 @@ export default function ExerciseDetail() {
 
   const text = exerciseText(exercise);
   const cardio = isCardio(exercise);
-  const weighted = exercise.loadType !== 'assisted' && !cardio;
+  const weighted = exercise.loadType !== 'assisted' && !cardio && exercise.loadType !== 'timed';
   const bestSet = sessions
     .flatMap((s) => s.sets)
     .reduce<{ weightKg: number; reps: number } | null>((b, s) => (!b || s.weightKg > b.weightKg || (s.weightKg === b.weightKg && s.reps > b.reps) ? s : b), null);
@@ -150,7 +152,7 @@ export default function ExerciseDetail() {
                   {formatDate(s.date, { year: 'numeric', month: 'numeric', day: 'numeric' })}
                 </AppText>
                 <AppText>
-                  {s.sets.map((x) => (cardio ? formatCardioSet(x, units) : x.weightKg > 0 ? `${toDisplayWeight(x.weightKg, units)}×${x.reps}` : `${x.reps}`)).join(',  ')}
+                  {s.sets.map((x) => formatSet(exercise, x, allUnits)).join(',  ')}
                   {exercise.loadType === 'assisted' ? t('exercises.detail.assistance', { unit: weightUnit(units) }) : ''}
                 </AppText>
               </View>

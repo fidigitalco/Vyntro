@@ -6,7 +6,7 @@ import { AppError } from '../i18n';
  * Only the scanned barcode is sent; no account or personal data.
  */
 const API = 'https://world.openfoodfacts.org/api/v2/product';
-const USER_AGENT = 'Vyntro/1.0 (iOS; info@fabo-soft.com)';
+const USER_AGENT = 'FitFour/1.0 (iOS; info@fabo-soft.com)';
 const LANGS = ['en', 'ru', 'az', 'tr'] as const;
 const FIELDS = ['code', 'product_name', ...LANGS.map((l) => `product_name_${l}`), 'brands', 'nutriments', 'serving_quantity'].join(',');
 

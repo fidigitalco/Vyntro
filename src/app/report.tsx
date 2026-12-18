@@ -11,6 +11,7 @@ import { formatDay, useT } from '../i18n';
 import { exerciseName } from '../i18n/exercises';
 import { isBuiltInExercise, weeklyReport, type WeeklyReport } from '../services/insightsData';
 import { useProfileStore } from '../state/profileStore';
+import { useUnits } from '../state/units';
 import { useProStore } from '../state/proStore';
 import { colors, spacing } from '../theme';
 
@@ -18,6 +19,7 @@ export default function Report() {
   const db = useSQLiteContext();
   const t = useT();
   const profile = useProfileStore((s) => s.profile);
+  const units = useUnits().weight;
   const detailed = useProStore((s) => s.limits.advancedStats);
   const [offset, setOffset] = useState(0);
   const [r, setR] = useState<WeeklyReport | null>(null);
@@ -32,7 +34,6 @@ export default function Report() {
   }, [db, profile, offset]);
 
   if (!profile) return null;
-  const units = profile.unitSystem;
   const maxSets = Math.max(1, ...(r?.muscles.map((m) => m.sets) ?? [1]));
   const prName = (id: string, name: string) =>
     exerciseName({

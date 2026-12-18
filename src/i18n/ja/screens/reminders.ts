@@ -27,6 +27,6 @@ export const reminders: Translation['reminders'] = {
     'リマインダーはお知らせ用で、簡単にオフにできます。通知を許可すると、アプリがバックグラウンドにあるときもレストタイマーでお知らせできます。',
   permission: {
     title: '通知がオフです',
-    message: 'リマインダーを使うには、設定でVyntroの通知を許可してください。',
+    message: 'リマインダーを使うには、設定でFitFourの通知を許可してください。',
   },
 };

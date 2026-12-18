@@ -31,12 +31,20 @@ export const MUSCLE_GROUPS = [
   'glutes',
   'calves',
   'core',
+  'forearms',
+  'adductors',
+  'abductors',
+  'neck',
 ] as const;
 export type MuscleGroup = (typeof MUSCLE_GROUPS)[number];
 
+/** The main groups: weekly volume and plan focus are tracked for these (the smaller ones above are shown, not tracked). */
+export const MAIN_MUSCLE_GROUPS = ['chest', 'back', 'shoulders', 'biceps', 'triceps', 'quads', 'hamstrings', 'glutes', 'calves', 'core'] as const satisfies readonly MuscleGroup[];
+export type MainMuscleGroup = (typeof MAIN_MUSCLE_GROUPS)[number];
+
 /** Focus areas use the same muscle groups as volume tracking. Empty list = all groups, no priority. */
-export const FOCUS_AREAS = MUSCLE_GROUPS;
-export type FocusArea = MuscleGroup;
+export const FOCUS_AREAS = MAIN_MUSCLE_GROUPS;
+export type FocusArea = MainMuscleGroup;
 
 export interface Profile {
   /** Optional display name, stored only on this device. */
@@ -67,8 +75,11 @@ export interface Profile {
   updatedAt: string;
 }
 
-/** cardio: a set is minutes (stored in reps) plus an optional distance in km (stored in weightKg). */
-export type ExerciseLoadType = 'weighted' | 'bodyweight' | 'assisted' | 'cardio';
+/**
+ * cardio: a set is minutes (stored in reps) plus an optional distance in km (stored in weightKg).
+ * timed: a hold (plank, wall sit) — a set is seconds (stored in reps), weightKg is optional added load.
+ */
+export type ExerciseLoadType = 'weighted' | 'bodyweight' | 'assisted' | 'cardio' | 'timed';
 export type Mechanic = 'compound' | 'isolation';
 export type ExerciseEquipment =
   | 'barbell'
@@ -78,6 +89,11 @@ export type ExerciseEquipment =
   | 'bodyweight'
   | 'kettlebell'
   | 'band'
+  | 'smith'
+  | 'trx'
+  | 'ball'
+  | 'medicine_ball'
+  | 'pullup_bar'
   | 'other';
 
 export interface Exercise {

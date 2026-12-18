@@ -27,6 +27,6 @@ export const reminders: Translation['reminders'] = {
     'Erinnerungen dienen nur zur Info und lassen sich leicht abschalten. Der Pausentimer kann dich auch benachrichtigen, wenn die App im Hintergrund ist, sobald Benachrichtigungen erlaubt sind.',
   permission: {
     title: 'Benachrichtigungen sind aus',
-    message: 'Erlaube Benachrichtigungen für Vyntro in den Einstellungen, um Erinnerungen zu nutzen.',
+    message: 'Erlaube Benachrichtigungen für FitFour in den Einstellungen, um Erinnerungen zu nutzen.',
   },
 };

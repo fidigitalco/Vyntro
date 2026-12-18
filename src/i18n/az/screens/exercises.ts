@@ -11,6 +11,7 @@ export const exercises: Translation['exercises'] = {
     searchPlaceholder: 'məs. çömbəlmə, dartma, bükmə',
     all: 'Hamısı',
     cardio: 'Kardio',
+    home: 'Evdə',
     customName: '{{name}} (fərdi)',
     rowSubtitle: '{{muscle}} · {{equipment}} · {{mechanic}}',
     noMatch: 'Uyğun hərəkət tapılmadı. Başqa axtarış edin və ya fərdi hərəkət yaradın.',

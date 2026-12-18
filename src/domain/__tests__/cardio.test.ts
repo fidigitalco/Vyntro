@@ -16,9 +16,9 @@ describe('cardio', () => {
   });
 
   it('shows minutes and distance, in miles for imperial', () => {
-    expect(formatCardioSet({ weightKg: 5, reps: 30 }, 'metric')).toBe('5 km · 30 min');
-    expect(formatCardioSet({ weightKg: 0, reps: 20 }, 'metric')).toBe('20 min');
-    expect(toDisplayDistance(fromDisplayDistance(3.1, 'imperial'), 'imperial')).toBeCloseTo(3.1);
+    expect(formatCardioSet({ weightKg: 5, reps: 30 }, { distance: 'km' })).toBe('5 km · 30 min');
+    expect(formatCardioSet({ weightKg: 0, reps: 20 }, { distance: 'km' })).toBe('20 min');
+    expect(toDisplayDistance(fromDisplayDistance(3.1, 'mi'), 'mi')).toBeCloseTo(3.1);
   });
 
   it('is not counted as lifting volume or reps, and gets no load suggestion', () => {

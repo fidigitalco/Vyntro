@@ -17,6 +17,7 @@ import { startOfWeek } from '../../lib/dates';
 import { bodyWeightRepository } from '../../repositories/bodyWeightRepository';
 import { workoutRepository, type WorkoutHistoryItem } from '../../repositories/workoutRepository';
 import { useProfileStore } from '../../state/profileStore';
+import { useUnits } from '../../state/units';
 import { useProStore } from '../../state/proStore';
 import { colors, spacing } from '../../theme';
 
@@ -30,6 +31,7 @@ export default function Progress() {
   const t = useT();
   const db = useSQLiteContext();
   const profile = useProfileStore((s) => s.profile);
+  const units = useUnits().weight;
   const isPro = useProStore((s) => s.isPro);
   const [entries, setEntries] = useState<BodyWeightEntry[]>([]);
   const [recent, setRecent] = useState<WorkoutHistoryItem[]>([]);
@@ -66,7 +68,6 @@ export default function Progress() {
   );
 
   if (!profile) return null;
-  const units = profile.unitSystem;
 
   // Per-week buckets for the last 8 weeks (oldest first).
   const weekStarts = Array.from({ length: WEEKS }, (_, i) => {

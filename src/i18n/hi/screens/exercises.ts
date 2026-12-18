@@ -11,6 +11,7 @@ export const exercises: Translation['exercises'] = {
     searchPlaceholder: 'जैसे स्क्वाट, रो, कर्ल',
     all: 'सभी',
     cardio: 'कार्डियो',
+    home: 'घर पर',
     customName: '{{name}} (कस्टम)',
     rowSubtitle: '{{muscle}} · {{equipment}} · {{mechanic}}',
     noMatch: 'कोई एक्सरसाइज़ नहीं मिली। दूसरी खोज आज़माएँ या कस्टम एक्सरसाइज़ बनाएँ।',

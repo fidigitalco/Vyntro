@@ -27,6 +27,6 @@ export const reminders: Translation['reminders'] = {
     'Os lembretes são informativos e fáceis de desativar. O timer de descanso também pode avisar você com o app em segundo plano, depois que as notificações forem permitidas.',
   permission: {
     title: 'As notificações estão desativadas',
-    message: 'Permita notificações do Vyntro nos Ajustes para usar lembretes.',
+    message: 'Permita notificações do FitFour nos Ajustes para usar lembretes.',
   },
 };

@@ -27,6 +27,6 @@ export const reminders: Translation['reminders'] = {
     'Xatırlatmalar məlumat xarakteri daşıyır və asanlıqla söndürülə bilər. Bildirişlərə icazə verildikdən sonra istirahət taymeri tətbiq arxa fonda olanda da sizə xəbərdarlıq edə bilər.',
   permission: {
     title: 'Bildirişlər söndürülüb',
-    message: 'Xatırlatmalardan istifadə etmək üçün Ayarlarda Vyntro-ya bildiriş icazəsi verin.',
+    message: 'Xatırlatmalardan istifadə etmək üçün Ayarlarda FitFour-ya bildiriş icazəsi verin.',
   },
 };

@@ -11,6 +11,7 @@ export const exercises: Translation['exercises'] = {
     searchPlaceholder: 'mis. squat, row, curl',
     all: 'Semua',
     cardio: 'Kardio',
+    home: 'Di rumah',
     customName: '{{name}} (kustom)',
     rowSubtitle: '{{muscle}} · {{equipment}} · {{mechanic}}',
     noMatch: 'Tidak ada latihan yang cocok. Coba kata lain atau buat latihan kustom.',

@@ -4,7 +4,7 @@ import type { Translation } from '../../en';
 export const health: Translation['health'] = {
   subtitle: 'Optional – standardmäßig aus',
   connect: '{{platform}} verbinden',
-  connectDescription: 'Teile Trainings und Körpergewicht zwischen Vyntro und Apple Health.',
+  connectDescription: 'Teile Trainings und Körpergewicht zwischen FitFour und Apple Health.',
   whatToSync: 'Was synchronisieren',
   saveWorkouts: {
     title: 'Trainings speichern',
@@ -12,7 +12,7 @@ export const health: Translation['health'] = {
   },
   saveWeight: {
     title: 'Körpergewicht speichern',
-    description: 'In Vyntro erfasste Gewichte werden auch in Apple Health gespeichert.',
+    description: 'In FitFour erfasste Gewichte werden auch in Apple Health gespeichert.',
   },
   readWeight: {
     title: 'Körpergewicht lesen',
@@ -24,7 +24,7 @@ export const health: Translation['health'] = {
   checkedOnOpen: 'Neue Wiegungen werden auch beim Öffnen der App geprüft.',
   privacySection: 'Datenschutz',
   privacyText:
-    'Gesundheitsdaten werden nur zwischen Vyntro und Apple Health auf diesem Gerät ausgetauscht. Sie werden nie hochgeladen, verkauft oder für Werbung genutzt. Ausschalten stoppt die Synchronisierung; Daten in Apple Health bleiben dort und lassen sich in der Health-App verwalten.',
+    'Gesundheitsdaten werden nur zwischen FitFour und Apple Health auf diesem Gerät ausgetauscht. Sie werden nie hochgeladen, verkauft oder für Werbung genutzt. Ausschalten stoppt die Synchronisierung; Daten in Apple Health bleiben dort und lassen sich in der Health-App verwalten.',
   openHealthSettings: 'Health-Einstellungen öffnen',
   alerts: {
     connectedTitle: 'Apple Health verbunden',
@@ -32,14 +32,14 @@ export const health: Translation['health'] = {
       one: '{{count}} Wiegetag importiert. ',
       other: '{{count}} Wiegetage importiert. ',
     },
-    manageAccess: 'Was Vyntro lesen und schreiben darf, kannst du jederzeit in der Health-App → Profil → Apps → Vyntro ändern.',
+    manageAccess: 'Was FitFour lesen und schreiben darf, kannst du jederzeit in der Health-App → Profil → Apps → FitFour ändern.',
     couldNotConnect: 'Verbindung fehlgeschlagen',
     importFinished: 'Import abgeschlossen',
     importedNewDays: {
       one: '{{count}} neuer Wiegetag importiert.',
       other: '{{count}} neue Wiegetage importiert.',
     },
-    noNewWeighIns: 'Keine neuen Wiegungen gefunden. Tage, die du schon in Vyntro erfasst hast, bleiben unverändert.',
+    noNewWeighIns: 'Keine neuen Wiegungen gefunden. Tage, die du schon in FitFour erfasst hast, bleiben unverändert.',
     importFailed: 'Import fehlgeschlagen',
   },
 };

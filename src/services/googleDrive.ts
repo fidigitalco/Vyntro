@@ -7,7 +7,7 @@ import { AppError } from '../i18n';
  * Google Drive for backups, straight from the device (our server is not involved).
  *
  * Scope `drive.file`: Vyntro can only see and change the files it created itself
- * (the "Vyntro" folder), never the rest of the user's Drive.
+ * (the "FitFour" folder), never the rest of the user's Drive.
  *
  * Needs an iOS OAuth client in Google Cloud (EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID); app.config.js
  * registers its reversed id as a URL scheme for the redirect. Without it the feature stays hidden.
@@ -22,7 +22,7 @@ const DISCOVERY = {
 const SCOPES = ['openid', 'email', 'https://www.googleapis.com/auth/drive.file'];
 const API = 'https://www.googleapis.com/drive/v3';
 const UPLOAD = 'https://www.googleapis.com/upload/drive/v3';
-const FOLDER_NAME = 'Vyntro';
+const FOLDER_NAME = 'FitFour';
 const FOLDER_MIME = 'application/vnd.google-apps.folder';
 const STORE_KEY = 'vyntro.gdrive.v1';
 

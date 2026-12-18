@@ -4,7 +4,7 @@ import type { Translation } from '../../en';
 export const health: Translation['health'] = {
   subtitle: 'Opcjonalne — domyślnie wyłączone',
   connect: 'Połącz {{platform}}',
-  connectDescription: 'Udostępniaj treningi i masę ciała między Vyntro a Apple Zdrowie.',
+  connectDescription: 'Udostępniaj treningi i masę ciała między FitFour a Apple Zdrowie.',
   whatToSync: 'Co synchronizować',
   saveWorkouts: {
     title: 'Zapisuj treningi',
@@ -12,7 +12,7 @@ export const health: Translation['health'] = {
   },
   saveWeight: {
     title: 'Zapisuj masę ciała',
-    description: 'Wagi zapisane w Vyntro trafiają też do Apple Zdrowie.',
+    description: 'Wagi zapisane w FitFour trafiają też do Apple Zdrowie.',
   },
   readWeight: {
     title: 'Odczytuj masę ciała',
@@ -24,7 +24,7 @@ export const health: Translation['health'] = {
   checkedOnOpen: 'Nowe ważenia są też sprawdzane po otwarciu aplikacji.',
   privacySection: 'Prywatność',
   privacyText:
-    'Dane zdrowotne są przesyłane tylko między Vyntro a Apple Zdrowie na tym urządzeniu. Nigdy nie są wysyłane, sprzedawane ani używane do reklam. Wyłączenie tej opcji zatrzymuje synchronizację; dane już zapisane w Apple Zdrowie zostają tam i można nimi zarządzać w aplikacji Zdrowie.',
+    'Dane zdrowotne są przesyłane tylko między FitFour a Apple Zdrowie na tym urządzeniu. Nigdy nie są wysyłane, sprzedawane ani używane do reklam. Wyłączenie tej opcji zatrzymuje synchronizację; dane już zapisane w Apple Zdrowie zostają tam i można nimi zarządzać w aplikacji Zdrowie.',
   openHealthSettings: 'Otwórz ustawienia Zdrowia',
   alerts: {
     connectedTitle: 'Apple Zdrowie połączone',
@@ -34,7 +34,7 @@ export const health: Translation['health'] = {
       many: 'Zaimportowano {{count}} dni ważenia. ',
       other: 'Zaimportowano {{count}} dnia ważenia. ',
     },
-    manageAccess: 'W każdej chwili możesz zmienić, co Vyntro może odczytywać i zapisywać: aplikacja Zdrowie → Profil → Aplikacje → Vyntro.',
+    manageAccess: 'W każdej chwili możesz zmienić, co FitFour może odczytywać i zapisywać: aplikacja Zdrowie → Profil → Aplikacje → FitFour.',
     couldNotConnect: 'Nie udało się połączyć',
     importFinished: 'Import zakończony',
     importedNewDays: {
@@ -43,7 +43,7 @@ export const health: Translation['health'] = {
       many: 'Zaimportowano {{count}} nowych dni ważenia.',
       other: 'Zaimportowano {{count}} nowego dnia ważenia.',
     },
-    noNewWeighIns: 'Nie znaleziono nowych ważeń. Dni zapisane już w Vyntro pozostają bez zmian.',
+    noNewWeighIns: 'Nie znaleziono nowych ważeń. Dni zapisane już w FitFour pozostają bez zmian.',
     importFailed: 'Import nie powiódł się',
   },
 };

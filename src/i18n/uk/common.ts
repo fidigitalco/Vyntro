@@ -2,7 +2,7 @@ import type { Translation } from '../en';
 
 /** Shared vocabulary used across many screens. */
 export const common: Translation['common'] = {
-  appName: 'Vyntro',
+  appName: 'FitFour',
   actions: {
     ok: 'OK',
     cancel: 'Скасувати',
@@ -26,7 +26,7 @@ export const common: Translation['common'] = {
     showAll: 'Показати все',
     showFewer: 'Показати менше',
     seePro: 'Про Pro',
-    seeVyntroPro: 'Про Vyntro Pro',
+    seeVyntroPro: 'Про FitFour Pro',
     moveUp: 'Перемістити вгору',
     moveDown: 'Перемістити вниз',
     decrease: 'Зменшити {{label}}',
@@ -50,6 +50,7 @@ export const common: Translation['common'] = {
     sec: 'с',
     km: 'км',
     mi: 'ми',
+    kj: 'кДж',
   },
   unitSystem: {
     metric: 'кг / см',
@@ -94,6 +95,10 @@ export const common: Translation['common'] = {
     glutes: 'Сідниці',
     calves: 'Литки',
     core: 'Кор',
+    forearms: 'Передпліччя',
+    adductors: 'Внутрішня поверхня стегна',
+    abductors: 'Зовнішня поверхня стегна',
+    neck: 'Шия',
   },
   allMuscleGroups: 'Усі групи мʼязів',
   equipment: {
@@ -104,6 +109,11 @@ export const common: Translation['common'] = {
     bodyweight: 'Власна вага',
     kettlebell: 'Гиря',
     band: 'Еспандер',
+    smith: 'Тренажер Сміта',
+    trx: 'TRX',
+    ball: 'Фітбол',
+    medicine_ball: 'Медбол',
+    pullup_bar: 'Турнік',
     other: 'Інше',
   },
   loadType: {
@@ -111,12 +121,14 @@ export const common: Translation['common'] = {
     bodyweight: 'Власна вага (+ додаткова вага за бажанням)',
     assisted: 'З допомогою (вага = допомога)',
     cardio: 'Кардіо (час і дистанція)',
+    timed: 'Утримання (секунди)',
   },
   loadTypeShort: {
     weighted: 'З обтяженням',
     bodyweight: 'Власна вага',
     assisted: 'З допомогою',
     cardio: 'Кардіо',
+    timed: 'Утримання',
   },
   mechanic: {
     compound: 'Базова',
@@ -155,7 +167,7 @@ export const common: Translation['common'] = {
     all: 'Увесь час',
   },
   disclaimer:
-    'Vyntro призначений для загального відстеження тренувань. Він не надає медичних порад і не замінює кваліфікованого лікаря, дієтолога чи тренера. Калорії та БЖВ — це початкові оцінки: коригуйте їх залежно від свого прогресу.',
+    'FitFour призначений для загального відстеження тренувань. Він не надає медичних порад і не замінює кваліфікованого лікаря, дієтолога чи тренера. Калорії та БЖВ — це початкові оцінки: коригуйте їх залежно від свого прогресу.',
   count: {
     sets: { one: '{{count}} підхід', few: '{{count}} підходи', many: '{{count}} підходів', other: '{{count}} підходу' },
     workingSets: {

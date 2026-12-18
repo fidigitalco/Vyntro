@@ -1,7 +1,9 @@
 import type { ExerciseTextMap } from './types';
+import { exercisesMoreA_pt } from './more/pt-a';
+import { exercisesMoreB_pt } from './more/pt-b';
 
 /** Built-in exercise texts in this language, keyed by exercise id (see src/data/exercises.ts). */
-export const exercisesPt: ExerciseTextMap = {
+const core: ExerciseTextMap = {
   // ---------- Peito ----------
   bench_press: {
     name: 'Supino reto com barra',
@@ -335,3 +337,6 @@ export const exercisesPt: ExerciseTextMap = {
     safetyNotes: 'Nade em local seguro e supervisionado, e descanse na borda sempre que precisar.',
   },
 };
+
+/** Core library plus the extended library (src/data/exercisesMore.ts). */
+export const exercisesPt: ExerciseTextMap = { ...core, ...exercisesMoreA_pt, ...exercisesMoreB_pt };

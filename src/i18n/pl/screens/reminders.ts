@@ -27,6 +27,6 @@ export const reminders: Translation['reminders'] = {
     'Przypomnienia są informacyjne i łatwo je wyłączyć. Po zezwoleniu na powiadomienia timer przerwy może też powiadomić Cię, gdy aplikacja działa w tle.',
   permission: {
     title: 'Powiadomienia są wyłączone',
-    message: 'Zezwól na powiadomienia dla Vyntro w Ustawieniach, by korzystać z przypomnień.',
+    message: 'Zezwól na powiadomienia dla FitFour w Ustawieniach, by korzystać z przypomnień.',
   },
 };

@@ -28,7 +28,7 @@ export const today = {
   nothingLogged: 'Nothing logged yet today.',
   noProteinTarget: 'No protein target set. You can add one in Profile.',
   calories: 'Calories',
-  caloriesOfTarget: '{{value}} / {{target}} kcal',
+  caloriesOfTarget: '{{value}} / {{target}} {{energyUnit}}',
   calorieProgress: 'Calorie progress',
   bodyWeight: 'Body weight: {{weight}} ({{when}})',
   todayLower: 'today',

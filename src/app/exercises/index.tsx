@@ -7,7 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { ListRow, ScreenHeader } from '../../components/common';
 import { ExerciseMotion } from '../../components/ExerciseMotion';
 import { AppText, Button, Chip, Field } from '../../components/ui';
-import { exerciseEquipmentLabel, mechanicLabel, muscleLabel } from '../../domain/labels';
+import { exerciseEquipmentLabel, isHomeExercise, mechanicLabel, muscleLabel } from '../../domain/labels';
 import { MUSCLE_GROUPS, type Exercise, type MuscleGroup } from '../../domain/models';
 import { exerciseRepository } from '../../repositories/exerciseRepository';
 import { isCardio } from '../../domain/cardio';
@@ -28,6 +28,8 @@ export default function ExerciseLibrary() {
   const [search, setSearch] = useState('');
   const [muscle, setMuscle] = useState<MuscleGroup | null>(null);
   const [cardioOnly, setCardioOnly] = useState(false);
+  // Home: only what you can do with no gear or light home gear (bands, dumbbells, a bar…). Combines with the other filters.
+  const [homeOnly, setHomeOnly] = useState(false);
   const [all, setAll] = useState<Exercise[]>([]);
   const [adding, setAdding] = useState(false);
   // Picking mode: tap to select several, then add them all at once (in tap order).
@@ -43,10 +45,11 @@ export default function ExerciseLibrary() {
     return all
       .map((e) => ({ e, label: exerciseName(e, lang) }))
       .filter(({ e }) => !cardioOnly || isCardio(e))
+      .filter(({ e }) => !homeOnly || isHomeExercise(e))
       .filter(({ e, label }) => !q || label.toLocaleLowerCase().includes(q) || e.name.toLocaleLowerCase().includes(q))
       .sort((a, b) => a.label.localeCompare(b.label, undefined, { sensitivity: 'base' }))
       .map(({ e }) => e);
-  }, [all, search, lang, cardioOnly]);
+  }, [all, search, lang, cardioOnly, homeOnly]);
 
   useFocusEffect(
     useCallback(() => {
@@ -110,12 +113,14 @@ export default function ExerciseLibrary() {
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.xs, paddingVertical: spacing.xs }}>
           <Chip
             label={t('exercises.library.all')}
-            selected={muscle === null && !cardioOnly}
+            selected={muscle === null && !cardioOnly && !homeOnly}
             onPress={() => {
               setMuscle(null);
               setCardioOnly(false);
+              setHomeOnly(false);
             }}
           />
+          <Chip label={t('exercises.library.home')} selected={homeOnly} onPress={() => setHomeOnly(!homeOnly)} />
           <Chip
             label={t('exercises.library.cardio')}
             selected={cardioOnly}

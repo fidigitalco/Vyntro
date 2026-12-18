@@ -7,7 +7,7 @@ export const onboarding: Translation['onboarding'] = {
   getStarted: 'Começar',
   language: 'Idioma',
   welcome: {
-    brand: 'VYNTRO',
+    brand: 'FITFOUR',
     headline: 'Treine com propósito.\nAcompanhe o progresso real.',
     pointTargets: 'Metas claras e explicadas para o próximo treino, com base no seu histórico.',
     pointMuscles: 'Veja quais grupos musculares recebem trabalho suficiente a cada semana.',
@@ -107,11 +107,11 @@ export const onboarding: Translation['onboarding'] = {
     errorNumber: 'Informe um número até {{max}}.',
     differ:
       'Suas metas diferem da estimativa para seus dados atuais (proteína {{protein}} g{{calories}}). Toque em “Usar valores estimados” para atualizá-las ou mantenha seus próprios números.',
-    differCalories: ', {{calories}} kcal',
+    differCalories: ', {{calories}} {{energyUnit}}',
     howCalculated: 'Como a estimativa é calculada',
     proteinCalc: 'Proteína: {{perKg}} g por kg × {{weight}} kg de peso corporal ≈ {{protein}} g',
     caloriesCalc:
-      'Calorias: gasto em repouso {{bmr}} kcal × atividade {{activity}} ({{days}} dias de treino/semana) = {{tdee}} kcal; objetivo {{goal}} kcal ≈ {{calories}} kcal',
+      'Calorias: gasto em repouso {{bmr}} {{energyUnit}} × atividade {{activity}} ({{days}} dias de treino/semana) = {{tdee}} {{energyUnit}}; objetivo {{goal}} {{energyUnit}} ≈ {{calories}} {{energyUnit}}',
     fatCarbs: 'Gordura ≈ 25% das calorias ({{fat}} g); os carboidratos completam o resto ({{carbs}} g).',
     useEstimate: 'Usar valores estimados',
   },

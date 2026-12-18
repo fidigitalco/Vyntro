@@ -2,7 +2,7 @@ import type { Translation } from '../en';
 
 /** Shared vocabulary used across many screens. */
 export const common: Translation['common'] = {
-  appName: 'Vyntro',
+  appName: 'FitFour',
   actions: {
     ok: 'OK',
     cancel: 'Cancelar',
@@ -26,7 +26,7 @@ export const common: Translation['common'] = {
     showAll: 'Mostrar tudo',
     showFewer: 'Mostrar menos',
     seePro: 'Ver Pro',
-    seeVyntroPro: 'Ver Vyntro Pro',
+    seeVyntroPro: 'Ver FitFour Pro',
     moveUp: 'Mover para cima',
     moveDown: 'Mover para baixo',
     decrease: 'Diminuir {{label}}',
@@ -50,6 +50,7 @@ export const common: Translation['common'] = {
     sec: 's',
     km: 'km',
     mi: 'mi',
+    kj: 'kJ',
   },
   unitSystem: {
     metric: 'kg / cm',
@@ -94,6 +95,10 @@ export const common: Translation['common'] = {
     glutes: 'Glúteos',
     calves: 'Panturrilhas',
     core: 'Core',
+    forearms: 'Antebraços',
+    adductors: 'Adutores',
+    abductors: 'Abdutores',
+    neck: 'Pescoço',
   },
   allMuscleGroups: 'Todos os grupos musculares',
   equipment: {
@@ -104,6 +109,11 @@ export const common: Translation['common'] = {
     bodyweight: 'Peso corporal',
     kettlebell: 'Kettlebell',
     band: 'Elástico',
+    smith: 'Smith',
+    trx: 'TRX',
+    ball: 'Bola suíça',
+    medicine_ball: 'Bola medicinal',
+    pullup_bar: 'Barra fixa',
     other: 'Outro',
   },
   loadType: {
@@ -111,12 +121,14 @@ export const common: Translation['common'] = {
     bodyweight: 'Peso corporal (+ carga opcional)',
     assisted: 'Assistido (peso = assistência)',
     cardio: 'Cardio (tempo e distância)',
+    timed: 'Isometria (segundos)',
   },
   loadTypeShort: {
     weighted: 'Com carga',
     bodyweight: 'Peso corporal',
     assisted: 'Assistido',
     cardio: 'Cardio',
+    timed: 'Isometria',
   },
   mechanic: {
     compound: 'Composto',
@@ -155,7 +167,7 @@ export const common: Translation['common'] = {
     all: 'Tudo',
   },
   disclaimer:
-    'O Vyntro serve para acompanhamento geral de condicionamento físico. Ele não oferece aconselhamento médico e não substitui um médico, nutricionista ou treinador qualificado. Os valores de calorias e macros são estimativas iniciais — ajuste-os conforme o seu progresso.',
+    'O FitFour serve para acompanhamento geral de condicionamento físico. Ele não oferece aconselhamento médico e não substitui um médico, nutricionista ou treinador qualificado. Os valores de calorias e macros são estimativas iniciais — ajuste-os conforme o seu progresso.',
   count: {
     sets: { one: '{{count}} série', other: '{{count}} séries' },
     workingSets: { one: '{{count}} série válida', other: '{{count}} séries válidas' },

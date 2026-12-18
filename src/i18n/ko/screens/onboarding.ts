@@ -7,7 +7,7 @@ export const onboarding: Translation['onboarding'] = {
   getStarted: '시작하기',
   language: '언어',
   welcome: {
-    brand: 'VYNTRO',
+    brand: 'FITFOUR',
     headline: '목적 있는 운동.\n진짜 성장을 기록하세요.',
     pointTargets: '내 기록을 바탕으로 한 명확하고 설명이 있는 다음 운동 목표.',
     pointMuscles: '매주 어떤 근육 부위가 충분히 운동되는지 확인하세요.',
@@ -107,11 +107,11 @@ export const onboarding: Translation['onboarding'] = {
     errorNumber: '{{max}} 이하의 숫자를 입력하세요.',
     differ:
       '목표가 현재 정보 기준 추정치(단백질 {{protein}} g{{calories}})와 달라요. “추정값 사용”을 눌러 업데이트하거나 직접 정한 숫자를 유지하세요.',
-    differCalories: ', {{calories}} kcal',
+    differCalories: ', {{calories}} {{energyUnit}}',
     howCalculated: '추정치 계산 방법',
     proteinCalc: '단백질: kg당 {{perKg}} g × 체중 {{weight}} kg ≈ {{protein}} g',
     caloriesCalc:
-      '칼로리: 기초 대사량 {{bmr}} kcal × 활동 계수 {{activity}} (주 {{days}}일 운동) = {{tdee}} kcal; 목표 {{goal}} kcal ≈ {{calories}} kcal',
+      '칼로리: 기초 대사량 {{bmr}} {{energyUnit}} × 활동 계수 {{activity}} (주 {{days}}일 운동) = {{tdee}} {{energyUnit}}; 목표 {{goal}} {{energyUnit}} ≈ {{calories}} {{energyUnit}}',
     fatCarbs: '지방 ≈ 칼로리의 25% ({{fat}} g); 나머지는 탄수화물 ({{carbs}} g).',
     useEstimate: '추정값 사용',
   },

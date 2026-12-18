@@ -11,6 +11,7 @@ export const exercises: Translation['exercises'] = {
     searchPlaceholder: '例：スクワット、ロウ、カール',
     all: 'すべて',
     cardio: '有酸素',
+    home: '自宅',
     customName: '{{name}}（カスタム）',
     rowSubtitle: '{{muscle}} · {{equipment}} · {{mechanic}}',
     noMatch: '該当する種目がありません。別の言葉で検索するか、カスタム種目を作成してください。',

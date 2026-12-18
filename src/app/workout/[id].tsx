@@ -5,8 +5,7 @@ import { useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, View } from 'react-native';
 import { ScreenHeader } from '../../components/common';
 import { AppText, Button, Card, Divider, Row, Screen, SectionHeader } from '../../components/ui';
-import type { UnitSystem } from '../../domain/models';
-import { formatCardioSet, isCardio } from '../../domain/cardio';
+import { formatSet, isCardio, isTimed } from '../../domain/cardio';
 import { formatWeight, toDisplayWeight, weightUnit } from '../../domain/units';
 import {
   findPersonalRecords,
@@ -17,7 +16,7 @@ import {
   type WorkoutTotals,
 } from '../../domain/workoutStats';
 import { workoutRepository, type WorkoutDetail } from '../../repositories/workoutRepository';
-import { useProfileStore } from '../../state/profileStore';
+import { useUnits } from '../../state/units';
 import { colors, spacing } from '../../theme';
 import { formatDateTime, useT } from '../../i18n';
 import { exerciseName } from '../../i18n/exercises';
@@ -29,7 +28,8 @@ export default function WorkoutSummary() {
   const db = useSQLiteContext();
   const t = useT();
   const { id, fresh } = useLocalSearchParams<{ id: string; fresh?: string }>();
-  const units: UnitSystem = useProfileStore((s) => s.profile?.unitSystem ?? 'metric');
+  const allUnits = useUnits();
+  const units = allUnits.weight;
   const [detail, setDetail] = useState<WorkoutDetail | null>(null);
   const [totals, setTotals] = useState<WorkoutTotals | null>(null);
   const [prevTotals, setPrevTotals] = useState<WorkoutTotals | null>(null);
@@ -169,7 +169,7 @@ export default function WorkoutSummary() {
             <AppText variant="bodyStrong">{exerciseName(e.exercise)}</AppText>
             {e.sets.map((s) => (
               <AppText key={s.id} color={s.isWarmup ? colors.warning : colors.textSecondary}>
-                {isCardio(e.exercise) ? `${s.isWarmup ? t('workout.warmupShort') : s.setIndex + 1}.  ${formatCardioSet(s, units)}` : t('workout.summary.setLine', {
+                {isCardio(e.exercise) || isTimed(e.exercise) ? `${s.isWarmup ? t('workout.warmupShort') : s.setIndex + 1}.  ${formatSet(e.exercise, s, allUnits)}` : t('workout.summary.setLine', {
                   index: s.isWarmup ? t('workout.warmupShort') : s.setIndex + 1,
                   load: s.weightKg > 0 ? t('workout.summary.setLoad', { weight: toDisplayWeight(s.weightKg, units), unit: u }) : '',
                   reps: s.reps,

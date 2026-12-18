@@ -4,7 +4,7 @@ import type { Translation } from '../../en';
 export const health: Translation['health'] = {
   subtitle: 'İstəyə görə — standart olaraq söndürülüb',
   connect: '{{platform}} ilə əlaqələndir',
-  connectDescription: 'Məşqləri və bədən çəkisini Vyntro ilə Apple Health arasında paylaşın.',
+  connectDescription: 'Məşqləri və bədən çəkisini FitFour ilə Apple Health arasında paylaşın.',
   whatToSync: 'Nə sinxronlaşdırılsın',
   saveWorkouts: {
     title: 'Məşqləri saxla',
@@ -12,7 +12,7 @@ export const health: Translation['health'] = {
   },
   saveWeight: {
     title: 'Bədən çəkisini saxla',
-    description: 'Vyntro-da qeyd etdiyiniz çəkilər Apple Health-ə də yazılır.',
+    description: 'FitFour-da qeyd etdiyiniz çəkilər Apple Health-ə də yazılır.',
   },
   readWeight: {
     title: 'Bədən çəkisini oxu',
@@ -24,7 +24,7 @@ export const health: Translation['health'] = {
   checkedOnOpen: 'Yeni çəki qeydləri tətbiq açılanda da yoxlanılır.',
   privacySection: 'Məxfilik',
   privacyText:
-    'Sağlamlıq məlumatları yalnız bu cihazda Vyntro ilə Apple Health arasında ötürülür. Onlar heç vaxt serverə yüklənmir, satılmır və reklam üçün istifadə olunmur. Bunu söndürmək sinxronizasiyanı dayandırır; Apple Health-də artıq olan məlumatlar orada qalır və Health tətbiqində idarə oluna bilər.',
+    'Sağlamlıq məlumatları yalnız bu cihazda FitFour ilə Apple Health arasında ötürülür. Onlar heç vaxt serverə yüklənmir, satılmır və reklam üçün istifadə olunmur. Bunu söndürmək sinxronizasiyanı dayandırır; Apple Health-də artıq olan məlumatlar orada qalır və Health tətbiqində idarə oluna bilər.',
   openHealthSettings: 'Health tətbiqinin ayarlarını aç',
   alerts: {
     connectedTitle: 'Apple Health qoşuldu',
@@ -33,14 +33,14 @@ export const health: Translation['health'] = {
       other: '{{count}} günün çəki qeydi idxal olundu. ',
     },
     manageAccess:
-      'Vyntro-nun nəyi oxuya və yaza biləcəyini istənilən vaxt Health tətbiqində dəyişə bilərsiniz: Profile → Apps → Vyntro.',
+      'FitFour-nun nəyi oxuya və yaza biləcəyini istənilən vaxt Health tətbiqində dəyişə bilərsiniz: Profile → Apps → FitFour.',
     couldNotConnect: 'Qoşulmaq mümkün olmadı',
     importFinished: 'İdxal tamamlandı',
     importedNewDays: {
       one: '{{count}} günün yeni çəki qeydi idxal olundu.',
       other: '{{count}} günün yeni çəki qeydi idxal olundu.',
     },
-    noNewWeighIns: 'Yeni çəki qeydi tapılmadı. Vyntro-da artıq qeyd etdiyiniz günlər olduğu kimi saxlanılır.',
+    noNewWeighIns: 'Yeni çəki qeydi tapılmadı. FitFour-da artıq qeyd etdiyiniz günlər olduğu kimi saxlanılır.',
     importFailed: 'İdxal alınmadı',
   },
 };

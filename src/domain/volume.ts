@@ -1,4 +1,4 @@
-import { MUSCLE_GROUPS, type MuscleGroup } from './models';
+import { MAIN_MUSCLE_GROUPS, type MainMuscleGroup, type MuscleGroup } from './models';
 
 /**
  * Weekly hard-set counting per muscle group.
@@ -32,7 +32,7 @@ export interface VolumeContribution {
 export type VolumeLevel = 'none' | 'low' | 'moderate' | 'high';
 
 export interface MuscleVolume {
-  muscle: MuscleGroup;
+  muscle: MainMuscleGroup;
   sets: number;
   /** Number of distinct sessions that trained this muscle directly. */
   frequency: number;
@@ -64,10 +64,12 @@ export function weeklyVolume(
   const guidance = opts.guidance ?? DEFAULT_VOLUME_GUIDANCE;
 
   const acc = new Map<MuscleGroup, { sets: number; sessions: Set<string>; contrib: Map<string, VolumeContribution> }>();
-  for (const m of MUSCLE_GROUPS) acc.set(m, { sets: 0, sessions: new Set(), contrib: new Map() });
+  // Only the main groups are tracked; sets for the small ones (forearms, neck…) are not counted.
+  for (const m of MAIN_MUSCLE_GROUPS) acc.set(m, { sets: 0, sessions: new Set(), contrib: new Map() });
 
   const credit = (muscle: MuscleGroup, s: VolumeSetInput, amount: number, role: 'primary' | 'secondary') => {
-    const a = acc.get(muscle)!;
+    const a = acc.get(muscle);
+    if (!a) return;
     a.sets += amount;
     if (role === 'primary') a.sessions.add(s.workoutId);
     const key = `${s.exerciseId}:${role}`;
@@ -84,7 +86,7 @@ export function weeklyVolume(
     }
   }
 
-  return MUSCLE_GROUPS.map((muscle) => {
+  return MAIN_MUSCLE_GROUPS.map((muscle) => {
     const a = acc.get(muscle)!;
     const total = Math.round(a.sets * 10) / 10;
     return {

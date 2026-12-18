@@ -7,7 +7,7 @@ export const tour = {
   replaySubtitle: "Show the guided tour again",
   steps: {
     welcome: {
-      title: "Welcome to Vyntro",
+      title: "Welcome to FitFour",
       body: "A quick tour of the five sections. It takes about 30 seconds.",
     },
     insights: {

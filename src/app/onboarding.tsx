@@ -44,18 +44,28 @@ import {
 import { ageFromBirthYear, estimateTargets, goalUsesPace, weeksToTarget } from '../domain/nutritionTargets';
 import {
   cmToIn,
+  energyUnit,
+  fromDisplayEnergy,
+  fromDisplayWater,
   fromDisplayWeight,
   inToCm,
   parseDecimal,
   round,
+  toDisplayEnergy,
   toDisplayWeight,
+  UNIT_PRESETS,
+  waterNumber,
+  waterTargetRange,
+  waterUnit,
   weightUnit,
+  type Units,
 } from '../domain/units';
 import { MAX_BODY_WEIGHT_KG, MIN_BODY_WEIGHT_KG } from '../repositories/bodyWeightRepository';
 import { recommendedWaterMl, waterRepository } from '../repositories/waterRepository';
-import { ML_PER_FL_OZ } from '../components/WaterCard';
 import { MAX_NAME_LENGTH } from '../repositories/profileRepository';
+import { usePrefsStore } from '../state/prefsStore';
 import { useProfileStore } from '../state/profileStore';
+import { useUnits } from '../state/units';
 import { colors, spacing } from '../theme';
 import { nowIso } from '../lib/dates';
 import { errorText, useT } from '../i18n';
@@ -98,15 +108,19 @@ export default function Onboarding() {
   const [days, setDays] = useState<number>(p?.daysPerWeek ?? 3);
   const [equipment, setEquipment] = useState<Equipment | null>(p?.equipment ?? null);
   const [units, setUnits] = useState<UnitSystem>(p?.unitSystem ?? 'metric');
+  // Metric/Imperial here is the preset. Until it is switched, editing keeps the per-metric units from Settings → Units.
+  const savedUnits = useUnits();
+  const [unitsTouched, setUnitsTouched] = useState(false);
+  const uu: Units = isEdit && !unitsTouched ? savedUnits : UNIT_PRESETS[units];
   const [nameText, setNameText] = useState(p?.name ?? '');
   const [ageText, setAgeText] = useState(numText(ageFromBirthYear(p?.birthYear ?? null)));
   const [heightCmText, setHeightCmText] = useState(p?.heightCm ? String(round(p.heightCm, 0)) : '');
   const [heightFtText, setHeightFtText] = useState(p?.heightCm ? String(Math.floor(cmToIn(p.heightCm) / 12)) : '');
   const [heightInText, setHeightInText] = useState(p?.heightCm ? String(Math.round(cmToIn(p.heightCm) % 12)) : '');
-  const initialWeight = isEdit && latestWeight ? String(toDisplayWeight(latestWeight.weightKg, units)) : '';
+  const initialWeight = isEdit && latestWeight ? String(toDisplayWeight(latestWeight.weightKg, uu.weight)) : '';
   const [weightText, setWeightText] = useState(initialWeight);
   const [targetWeightText, setTargetWeightText] = useState(
-    p?.targetWeightKg ? String(toDisplayWeight(p.targetWeightKg, units)) : '',
+    p?.targetWeightKg ? String(toDisplayWeight(p.targetWeightKg, uu.weight)) : '',
   );
   const [sex, setSex] = useState<Sex | 'skip'>(p ? (p.sex ?? 'skip') : 'skip');
   const [focus, setFocus] = useState<FocusArea[]>(p?.focusAreas ?? []);
@@ -127,7 +141,9 @@ export default function Onboarding() {
     setFocus([]);
     setFocusMode('all');
   };
-  const [calText, setCalText] = useState(numText(p?.calorieTarget));
+  // Calories are stored in kcal; with kJ chosen, the target is shown and typed in kJ and converted on save.
+  const energyText = (kcal: number | null | undefined, eu = uu.energy) => numText(kcal === null || kcal === undefined ? kcal : toDisplayEnergy(kcal, eu));
+  const [calText, setCalText] = useState(energyText(p?.calorieTarget));
   const [proteinText, setProteinText] = useState(numText(p?.proteinTargetG));
   // Daily water: empty = follow the recommendation for your body weight.
   const [waterText, setWaterText] = useState('');
@@ -138,7 +154,7 @@ export default function Onboarding() {
       .then(async (custom) => {
         if (!custom) return;
         const ml = await waterRepository.target(db);
-        setWaterText(String(p?.unitSystem === 'imperial' ? Math.round(ml / ML_PER_FL_OZ) : ml));
+        setWaterText(waterNumber(ml, uu.water));
       })
       .catch(() => {});
     // Only on open.
@@ -156,7 +172,7 @@ export default function Onboarding() {
     if (ageText && (age === null || !Number.isInteger(age))) errors.age = t('onboarding.body.errorAge');
 
     let heightCm: number | null = null;
-    if (units === 'metric') {
+    if (uu.length === 'cm') {
       if (heightCmText) {
         heightCm = parseDecimal(heightCmText, { min: 100, max: 250 });
         if (heightCm === null) errors.height = t('onboarding.body.errorHeightCm');
@@ -168,22 +184,22 @@ export default function Onboarding() {
       else heightCm = inToCm(ft * 12 + inch);
     }
 
-    const wMin = toDisplayWeight(MIN_BODY_WEIGHT_KG, units);
-    const wMax = toDisplayWeight(MAX_BODY_WEIGHT_KG, units);
+    const wMin = toDisplayWeight(MIN_BODY_WEIGHT_KG, uu.weight);
+    const wMax = toDisplayWeight(MAX_BODY_WEIGHT_KG, uu.weight);
     let weightKg: number | null = null;
     if (weightText) {
       const w = parseDecimal(weightText, { min: wMin, max: wMax });
-      if (w === null) errors.weight = t('onboarding.body.errorWeight', { min: wMin, max: wMax, unit: weightUnit(units) });
-      else weightKg = fromDisplayWeight(w, units);
+      if (w === null) errors.weight = t('onboarding.body.errorWeight', { min: wMin, max: wMax, unit: weightUnit(uu.weight) });
+      else weightKg = fromDisplayWeight(w, uu.weight);
     }
     let targetWeightKg: number | null = null;
     if (targetWeightText) {
       const w = parseDecimal(targetWeightText, { min: wMin, max: wMax });
-      if (w === null) errors.targetWeight = t('onboarding.body.errorWeight', { min: wMin, max: wMax, unit: weightUnit(units) });
-      else targetWeightKg = fromDisplayWeight(w, units);
+      if (w === null) errors.targetWeight = t('onboarding.body.errorWeight', { min: wMin, max: wMax, unit: weightUnit(uu.weight) });
+      else targetWeightKg = fromDisplayWeight(w, uu.weight);
     }
     return { errors, age: age !== null ? Math.round(age) : null, heightCm, weightKg, targetWeightKg };
-  }, [ageText, heightCmText, heightFtText, heightInText, weightText, targetWeightText, units, t]);
+  }, [ageText, heightCmText, heightFtText, heightInText, weightText, targetWeightText, uu.length, uu.weight, t]);
 
   const estimateFor = (forPace: GoalPace) =>
     estimateTargets({
@@ -198,7 +214,7 @@ export default function Onboarding() {
   const estimate = estimateFor(pace);
 
   const applyEstimate = (e = estimate) => {
-    setCalText(numText(e.calories));
+    setCalText(energyText(e.calories));
     setProteinText(numText(e.proteinG));
     setCarbsText(numText(e.carbsG));
     setFatText(numText(e.fatG));
@@ -209,7 +225,7 @@ export default function Onboarding() {
     setPace(next);
     const e = estimateFor(next);
     if (e.calories !== null) {
-      setCalText(numText(e.calories));
+      setCalText(energyText(e.calories));
       setCarbsText(numText(e.carbsG));
       setFatText(numText(e.fatG));
     }
@@ -218,7 +234,7 @@ export default function Onboarding() {
   const weeks = weeksToTarget(currentWeightKg, body.targetWeightKg, estimate.breakdown.weeklyKg);
   const weeklyText =
     estimate.breakdown.weeklyKg !== null
-      ? `${toDisplayWeight(Math.abs(estimate.breakdown.weeklyKg), units)} ${weightUnit(units)}`
+      ? `${toDisplayWeight(Math.abs(estimate.breakdown.weeklyKg), uu.weight)} ${weightUnit(uu.weight)}`
       : null;
 
   const targets = useMemo(() => {
@@ -230,20 +246,21 @@ export default function Onboarding() {
       return v === null ? null : Math.round(v);
     };
     return {
-      calories: parse(calText, 'calories', 10000),
+      calories: parse(calText, 'calories', toDisplayEnergy(10000, uu.energy)),
       protein: parse(proteinText, 'protein', 500),
       carbs: parse(carbsText, 'carbs', 1500),
       fat: parse(fatText, 'fat', 500),
       errors,
     };
-  }, [calText, proteinText, carbsText, fatText, t]);
+  }, [calText, proteinText, carbsText, fatText, uu.energy, t]);
+  const calorieTargetKcal = targets.calories === null ? null : Math.round(fromDisplayEnergy(targets.calories, uu.energy));
 
   // Water target typed in ml (fl oz for imperial); null = recommended.
   const waterRecommended = recommendedWaterMl(body.weightKg ?? latestWeight?.weightKg ?? null, sex === 'skip' ? null : sex);
-  const waterTyped = parseDecimal(waterText, units === 'imperial' ? { min: 17, max: 203 } : { min: 500, max: 6000 });
-  const waterMl = waterText.trim() && waterTyped !== null ? Math.round(units === 'imperial' ? waterTyped * ML_PER_FL_OZ : waterTyped) : null;
+  const waterTyped = parseDecimal(waterText, waterTargetRange(uu.water));
+  const waterMl = waterText.trim() && waterTyped !== null ? fromDisplayWater(waterTyped, uu.water) : null;
   const waterError = waterText.trim() !== '' && waterTyped === null;
-  const waterShow = (ml: number) => (units === 'imperial' ? `${Math.round(ml / ML_PER_FL_OZ)} ${t('water.flOz')}` : `${ml} ${t('water.ml')}`);
+  const waterShow = (ml: number) => `${waterNumber(ml, uu.water)} ${waterUnit(uu.water)}`;
 
   const canContinue = (() => {
     switch (step) {
@@ -266,12 +283,17 @@ export default function Onboarding() {
   })();
 
   const switchUnits = (next: UnitSystem) => {
-    if (next === units) return;
+    if (next === units && unitsTouched) return;
+    const to = UNIT_PRESETS[next];
     // Convert anything already typed so the user doesn't have to re-enter it.
     const convertW = (text: string) => {
       const v = parseDecimal(text);
-      return v === null ? text : String(toDisplayWeight(fromDisplayWeight(v, units), next));
+      return v === null ? text : String(toDisplayWeight(fromDisplayWeight(v, uu.weight), to.weight));
     };
+    const cal = parseDecimal(calText);
+    if (cal !== null) setCalText(energyText(fromDisplayEnergy(cal, uu.energy), to.energy));
+    const water = parseDecimal(waterText);
+    if (water !== null) setWaterText(waterNumber(fromDisplayWater(water, uu.water), to.water));
     setWeightText(convertW(weightText));
     setTargetWeightText(convertW(targetWeightText));
     if (body.heightCm) {
@@ -281,6 +303,7 @@ export default function Onboarding() {
       setHeightInText(String(Math.round(totalIn % 12)));
     }
     setUnits(next);
+    setUnitsTouched(true);
   };
 
   const next = async () => {
@@ -312,7 +335,7 @@ export default function Onboarding() {
           limitations,
           sessionMinutes,
           goalPace: pace,
-          calorieTarget: targets.calories,
+          calorieTarget: calorieTargetKcal,
           proteinTargetG: targets.protein,
           carbsTargetG: targets.carbs,
           fatTargetG: targets.fat,
@@ -321,6 +344,8 @@ export default function Onboarding() {
         },
         weightChanged && body.weightKg ? round(body.weightKg, 2) : null,
       );
+      // Choosing Metric/Imperial here sets every per-metric unit to that preset.
+      if (!isEdit || unitsTouched) await usePrefsStore.getState().update(db, { units: { ...UNIT_PRESETS[units] } });
       if (waterMl !== null) await waterRepository.setTarget(db, waterMl);
       else await waterRepository.clearTarget(db);
       if (isEdit) router.back();
@@ -491,7 +516,7 @@ export default function Onboarding() {
                 error={body.errors.age}
                 hint={t('onboarding.body.whyCalories')}
               />
-              {units === 'metric' ? (
+              {uu.length === 'cm' ? (
                 <Field
                   label={t('onboarding.body.height')}
                   value={heightCmText}
@@ -534,7 +559,7 @@ export default function Onboarding() {
                 value={weightText}
                 onChangeText={setWeightText}
                 keyboardType="decimal-pad"
-                suffix={weightUnit(units)}
+                suffix={weightUnit(uu.weight)}
                 error={body.errors.weight}
                 hint={isEdit ? t('onboarding.body.weightHint') : t('onboarding.body.whyWeight')}
               />
@@ -543,7 +568,7 @@ export default function Onboarding() {
                 value={targetWeightText}
                 onChangeText={setTargetWeightText}
                 keyboardType="decimal-pad"
-                suffix={weightUnit(units)}
+                suffix={weightUnit(uu.weight)}
                 error={body.errors.targetWeight}
                 hint={t('onboarding.body.whyTarget')}
               />
@@ -645,7 +670,7 @@ export default function Onboarding() {
                 </AppText>
               ) : null}
               <Field label={t('onboarding.targets.protein')} value={proteinText} onChangeText={(v) => { setTargetsTouched(true); setProteinText(v); }} keyboardType="number-pad" suffix={t('common.units.g')} error={targets.errors.protein} />
-              <Field label={t('onboarding.targets.calories')} value={calText} onChangeText={(v) => { setTargetsTouched(true); setCalText(v); }} keyboardType="number-pad" suffix={t('common.units.kcal')} error={targets.errors.calories} hint={t('onboarding.targets.caloriesHint')} />
+              <Field label={t('onboarding.targets.calories')} value={calText} onChangeText={(v) => { setTargetsTouched(true); setCalText(v); }} keyboardType="number-pad" suffix={energyUnit(uu.energy)} error={targets.errors.calories} hint={t('onboarding.targets.caloriesHint')} />
               <View style={{ flexDirection: 'row', gap: spacing.md }}>
                 <Field label={t('onboarding.targets.carbs')} value={carbsText} onChangeText={(v) => { setTargetsTouched(true); setCarbsText(v); }} keyboardType="number-pad" suffix={t('common.units.g')} error={targets.errors.carbs} style={{ flex: 1 }} />
                 <Field label={t('onboarding.targets.fat')} value={fatText} onChangeText={(v) => { setTargetsTouched(true); setFatText(v); }} keyboardType="number-pad" suffix={t('common.units.g')} error={targets.errors.fat} style={{ flex: 1 }} />
@@ -654,20 +679,20 @@ export default function Onboarding() {
                 label={t('water.target')}
                 value={waterText}
                 onChangeText={setWaterText}
-                keyboardType="number-pad"
-                placeholder={String(units === 'imperial' ? Math.round(waterRecommended / ML_PER_FL_OZ) : waterRecommended)}
-                suffix={units === 'imperial' ? t('water.flOz') : t('water.ml')}
+                keyboardType={uu.water === 'l' ? 'decimal-pad' : 'number-pad'}
+                placeholder={waterNumber(waterRecommended, uu.water)}
+                suffix={waterUnit(uu.water)}
                 error={waterError ? t('errors.waterTarget') : null}
                 hint={t('water.recommendedHint', { amount: waterShow(waterRecommended) })}
               />
               {isEdit &&
               estimate.proteinG !== null &&
-              (targets.protein !== estimate.proteinG || (estimate.calories !== null && targets.calories !== estimate.calories)) ? (
+              (targets.protein !== estimate.proteinG || (estimate.calories !== null && targets.calories !== toDisplayEnergy(estimate.calories, uu.energy))) ? (
                 <AppText variant="caption" color={colors.warning}>
                   {t('onboarding.targets.differ', {
                     protein: estimate.proteinG,
                     calories:
-                      estimate.calories !== null ? t('onboarding.targets.differCalories', { calories: estimate.calories }) : '',
+                      estimate.calories !== null ? t('onboarding.targets.differCalories', { calories: toDisplayEnergy(estimate.calories, uu.energy), energyUnit: energyUnit(uu.energy) }) : '',
                   })}
                 </AppText>
               ) : null}
@@ -685,14 +710,15 @@ export default function Onboarding() {
                     <>
                       <AppText variant="caption" color={colors.textSecondary}>
                         {t('onboarding.targets.caloriesCalc', {
-                          bmr: estimate.breakdown.bmr,
+                          bmr: toDisplayEnergy(estimate.breakdown.bmr, uu.energy),
                           activity: estimate.breakdown.activityFactor ?? '',
                           days,
-                          tdee: estimate.breakdown.tdee ?? '',
+                          tdee: estimate.breakdown.tdee !== null ? toDisplayEnergy(estimate.breakdown.tdee, uu.energy) : '',
                           goal: estimate.breakdown.goalDelta
-                            ? `${estimate.breakdown.goalDelta > 0 ? '+' : '−'}${Math.abs(estimate.breakdown.goalDelta)}`
+                            ? `${estimate.breakdown.goalDelta > 0 ? '+' : '−'}${toDisplayEnergy(Math.abs(estimate.breakdown.goalDelta), uu.energy)}`
                             : '±0',
-                          calories: estimate.calories,
+                          calories: toDisplayEnergy(estimate.calories, uu.energy),
+                          energyUnit: energyUnit(uu.energy),
                         })}
                       </AppText>
                       <AppText variant="caption" color={colors.textSecondary}>

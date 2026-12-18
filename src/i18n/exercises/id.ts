@@ -1,7 +1,9 @@
 import type { ExerciseTextMap } from './types';
+import { exercisesMoreA_id } from './more/id-a';
+import { exercisesMoreB_id } from './more/id-b';
 
 /** Built-in exercise texts in this language, keyed by exercise id (see src/data/exercises.ts). */
-export const exercisesId: ExerciseTextMap = {
+const core: ExerciseTextMap = {
   // ---------- Dada ----------
   bench_press: {
     name: 'Bench Press Barbel',
@@ -336,3 +338,6 @@ export const exercisesId: ExerciseTextMap = {
     safetyNotes: 'Berenanglah di tempat yang aman dan diawasi, dan istirahat di tepi kolam kapan pun perlu.',
   },
 };
+
+/** Core library plus the extended library (src/data/exercisesMore.ts). */
+export const exercisesId: ExerciseTextMap = { ...core, ...exercisesMoreA_id, ...exercisesMoreB_id };

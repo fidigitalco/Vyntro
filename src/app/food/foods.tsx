@@ -7,11 +7,14 @@ import { ListRow, ScreenHeader } from '../../components/common';
 import { AppText, Button, Card, Divider, Field, Screen } from '../../components/ui';
 import type { Food } from '../../domain/models';
 import { useT } from '../../i18n';
+import { energyUnit, toDisplayEnergy } from '../../domain/units';
 import { foodRepository } from '../../repositories/foodRepository';
+import { useUnits } from '../../state/units';
 import { colors, spacing } from '../../theme';
 
 export default function MyFoods() {
   const t = useT();
+  const eu = useUnits().energy;
   const db = useSQLiteContext();
   const [query, setQuery] = useState('');
   const [foods, setFoods] = useState<Food[]>([]);
@@ -38,7 +41,7 @@ export default function MyFoods() {
               {i > 0 ? <Divider /> : null}
               <ListRow
                 title={f.isFavorite ? t('food.list.favoriteName', { name: f.name }) : f.name}
-                subtitle={t('food.macroLine', { size: f.servingSize, unit: f.servingUnit, kcal: Math.round(f.calories), p: f.proteinG, c: f.carbsG, f: f.fatG })}
+                subtitle={t('food.macroLine', { size: f.servingSize, unit: f.servingUnit, kcal: toDisplayEnergy(f.calories, eu), energyUnit: energyUnit(eu), p: f.proteinG, c: f.carbsG, f: f.fatG })}
                 // Tap: log it (choose the amount, add to a meal). Pencil: edit the food itself.
                 onPress={() => router.push({ pathname: '/food/add', params: { food: f.id } })}
                 right={

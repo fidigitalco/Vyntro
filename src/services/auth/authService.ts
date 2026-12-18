@@ -1,4 +1,5 @@
 import * as AppleAuthentication from 'expo-apple-authentication';
+import { analytics } from '../analytics';
 import { makeRedirectUri } from 'expo-auth-session';
 import * as Crypto from 'expo-crypto';
 import * as WebBrowser from 'expo-web-browser';
@@ -244,6 +245,7 @@ export const authService = {
       if (e instanceof AppError && e.key === 'errors.network') throw e;
       throw new AppError('errors.deleteAccountFailed');
     }
+    analytics.accountDeleted();
     await setSession(null);
   },
 };

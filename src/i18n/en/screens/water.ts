@@ -13,4 +13,5 @@ export const water = {
   progress: "Water progress",
   ml: "ml",
   flOz: "fl oz",
+  l: "L",
 };

@@ -4,7 +4,7 @@ import type { Translation } from '../../en';
 export const health: Translation['health'] = {
   subtitle: '可选，默认关闭',
   connect: '连接 {{platform}}',
-  connectDescription: '在 Vyntro 和 Apple 健康之间同步训练和体重。',
+  connectDescription: '在 FitFour 和 Apple 健康之间同步训练和体重。',
   whatToSync: '同步内容',
   saveWorkouts: {
     title: '保存训练',
@@ -12,7 +12,7 @@ export const health: Translation['health'] = {
   },
   saveWeight: {
     title: '保存体重',
-    description: '你在 Vyntro 中记录的体重也会保存到 Apple 健康。',
+    description: '你在 FitFour 中记录的体重也会保存到 Apple 健康。',
   },
   readWeight: {
     title: '读取体重',
@@ -24,7 +24,7 @@ export const health: Translation['health'] = {
   checkedOnOpen: '打开应用时也会检查新的称重数据。',
   privacySection: '隐私',
   privacyText:
-    '健康数据只在此设备上的 Vyntro 和 Apple 健康之间传输，绝不会上传、出售或用于广告。关闭后将停止同步；已在 Apple 健康中的数据会保留，可在“健康”App 中管理。',
+    '健康数据只在此设备上的 FitFour 和 Apple 健康之间传输，绝不会上传、出售或用于广告。关闭后将停止同步；已在 Apple 健康中的数据会保留，可在“健康”App 中管理。',
   openHealthSettings: '打开“健康”App 设置',
   alerts: {
     connectedTitle: '已连接 Apple 健康',
@@ -32,14 +32,14 @@ export const health: Translation['health'] = {
       one: '已导入 {{count}} 天的称重数据。',
       other: '已导入 {{count}} 天的称重数据。',
     },
-    manageAccess: '你可以随时在“健康”App → 个人资料 → App → Vyntro 中更改 Vyntro 可读写的内容。',
+    manageAccess: '你可以随时在“健康”App → 个人资料 → App → FitFour 中更改 FitFour 可读写的内容。',
     couldNotConnect: '无法连接',
     importFinished: '导入完成',
     importedNewDays: {
       one: '已导入 {{count}} 天新的称重数据。',
       other: '已导入 {{count}} 天新的称重数据。',
     },
-    noNewWeighIns: '没有发现新的称重数据。你已在 Vyntro 中记录的日期保持不变。',
+    noNewWeighIns: '没有发现新的称重数据。你已在 FitFour 中记录的日期保持不变。',
     importFailed: '导入失败',
   },
 };

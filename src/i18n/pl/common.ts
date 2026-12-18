@@ -2,7 +2,7 @@ import type { Translation } from '../en';
 
 /** Shared vocabulary used across many screens. */
 export const common: Translation['common'] = {
-  appName: 'Vyntro',
+  appName: 'FitFour',
   actions: {
     ok: 'OK',
     cancel: 'Anuluj',
@@ -26,7 +26,7 @@ export const common: Translation['common'] = {
     showAll: 'Pokaż wszystko',
     showFewer: 'Pokaż mniej',
     seePro: 'Zobacz Pro',
-    seeVyntroPro: 'Zobacz Vyntro Pro',
+    seeVyntroPro: 'Zobacz FitFour Pro',
     moveUp: 'Przesuń w górę',
     moveDown: 'Przesuń w dół',
     decrease: 'Zmniejsz: {{label}}',
@@ -50,6 +50,7 @@ export const common: Translation['common'] = {
     sec: 's',
     km: 'km',
     mi: 'mi',
+    kj: 'kJ',
   },
   unitSystem: {
     metric: 'kg / cm',
@@ -94,6 +95,10 @@ export const common: Translation['common'] = {
     glutes: 'Pośladki',
     calves: 'Łydki',
     core: 'Core',
+    forearms: 'Przedramiona',
+    adductors: 'Przywodziciele',
+    abductors: 'Odwodziciele',
+    neck: 'Szyja',
   },
   allMuscleGroups: 'Wszystkie grupy mięśni',
   equipment: {
@@ -104,6 +109,11 @@ export const common: Translation['common'] = {
     bodyweight: 'Masa ciała',
     kettlebell: 'Kettlebell',
     band: 'Guma',
+    smith: 'Suwnica Smitha',
+    trx: 'TRX',
+    ball: 'Piłka gimnastyczna',
+    medicine_ball: 'Piłka lekarska',
+    pullup_bar: 'Drążek',
     other: 'Inne',
   },
   loadType: {
@@ -111,12 +121,14 @@ export const common: Translation['common'] = {
     bodyweight: 'Masa ciała (+ opcjonalne obciążenie)',
     assisted: 'Z asystą (ciężar = wsparcie)',
     cardio: 'Cardio (czas i dystans)',
+    timed: 'Utrzymanie (sekundy)',
   },
   loadTypeShort: {
     weighted: 'Z obciążeniem',
     bodyweight: 'Masa ciała',
     assisted: 'Z asystą',
     cardio: 'Cardio',
+    timed: 'Utrzymanie',
   },
   mechanic: {
     compound: 'Wielostawowe',
@@ -155,7 +167,7 @@ export const common: Translation['common'] = {
     all: 'Cały okres',
   },
   disclaimer:
-    'Vyntro służy do ogólnego śledzenia formy. Nie udziela porad medycznych i nie zastępuje lekarza, dietetyka ani trenera. Wartości kalorii i makroskładników to szacunki na start — dostosuj je do swoich postępów.',
+    'FitFour służy do ogólnego śledzenia formy. Nie udziela porad medycznych i nie zastępuje lekarza, dietetyka ani trenera. Wartości kalorii i makroskładników to szacunki na start — dostosuj je do swoich postępów.',
   count: {
     sets: { one: '{{count}} seria', few: '{{count}} serie', many: '{{count}} serii', other: '{{count}} serii' },
     workingSets: {

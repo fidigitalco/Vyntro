@@ -30,7 +30,7 @@ export const today: Translation['today'] = {
   nothingLogged: 'Belum ada catatan hari ini.',
   noProteinTarget: 'Belum ada target protein. Anda bisa menambahkannya di Profil.',
   calories: 'Kalori',
-  caloriesOfTarget: '{{value}} / {{target}} kkal',
+  caloriesOfTarget: '{{value}} / {{target}} {{energyUnit}}',
   calorieProgress: 'Progres kalori',
   bodyWeight: 'Berat badan: {{weight}} ({{when}})',
   todayLower: 'hari ini',

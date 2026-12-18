@@ -1,19 +1,17 @@
 import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useEffect, useState } from 'react';
 import { Alert, View } from 'react-native';
-import type { UnitSystem } from '../domain/models';
 import { errorText, useT } from '../i18n';
 import { localDay } from '../lib/dates';
 import { waterRepository } from '../repositories/waterRepository';
 import { colors, spacing } from '../theme';
 import { IconButton, Stepper } from './common';
-import { parseDecimal } from '../domain/units';
+import { fromDisplayWater, parseDecimal, waterAmountRange, waterNumber, waterSteps, waterUnit } from '../domain/units';
+import { useUnits } from '../state/units';
 import { AppText, Button, Card, Field, ProgressBar, Row, tapHaptic } from './ui';
 
-export const ML_PER_FL_OZ = 29.5735;
-
-/** Daily water tracker. Stores millilitres; shows fl oz for imperial users. */
-export function WaterCard({ units, day = localDay(), editableTarget = false }: { units: UnitSystem; day?: string; editableTarget?: boolean }) {
+/** Daily water tracker. Stores millilitres; shows ml, L or fl oz (Settings → Units → water). */
+export function WaterCard({ day = localDay(), editableTarget = false }: { day?: string; editableTarget?: boolean }) {
   const db = useSQLiteContext();
   const t = useT();
   const [total, setTotal] = useState(0);
@@ -37,10 +35,11 @@ export function WaterCard({ units, day = localDay(), editableTarget = false }: {
     };
   }, [db, day]);
 
-  const imperial = units === 'imperial';
-  const unit = imperial ? t('water.flOz') : t('water.ml');
-  const show = (ml: number) => (imperial ? Math.round(ml / ML_PER_FL_OZ) : Math.round(ml));
-  const steps = imperial ? [8, 16] : [250, 500];
+  const wu = useUnits().water;
+  const unit = waterUnit(wu);
+  const show = (ml: number) => waterNumber(ml, wu);
+  const steps = waterSteps(wu);
+  const range = waterAmountRange(wu);
 
   const run = async (fn: () => Promise<void>) => { // i18n-ignore (type signature, not text)
     try {
@@ -53,7 +52,7 @@ export function WaterCard({ units, day = localDay(), editableTarget = false }: {
 
   const add = (amount: number) => {
     tapHaptic();
-    run(() => waterRepository.add(db, day, Math.round(imperial ? amount * ML_PER_FL_OZ : amount)));
+    run(() => waterRepository.add(db, day, fromDisplayWater(amount, wu)));
   };
 
   return (
@@ -87,16 +86,16 @@ export function WaterCard({ units, day = localDay(), editableTarget = false }: {
             label={t('water.customAmount', { unit })}
             value={custom}
             onChangeText={setCustom}
-            keyboardType="number-pad"
+            keyboardType={wu === 'l' ? 'decimal-pad' : 'number-pad'}
             suffix={unit}
             style={{ flex: 1 }}
             autoFocus
           />
           <Button
             label={t('common.actions.add')}
-            disabled={!(parseDecimal(custom, { min: 1, max: imperial ? 170 : 5000 }) ?? 0)}
+            disabled={!(parseDecimal(custom, range) ?? 0)}
             onPress={() => {
-              const v = parseDecimal(custom, { min: 1, max: imperial ? 170 : 5000 });
+              const v = parseDecimal(custom, range);
               if (!v) return;
               add(v);
               setCustom(null);
@@ -114,7 +113,7 @@ export function WaterCard({ units, day = localDay(), editableTarget = false }: {
           value={target}
           min={500}
           max={6000}
-          step={imperial ? Math.round(8 * ML_PER_FL_OZ) : 250}
+          step={wu === 'floz' ? fromDisplayWater(8, 'floz') : 250}
           format={(v) => `${show(v)} ${unit}`}
           onChange={(v) => run(() => waterRepository.setTarget(db, v))}
         />

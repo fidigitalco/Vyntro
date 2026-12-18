@@ -2,7 +2,7 @@ import type { Translation } from '../en';
 
 /** Shared vocabulary used across many screens. */
 export const common: Translation['common'] = {
-  appName: 'Vyntro',
+  appName: 'FitFour',
   actions: {
     ok: 'OK',
     cancel: 'Ləğv et',
@@ -26,7 +26,7 @@ export const common: Translation['common'] = {
     showAll: 'Hamısını göstər',
     showFewer: 'Daha az göstər',
     seePro: 'Pro-ya bax',
-    seeVyntroPro: 'Vyntro Pro-ya bax',
+    seeVyntroPro: 'FitFour Pro-ya bax',
     moveUp: 'Yuxarı köçür',
     moveDown: 'Aşağı köçür',
     decrease: 'Azalt: {{label}}',
@@ -50,6 +50,7 @@ export const common: Translation['common'] = {
     sec: 'san',
     km: 'km',
     mi: 'mil',
+    kj: 'kC',
   },
   unitSystem: {
     metric: 'kq / sm',
@@ -102,6 +103,10 @@ export const common: Translation['common'] = {
     glutes: 'Sağrı',
     calves: 'Baldır',
     core: 'Gövdə',
+    forearms: 'Qolun ön hissəsi',
+    adductors: 'Budun daxili hissəsi',
+    abductors: 'Budun xarici hissəsi',
+    neck: 'Boyun',
   },
   allMuscleGroups: 'Bütün əzələ qrupları',
   equipment: {
@@ -112,6 +117,11 @@ export const common: Translation['common'] = {
     bodyweight: 'Öz bədən çəkisi',
     kettlebell: 'Girya',
     band: 'Rezin lent',
+    smith: 'Smit maşını',
+    trx: 'TRX',
+    ball: 'Fitbol',
+    medicine_ball: 'Medbol',
+    pullup_bar: 'Turnik',
     other: 'Digər',
   },
   loadType: {
@@ -119,12 +129,14 @@ export const common: Translation['common'] = {
     bodyweight: 'Öz bədən çəkisi (+ istəyə görə əlavə çəki)',
     assisted: 'Köməkli (çəki = kömək)',
     cardio: 'Kardio (vaxt və məsafə)',
+    timed: 'Saxlama (saniyə)',
   },
   loadTypeShort: {
     weighted: 'Əlavə çəki ilə',
     bodyweight: 'Öz bədən çəkisi',
     assisted: 'Köməkli',
     cardio: 'Kardio',
+    timed: 'Saxlama',
   },
   mechanic: {
     compound: 'Çoxoynaqlı',
@@ -163,7 +175,7 @@ export const common: Translation['common'] = {
     all: 'Bütün dövr',
   },
   disclaimer:
-    'Vyntro ümumi fitnes göstəricilərini izləmək üçündür. Tibbi məsləhət vermir və ixtisaslı həkimi, dietoloqu və ya məşqçini əvəz etmir. Kalori və makro göstəriciləri ilkin təxminlərdir — onları irəliləyişinizə uyğun olaraq tənzimləyin.',
+    'FitFour ümumi fitnes göstəricilərini izləmək üçündür. Tibbi məsləhət vermir və ixtisaslı həkimi, dietoloqu və ya məşqçini əvəz etmir. Kalori və makro göstəriciləri ilkin təxminlərdir — onları irəliləyişinizə uyğun olaraq tənzimləyin.',
   count: {
     sets: { one: '1 set', other: '{{count}} set' },
     workingSets: { one: '{{count}} işçi set', other: '{{count}} işçi set' },

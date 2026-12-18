@@ -27,6 +27,6 @@ export const reminders: Translation['reminders'] = {
     'Pengingat bersifat informatif dan mudah dimatikan. Timer istirahat juga bisa memberi tahu saat aplikasi di latar belakang setelah notifikasi diizinkan.',
   permission: {
     title: 'Notifikasi mati',
-    message: 'Izinkan notifikasi untuk Vyntro di Pengaturan untuk memakai pengingat.',
+    message: 'Izinkan notifikasi untuk FitFour di Pengaturan untuk memakai pengingat.',
   },
 };

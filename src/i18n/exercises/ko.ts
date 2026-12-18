@@ -1,7 +1,9 @@
 import type { ExerciseTextMap } from './types';
+import { exercisesMoreA_ko } from './more/ko-a';
+import { exercisesMoreB_ko } from './more/ko-b';
 
 /** Built-in exercise texts in this language, keyed by exercise id (see src/data/exercises.ts). */
-export const exercisesKo: ExerciseTextMap = {
+const core: ExerciseTextMap = {
   // ---------- 가슴 ----------
   bench_press: {
     name: '바벨 벤치 프레스',
@@ -344,3 +346,6 @@ export const exercisesKo: ExerciseTextMap = {
     safetyNotes: '안전하고 관리자가 있는 곳에서 수영하고, 필요하면 언제든 벽에서 쉬세요.',
   },
 };
+
+/** Core library plus the extended library (src/data/exercisesMore.ts). */
+export const exercisesKo: ExerciseTextMap = { ...core, ...exercisesMoreA_ko, ...exercisesMoreB_ko };

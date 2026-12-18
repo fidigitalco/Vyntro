@@ -7,7 +7,7 @@ import { ListRow, ProGate, ScreenHeader } from '../components/common';
 import { AppText, Button, EmptyState } from '../components/ui';
 import { toDisplayWeight, weightUnit } from '../domain/units';
 import { workoutRepository, type WorkoutHistoryItem } from '../repositories/workoutRepository';
-import { useProfileStore } from '../state/profileStore';
+import { useUnits } from '../state/units';
 import { useProStore } from '../state/proStore';
 import { colors, spacing } from '../theme';
 import { formatDate, useT } from '../i18n';
@@ -25,7 +25,7 @@ function startOfDayIso(days: number): string {
 export default function History() {
   const db = useSQLiteContext();
   const t = useT();
-  const units = useProfileStore((s) => s.profile?.unitSystem ?? 'metric');
+  const units = useUnits().weight;
   const [items, setItems] = useState<WorkoutHistoryItem[]>([]);
   const [hasMore, setHasMore] = useState(false);
   const [hidden, setHidden] = useState(0);
